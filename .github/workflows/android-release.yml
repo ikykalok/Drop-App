@@ -1,77 +1,144 @@
-name: Android Build & Release
+name: Drop Android Release
 
 on:
   push:
-    tags:
-      - 'v*'
+    branches:
+      - main
   workflow_dispatch:
 
+permissions:
+  contents: write
+
 jobs:
-  build:
+  build-and-release:
     runs-on: ubuntu-latest
-    permissions:
-      contents: write
 
     steps:
-      - name: Checkout Code
+      - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Set up JDK 17
+      - name: Set up JDK 21
         uses: actions/setup-java@v4
         with:
-          java-version: '17'
+          java-version: '21'
           distribution: 'temurin'
-          cache: gradle
 
-      - name: Grant execute permission for gradlew
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Ensure gradlew is executable
         run: chmod +x gradlew
 
-      - name: Build Release APK
-        run: ./gradlew assembleRelease
-
-      - name: Sign APK
-        id: sign_app
-        uses: r0adkll/sign-android-release@v1
-        with:
-          releaseDirectory: app/build/outputs/apk/release
-          signingKeyBase64: ${{ secrets.KEYSTORE_BASE64 }}
-          alias: ${{ secrets.KEY_ALIAS }}
-          keyStorePassword: ${{ secrets.KEYSTORE_PASSWORD }}
-          keyPassword: ${{ secrets.KEY_PASSWORD }}
-        env:
-          BUILD_TOOLS_VERSION: "34.0.0"
-
-      - name: Rename and Organize APKs
+      - name: Extract App Name and Version
+        id: meta
         run: |
-          VERSION_NAME=$(grep "versionName =" app/build.gradle.kts | head -n 1 | awk -F '"' '{print $2}')
-          echo "App Version: $VERSION_NAME"
-          mkdir -p app/build/outputs/apk/release-artifacts
-          target_name="MorphDrop-v${VERSION_NAME}.apk"
-          cp "${{steps.sign_app.outputs.signedReleaseFile}}" "app/build/outputs/apk/release-artifacts/$target_name"
-          echo "Copied to app/build/outputs/apk/release-artifacts/$target_name"
+          APP_NAME="Drop"
+          VERSION_NAME=$(grep -m1 'versionName' app/build.gradle.kts | sed -E 's/.*"([^"]+)".*/\1/')
+          if [ -z "$VERSION_NAME" ]; then
+            echo "ERROR: Could not extract versionName from app/build.gradle.kts"
+            exit 1
+          fi
+          TAG_NAME="v${VERSION_NAME}"
+          RELEASE_TITLE="${APP_NAME} v${VERSION_NAME}"
+          APK_NAME="${APP_NAME} v${VERSION_NAME}.apk"
 
-      - name: Upload APK Artifact
-        uses: actions/upload-artifact@v4
-        with:
-          name: MorphDrop-Release
-          path: app/build/outputs/apk/release-artifacts/*.apk
+          {
+            echo "APP_NAME=${APP_NAME}"
+            echo "VERSION_NAME=${VERSION_NAME}"
+            echo "TAG_NAME=${TAG_NAME}"
+            echo "RELEASE_TITLE=${RELEASE_TITLE}"
+            echo "APK_NAME=${APK_NAME}"
+          } >> "$GITHUB_ENV"
 
-      - name: Parse Release Info
-        if: startsWith(github.ref, 'refs/tags/v')
-        run: |
-          # 1. Read first line and strip the "# " to get the Title
-          TITLE=$(head -n 1 RELEASE_INFO.md | sed 's/^# //')
-          echo "RELEASE_TITLE=$TITLE" >> $GITHUB_ENV
-          
-          # 2. Read from line 3 onwards to get the Description body
-          tail -n +3 RELEASE_INFO.md > release-body.md
+          echo "Detected: ${RELEASE_TITLE} (tag: ${TAG_NAME}, asset: ${APK_NAME})"
 
-      - name: Create GitHub Release
-        if: startsWith(github.ref, 'refs/tags/v')
-        uses: softprops/action-gh-release@v2
-        with:
-          name: ${{ env.RELEASE_TITLE }}
-          body_path: release-body.md
-          files: app/build/outputs/apk/release-artifacts/*.apk
+      - name: Configure Release Signing
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          KEYSTORE_BASE64: ${{ secrets.KEYSTORE_BASE64 }}
+          KEYSTORE_PASSWORD: ${{ secrets.KEYSTORE_PASSWORD }}
+          KEY_ALIAS: ${{ secrets.KEY_ALIAS }}
+          KEY_PASSWORD: ${{ secrets.KEY_PASSWORD }}
+        run: |
+          if [ -n "$KEYSTORE_BASE64" ] && [ -n "$KEYSTORE_PASSWORD" ] && [ -n "$KEY_ALIAS" ] && [ -n "$KEY_PASSWORD" ]; then
+            echo "Using release keystore from GitHub Secrets."
+            echo "$KEYSTORE_BASE64" | base64 -d > "$RUNNER_TEMP/release.jks"
+            {
+              echo "DROP_STORE_FILE=$RUNNER_TEMP/release.jks"
+              echo "DROP_STORE_PASSWORD=$KEYSTORE_PASSWORD"
+              echo "DROP_KEY_ALIAS=$KEY_ALIAS"
+              echo "DROP_KEY_PASSWORD=$KEY_PASSWORD"
+            } >> "$GITHUB_ENV"
+          else
+            echo "GitHub signing secrets not set; generating fallback CI release keystore."
+            CI_PASS="DropCIRelease2026"
+            keytool -genkeypair -v \
+              -keystore "$RUNNER_TEMP/ci-release.jks" \
+              -storepass "$CI_PASS" \
+              -alias "drop_ci" \
+              -keypass "$CI_PASS" \
+              -keyalg RSA \
+              -keysize 2048 \
+              -validity 10000 \
+              -dname "CN=Drop CI, OU=Drop, O=ikykalok, L=India, ST=India, C=IN"
+            {
+              echo "DROP_STORE_FILE=$RUNNER_TEMP/ci-release.jks"
+              echo "DROP_STORE_PASSWORD=$CI_PASS"
+              echo "DROP_KEY_ALIAS=drop_ci"
+              echo "DROP_KEY_PASSWORD=$CI_PASS"
+            } >> "$GITHUB_ENV"
+          fi
+
+      - name: Build Signed Universal Release APK
+        env:
+          GRADLE_OPTS: "-Xmx4g -XX:MaxMetaspaceSize=1g -Dorg.gradle.daemon=false"
+        run: ./gradlew clean assembleRelease --no-daemon --stacktrace
+
+      - name: Locate and Prepare Release APK
+        run: |
+          APK_DIR="app/build/outputs/apk/release"
+          echo "Contents of ${APK_DIR}:"
+          ls -la "$APK_DIR" || true
+
+          SIGNED_APK=$(find "$APK_DIR" -maxdepth 1 -type f -name "*.apk" ! -name "*-unsigned.apk" | head -n 1)
+          if [ -z "$SIGNED_APK" ] || [ ! -f "$SIGNED_APK" ]; then
+            echo "ERROR: No signed release APK found in ${APK_DIR}"
+            exit 1
+          fi
+
+          mkdir -p "$RUNNER_TEMP/release-apk"
+          FINAL_APK_PATH="$RUNNER_TEMP/release-apk/${APK_NAME}"
+          cp "$SIGNED_APK" "$FINAL_APK_PATH"
+          echo "FINAL_APK_PATH=${FINAL_APK_PATH}" >> "$GITHUB_ENV"
+          ls -lh "$FINAL_APK_PATH"
+
+      - name: Prepare Release Notes
+        run: |
+          NOTES_FILE="$RUNNER_TEMP/release-notes.md"
+          if [ -s "release.md" ]; then
+            cp "release.md" "$NOTES_FILE"
+          else
+            printf '# %s\n\n- Automated universal Release APK build for **%s** (`%s`).\n- Package ID: `com.ikykalok.Drop`\n' \
+              "${RELEASE_TITLE}" "${APP_NAME}" "${TAG_NAME}" > "$NOTES_FILE"
+          fi
+          echo "NOTES_FILE=${NOTES_FILE}" >> "$GITHUB_ENV"
+
+      - name: Create or Update GitHub Release
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          if gh release view "${TAG_NAME}" >/dev/null 2>&1; then
+            echo "Release ${TAG_NAME} already exists. Updating notes and replacing APK asset..."
+            gh release edit "${TAG_NAME}" \
+              --title "${RELEASE_TITLE}" \
+              --notes-file "${NOTES_FILE}"
+            gh release upload "${TAG_NAME}" \
+              "${FINAL_APK_PATH}#${APK_NAME}" \
+              --clobber
+          else
+            echo "Creating new release ${TAG_NAME}..."
+            gh release create "${TAG_NAME}" \
+              "${FINAL_APK_PATH}#${APK_NAME}" \
+              --target "${{ github.sha }}" \
+              --title "${RELEASE_TITLE}" \
+              --notes-file "${NOTES_FILE}"
+          fi
