@@ -1,0 +1,155 @@
+package com.ikykalok.Drop.ui.screens.settings
+
+import android.content.Context
+import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
+import com.ikykalok.Drop.BuildConfig
+import com.ikykalok.Drop.domain.model.AppThemeStyle
+import com.ikykalok.Drop.domain.model.ThemeMode
+import com.ikykalok.Drop.domain.repository.SettingsRepository
+import com.ikykalok.Drop.util.FileHelper
+import dagger.hilt.android.lifecycle.HiltViewModel
+import dagger.hilt.android.qualifiers.ApplicationContext
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.update
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import java.io.File
+import javax.inject.Inject
+
+data class SettingsUiState(
+    val themeMode: ThemeMode = ThemeMode.SYSTEM,
+    val appThemeStyle: AppThemeStyle = AppThemeStyle.NEO_BRUTALIST,
+    val dynamicColorEnabled: Boolean = false,
+    val hapticsEnabled: Boolean = true,
+    val selectedAppIcon: String = "default",
+    val defaultOutputDirectory: String = "Downloads/Drop",
+    val cacheSizeFormatted: String = "0 B",
+    val appVersion: String = "v${BuildConfig.VERSION_NAME}",
+    val buildNumber: Int = BuildConfig.VERSION_CODE
+)
+
+@HiltViewModel
+class SettingsViewModel @Inject constructor(
+    private val settingsRepository: SettingsRepository,
+    @param:ApplicationContext private val context: Context
+) : ViewModel() {
+
+    private val _uiState = MutableStateFlow(SettingsUiState())
+    val uiState: StateFlow<SettingsUiState> = _uiState.asStateFlow()
+
+    init {
+        viewModelScope.launch {
+            settingsRepository.themeMode.collect { mode ->
+                _uiState.update { it.copy(themeMode = mode) }
+            }
+        }
+        viewModelScope.launch {
+            settingsRepository.outputFolderName.collect { folderName ->
+                _uiState.update { it.copy(defaultOutputDirectory = folderName) }
+            }
+        }
+        viewModelScope.launch {
+            settingsRepository.dynamicColorEnabled.collect { enabled ->
+                _uiState.update { it.copy(dynamicColorEnabled = enabled) }
+            }
+        }
+        viewModelScope.launch {
+            settingsRepository.appThemeStyle.collect { style ->
+                _uiState.update { it.copy(appThemeStyle = style) }
+            }
+        }
+        viewModelScope.launch {
+            settingsRepository.hapticsEnabled.collect { enabled ->
+                _uiState.update { it.copy(hapticsEnabled = enabled) }
+            }
+        }
+        viewModelScope.launch {
+            settingsRepository.selectedAppIcon.collect { iconId ->
+                _uiState.update { it.copy(selectedAppIcon = iconId) }
+            }
+        }
+    }
+
+    fun selectAppIcon(iconId: String) {
+        viewModelScope.launch {
+            val applied = withContext(Dispatchers.Default) {
+                com.ikykalok.Drop.util.AppIconManager.applyIcon(context, iconId)
+            }
+            settingsRepository.setSelectedAppIcon(applied.id)
+        }
+    }
+
+    fun setHapticsEnabled(enabled: Boolean) {
+        viewModelScope.launch {
+            settingsRepository.setHapticsEnabled(enabled)
+        }
+    }
+
+    fun setAppThemeStyle(style: AppThemeStyle) {
+        viewModelScope.launch {
+            settingsRepository.setAppThemeStyle(style)
+        }
+    }
+
+    fun setDynamicColorEnabled(enabled: Boolean) {
+        viewModelScope.launch {
+            settingsRepository.setDynamicColorEnabled(enabled)
+        }
+    }
+
+    fun calculateCacheSize(context: Context) {
+        viewModelScope.launch {
+            val size = withContext(Dispatchers.IO) {
+                val cacheDirs = mutableListOf<File>()
+                context.cacheDir?.let { cacheDirs.add(it) }
+                context.externalCacheDir?.let { cacheDirs.add(it) }
+                
+                cacheDirs.sumOf { dir ->
+                    if (dir.exists()) {
+                        dir.walkTopDown().filter { it.isFile }.sumOf { it.length() }
+                    } else 0L
+                }
+            }
+            _uiState.update { it.copy(cacheSizeFormatted = FileHelper.formatFileSize(size)) }
+        }
+    }
+
+    fun clearCache(context: Context) {
+        viewModelScope.launch {
+            withContext(Dispatchers.IO) {
+                val cacheDirs = mutableListOf<File>()
+                context.cacheDir?.let { cacheDirs.add(it) }
+                context.externalCacheDir?.let { cacheDirs.add(it) }
+                
+                cacheDirs.forEach { dir ->
+                    if (dir.exists()) {
+                        dir.listFiles()?.forEach { file ->
+                            try {
+                                file.deleteRecursively()
+                            } catch (e: Exception) {
+                                // Ignore files that cannot be deleted
+                            }
+                        }
+                    }
+                }
+            }
+            calculateCacheSize(context)
+        }
+    }
+
+    fun setThemeMode(mode: ThemeMode) {
+        viewModelScope.launch {
+            settingsRepository.setThemeMode(mode)
+        }
+    }
+
+    fun updateOutputFolderName(name: String) {
+        viewModelScope.launch {
+            settingsRepository.setOutputFolderName(name)
+        }
+    }
+}

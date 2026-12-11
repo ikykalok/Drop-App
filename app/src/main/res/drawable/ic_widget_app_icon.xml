@@ -1,0 +1,24 @@
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="48dp"
+    android:height="48dp"
+    android:viewportWidth="48"
+    android:viewportHeight="48">
+    <!-- Drop Warm Paper Squircle with Crisp Ink Outline -->
+    <path
+        android:fillColor="#ECEBE6"
+        android:strokeColor="#1F1A1B"
+        android:strokeWidth="1.5"
+        android:pathData="M13,4 L35,4 A9,9 0 0,1 44,13 L44,35 A9,9 0 0,1 35,44 L13,44 A9,9 0 0,1 4,35 L4,13 A9,9 0 0,1 13,4 Z" />
+    <!-- Subtle Drop Pixel Backing -->
+    <path
+        android:fillColor="#A8A69F"
+        android:pathData="M17,13h10v3h3v3h3v17H17V13z" />
+    <!-- Drop Pixel File Body -->
+    <path
+        android:fillColor="#1F1A1B"
+        android:pathData="M15,11h11v3h3v3h3v17H15V11z" />
+    <!-- Top Accent Bar & Pixel Smile -->
+    <path
+        android:fillColor="#ECEBE6"
+        android:pathData="M17.5,14h5v2h-5v-2zM18.5,22h3v2h-3v-2zM25.5,22h3v2h-3v-2zM20,26h2v2h-2v-2zM22,28h3v2h-3v-2zM25,26h2v2h-2v-2z" />
+</vector>

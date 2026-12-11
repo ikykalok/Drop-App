@@ -1,0 +1,95 @@
+# Drop — .gitignore
+
+# ===========================
+# Android / Gradle
+# ===========================
+*.iml
+.gradle/
+/local.properties
+local.properties
+.DS_Store
+/build
+build/
+/captures
+.externalNativeBuild
+.cxx
+.agents
+
+# ===========================
+# App build outputs
+# ===========================
+/app/build
+/app/release
+outputs/
+dist/
+*.apk
+*.aab
+*.ap_
+*.jks
+*.keystore
+
+# ===========================
+# Documentation (not for repo)
+# ===========================
+/docs/
+*.md
+!README.md
+!CODE_OF_CONDUCT.md
+!CONTRIBUTING.md
+!SECURITY.md
+!RELEASE_INFO.md
+!release.md
+
+# ===========================
+# IDE
+# ===========================
+/.idea/*
+!/.idea/codeStyles
+!/.idea/codeStyles/codeStyleConfig.xml
+*.swp
+*~
+
+# ===========================
+# OS generated files
+# ===========================
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# ===========================
+# Node/npm (if using any tools)
+# ===========================
+node_modules/
+package-lock.json
+
+# ===========================
+# Python (if using scripts)
+# ===========================
+__pycache__/
+*.py[cod]
+*$py.class
+.Python
+env/
+venv/
+.venv/
+
+# ===========================
+# Temporary files
+# ===========================
+*.tmp
+*.temp
+*.log
+*.bak
+*.orig
+scratch
+
+# Keystore files
+keystore_base64.txt
+keystore
+
+# Kotlin build directories
+.kotlin/

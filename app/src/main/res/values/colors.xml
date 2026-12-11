@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="purple_200">#FFBB86FC</color>
+    <color name="purple_500">#FF6200EE</color>
+    <color name="purple_700">#FF3700B3</color>
+    <color name="teal_200">#FF03DAC5</color>
+    <color name="teal_700">#FF018786</color>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+    <color name="midnight_blue">#FF05070A</color>
+    <color name="premium_off_white">#FFF1F5F9</color>
+    <color name="splash_yellow">#FFFBEC31</color>
+
+    <!-- Material 3 Widget Preview Tokens (Light) -->
+    <color name="widget_preview_bg">#FFF8F6</color>
+    <color name="widget_preview_border">#E8D5D5</color>
+    <color name="widget_preview_surface_item">#F3E4E4</color>
+    <color name="widget_preview_card_action">#EFE0DF</color>
+    <color name="widget_preview_primary">#8F4C54</color>
+    <color name="widget_preview_on_primary">#FFFFFF</color>
+    <color name="widget_preview_secondary">#E6D3D4</color>
+    <color name="widget_preview_on_secondary">#534344</color>
+    <color name="widget_preview_text_primary">#1F1A1B</color>
+    <color name="widget_preview_text_secondary">#755659</color>
+    <color name="widget_preview_text_tertiary">#9B7A7D</color>
+
+    <!-- Material 3 App Shortcut Tokens (Yellow Brand Squircle + Black Icons) -->
+    <color name="shortcut_icon_bg">#FBEC31</color>
+    <color name="shortcut_icon_fg">#000000</color>
+</resources>
