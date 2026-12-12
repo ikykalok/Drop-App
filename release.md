@@ -1,13 +1,12 @@
-# Drop v1.0.2
+# Drop v1.0.3
 
 ### What's New
-- **Redesigned App Shortcut Icons:** Replaced all 4 long-press launcher shortcut icons (`Convert PDF`, `Convert Image`, `Conversion History`, `Settings`) with crisp, Drop-branded monochrome icons that adapt cleanly to both Light and Dark launcher themes.
-- **Upgraded App Widgets:** Polished Glance home screen widgets and updated widget picker previews (`Drop`, `Recent Conversions`, `Quick Actions`) to match Drop's flat Neo-Brutalist identity.
-- **One-Command Release Build:** Pre-configured Gradle to automatically output a signed universal `Drop-v1.0.2.apk` with zero manual inputs.
-- **Stability & Polish:** Updated version metadata (`v1.0.2`, build `3`) across Settings and About screens.
+- **Major Performance & Smoothness Overhaul:** Eliminated UI-thread bitmap decoding freezes across Settings, About, and the App Icon switcher by downscaling icon previews (`144x144`) and loading all thumbnails/logos asynchronously via Coil.
+- **Release Optimization:** Explicitly locked `isDebuggable = false` alongside R8 bytecode optimization for crisp 60/120fps scrolling and instant screen transitions.
+- **Permanent Release Signing:** Configured a permanent release signing key across local builds and GitHub Actions so all future updates install cleanly over existing versions without uninstalling.
 
 ---
 
 - **App Name:** `Drop`
-- **Version:** `v1.0.2`
+- **Version:** `v1.0.3`
 - **Package ID:** `com.ikykalok.Drop`

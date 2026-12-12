@@ -87,9 +87,18 @@ venv/
 *.orig
 scratch
 
-# Keystore files
+# Keystore & signing credentials (strictly local)
+signing/
+*.jks
+*.keystore
+keystore.properties
+SIGNING_CREDENTIALS_BACKUP.txt
 keystore_base64.txt
 keystore
+
+# Reference-only original source (never push)
+orignal app/
+original app/
 
 # Kotlin build directories
 .kotlin/

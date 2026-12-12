@@ -50,7 +50,9 @@ import androidx.compose.ui.unit.sp
 import kotlin.math.roundToInt
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import coil.compose.AsyncImage
 import coil.compose.SubcomposeAsyncImage
+import coil.request.ImageRequest
 import com.ikykalok.Drop.R
 import com.ikykalok.Drop.domain.model.AppThemeStyle
 import com.ikykalok.Drop.domain.model.ThemeMode
@@ -700,8 +702,16 @@ fun SettingsScreenContent(
                         .padding(20.dp),
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
-                    Image(
-                        painter = painterResource(id = R.drawable.ic_drop_logo),
+                    val logoContext = LocalContext.current
+                    val logoRequest = remember {
+                        ImageRequest.Builder(logoContext)
+                            .data(R.drawable.ic_drop_logo)
+                            .size(192)
+                            .crossfade(false)
+                            .build()
+                    }
+                    AsyncImage(
+                        model = logoRequest,
                         contentDescription = "Drop Logo",
                         contentScale = ContentScale.Fit,
                         modifier = Modifier

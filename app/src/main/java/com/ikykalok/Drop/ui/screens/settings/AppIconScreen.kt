@@ -2,7 +2,6 @@ package com.ikykalok.Drop.ui.screens.settings
 
 import android.widget.Toast
 import androidx.compose.foundation.BorderStroke
-import androidx.compose.foundation.Image
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -50,13 +49,14 @@ import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
-import androidx.compose.ui.res.painterResource
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
+import coil.compose.AsyncImage
+import coil.request.ImageRequest
 import com.ikykalok.Drop.util.AppIconCatalog
 import com.ikykalok.Drop.util.AppIconOption
 import kotlinx.coroutines.launch
@@ -199,8 +199,16 @@ private fun AppIconRow(
                 .padding(horizontal = 14.dp, vertical = 12.dp),
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Image(
-                painter = painterResource(id = option.previewRes),
+            val context = LocalContext.current
+            val imageRequest = remember(option.previewRes) {
+                ImageRequest.Builder(context)
+                    .data(option.previewRes)
+                    .size(160)
+                    .crossfade(false)
+                    .build()
+            }
+            AsyncImage(
+                model = imageRequest,
                 contentDescription = option.name,
                 contentScale = if (option.id == AppIconCatalog.DEFAULT_ID) ContentScale.Fit else ContentScale.Crop,
                 modifier = Modifier

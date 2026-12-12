@@ -15,12 +15,20 @@ android {
         applicationId = "com.ikykalok.Drop"
         minSdk = 26
         targetSdk = 36
-        versionCode = 3
-        versionName = "1.0.2"
+        versionCode = 4
+        versionName = "1.0.3"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
             useSupportLibrary = true
+        }
+    }
+
+    val keystoreProperties = Properties()
+    val keystorePropsFile = rootProject.file("keystore.properties")
+    if (keystorePropsFile.exists()) {
+        keystorePropsFile.inputStream().use { stream ->
+            keystoreProperties.load(stream)
         }
     }
 
@@ -32,14 +40,18 @@ android {
         }
     }
 
-    val releaseStoreFilePath: String? = localProperties.getProperty("storeFile")
-        ?: System.getenv("DROP_STORE_FILE")
-    val releaseStorePassword: String? = localProperties.getProperty("storePassword")
-        ?: System.getenv("DROP_STORE_PASSWORD")
-    val releaseKeyAlias: String? = localProperties.getProperty("keyAlias")
-        ?: System.getenv("DROP_KEY_ALIAS")
-    val releaseKeyPassword: String? = localProperties.getProperty("keyPassword")
-        ?: System.getenv("DROP_KEY_PASSWORD")
+    val releaseStoreFilePath: String? = System.getenv("DROP_STORE_FILE")
+        ?: keystoreProperties.getProperty("storeFile")
+        ?: localProperties.getProperty("storeFile")
+    val releaseStorePassword: String? = System.getenv("DROP_STORE_PASSWORD")
+        ?: keystoreProperties.getProperty("storePassword")
+        ?: localProperties.getProperty("storePassword")
+    val releaseKeyAlias: String? = System.getenv("DROP_KEY_ALIAS")
+        ?: keystoreProperties.getProperty("keyAlias")
+        ?: localProperties.getProperty("keyAlias")
+    val releaseKeyPassword: String? = System.getenv("DROP_KEY_PASSWORD")
+        ?: keystoreProperties.getProperty("keyPassword")
+        ?: localProperties.getProperty("keyPassword")
 
     val hasReleaseSigning = !releaseStoreFilePath.isNullOrBlank() &&
         file(releaseStoreFilePath).exists() &&
@@ -65,6 +77,7 @@ android {
             }
         }
         release {
+            isDebuggable = false
             isMinifyEnabled = true
             isShrinkResources = false
             proguardFiles(
