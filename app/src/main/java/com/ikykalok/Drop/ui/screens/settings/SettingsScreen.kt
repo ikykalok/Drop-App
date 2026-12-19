@@ -68,7 +68,7 @@ import com.ikykalok.Drop.ui.theme.isNeoBrutalist
 fun SettingsScreen(
     onNavigateBack: () -> Unit = {},
     onCheckForUpdates: () -> Unit = {},
-    onNavigateToAppIcon: () -> Unit = {},
+    onNavigateToAppearance: () -> Unit = {},
     onNavigateToAbout: () -> Unit = {},
     viewModel: SettingsViewModel = hiltViewModel()
 ) {
@@ -91,7 +91,7 @@ fun SettingsScreen(
         },
         onOutputFolderChange = viewModel::updateOutputFolderName,
         onCheckForUpdates = onCheckForUpdates,
-        onNavigateToAppIcon = onNavigateToAppIcon,
+        onNavigateToAppearance = onNavigateToAppearance,
         onNavigateToAbout = onNavigateToAbout,
         onStarGithub = {
             val intent = Intent(Intent.ACTION_VIEW, Uri.parse("https://github.com/ikykalok/Drop-Website-And-Apk"))
@@ -144,7 +144,7 @@ fun SettingsScreenContent(
     onClearCache: () -> Unit,
     onOutputFolderChange: (String) -> Unit,
     onCheckForUpdates: () -> Unit,
-    onNavigateToAppIcon: () -> Unit = {},
+    onNavigateToAppearance: () -> Unit = {},
     onNavigateToAbout: () -> Unit = {},
     onStarGithub: () -> Unit,
     onOpenDeveloperProfile: () -> Unit = {},
@@ -758,19 +758,16 @@ fun SettingsScreenContent(
                 }
             }
 
-            val isDark = false
+            val isDark = MaterialTheme.colorScheme.surface.luminance() < 0.5f
 
-            // Appearance Section — App Icon only (Light Flat Neo-Brutalist theme is locked)
-            val activeIconName = remember(state.selectedAppIcon) {
-                com.ikykalok.Drop.util.AppIconCatalog.findById(state.selectedAppIcon).name
-            }
-            SettingsSection(title = "Appearance") {
+            // Appearance Hub Entry (Themes, colors, fonts & app icon)
+            SettingsSection(title = "Personalization") {
                 SettingsItem(
-                    title = "App Icon",
-                    description = activeIconName,
-                    icon = Icons.Default.Apps,
-                    containerColor = Color(0xFFFFF8E1),
-                    contentColor = Color(0xFFF57C00),
+                    title = "Appearance",
+                    description = "Themes, colors, fonts & app icon",
+                    icon = Icons.Default.Palette,
+                    containerColor = if (isDark) Color(0xFFFFA000).copy(alpha = 0.20f) else Color(0xFFFFF8E1),
+                    contentColor = if (isDark) Color(0xFFFFD54F) else Color(0xFFF57C00),
                     trailingContent = {
                         Icon(
                             imageVector = Icons.Default.ChevronRight,
@@ -779,7 +776,7 @@ fun SettingsScreenContent(
                             modifier = Modifier.size(20.dp)
                         )
                     },
-                    onClick = onNavigateToAppIcon
+                    onClick = onNavigateToAppearance
                 )
             }
 
@@ -954,8 +951,8 @@ fun SettingsScreenContent(
                     title = "About",
                     description = "${state.appVersion} • Developer & Support",
                     icon = Icons.Default.Info,
-                    containerColor = Color(0xFFE0F7FA),
-                    contentColor = Color(0xFF0097A7),
+                    containerColor = if (isDark) Color(0xFF00BCD4).copy(alpha = 0.20f) else Color(0xFFE0F7FA),
+                    contentColor = if (isDark) Color(0xFF4DD0E1) else Color(0xFF0097A7),
                     trailingContent = {
                         Icon(
                             imageVector = Icons.Default.ChevronRight,

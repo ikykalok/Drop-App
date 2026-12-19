@@ -37,7 +37,7 @@ class MainViewModel @Inject constructor(
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.Eagerly,
-            initialValue = com.ikykalok.Drop.domain.model.ThemeMode.SYSTEM
+            initialValue = com.ikykalok.Drop.domain.model.ThemeMode.LIGHT
         )
 
     val dynamicColorEnabled: StateFlow<Boolean> = settingsRepository.dynamicColorEnabled
@@ -45,6 +45,34 @@ class MainViewModel @Inject constructor(
             scope = viewModelScope,
             started = SharingStarted.Eagerly,
             initialValue = false
+        )
+
+    val selectedFont: StateFlow<String> = settingsRepository.selectedFont
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.Eagerly,
+            initialValue = com.ikykalok.Drop.domain.model.AppFont.SYSTEM.value
+        )
+
+    val customFontPath: StateFlow<String> = settingsRepository.customFontPath
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.Eagerly,
+            initialValue = ""
+        )
+
+    val themeColorArgb: StateFlow<Int> = settingsRepository.themeColorArgb
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.Eagerly,
+            initialValue = 0
+        )
+
+    val highRefreshRate: StateFlow<Boolean> = settingsRepository.highRefreshRate
+        .stateIn(
+            scope = viewModelScope,
+            started = SharingStarted.Eagerly,
+            initialValue = true
         )
 
     /** Visual style (Neo-Brutalist by default). Read before the first frame. */

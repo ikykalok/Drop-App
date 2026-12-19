@@ -99,6 +99,9 @@ keystore
 # Reference-only original source (never push)
 orignal app/
 original app/
+appreance/
+appearance/
+new icon/
 
 # Kotlin build directories
 .kotlin/

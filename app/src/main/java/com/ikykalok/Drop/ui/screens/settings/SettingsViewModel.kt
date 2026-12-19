@@ -21,9 +21,13 @@ import java.io.File
 import javax.inject.Inject
 
 data class SettingsUiState(
-    val themeMode: ThemeMode = ThemeMode.SYSTEM,
+    val themeMode: ThemeMode = ThemeMode.LIGHT,
     val appThemeStyle: AppThemeStyle = AppThemeStyle.NEO_BRUTALIST,
     val dynamicColorEnabled: Boolean = false,
+    val themeColorArgb: Int = 0,
+    val selectedFont: String = com.ikykalok.Drop.domain.model.AppFont.SYSTEM.value,
+    val customFontPath: String = "",
+    val highRefreshRate: Boolean = true,
     val hapticsEnabled: Boolean = true,
     val selectedAppIcon: String = "default",
     val defaultOutputDirectory: String = "Downloads/Drop",
@@ -71,6 +75,50 @@ class SettingsViewModel @Inject constructor(
             settingsRepository.selectedAppIcon.collect { iconId ->
                 _uiState.update { it.copy(selectedAppIcon = iconId) }
             }
+        }
+        viewModelScope.launch {
+            settingsRepository.selectedFont.collect { font ->
+                _uiState.update { it.copy(selectedFont = font) }
+            }
+        }
+        viewModelScope.launch {
+            settingsRepository.customFontPath.collect { path ->
+                _uiState.update { it.copy(customFontPath = path) }
+            }
+        }
+        viewModelScope.launch {
+            settingsRepository.themeColorArgb.collect { argb ->
+                _uiState.update { it.copy(themeColorArgb = argb) }
+            }
+        }
+        viewModelScope.launch {
+            settingsRepository.highRefreshRate.collect { enabled ->
+                _uiState.update { it.copy(highRefreshRate = enabled) }
+            }
+        }
+    }
+
+    fun setSelectedFont(fontValue: String) {
+        viewModelScope.launch {
+            settingsRepository.setSelectedFont(fontValue)
+        }
+    }
+
+    fun setCustomFontPath(path: String) {
+        viewModelScope.launch {
+            settingsRepository.setCustomFontPath(path)
+        }
+    }
+
+    fun setThemeColorArgb(argb: Int) {
+        viewModelScope.launch {
+            settingsRepository.setThemeColorArgb(argb)
+        }
+    }
+
+    fun setHighRefreshRate(enabled: Boolean) {
+        viewModelScope.launch {
+            settingsRepository.setHighRefreshRate(enabled)
         }
     }
 

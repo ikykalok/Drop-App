@@ -17,6 +17,9 @@
 -keep class com.ikykalok.Drop.util.AppIconManager { *; }
 -keep class com.ikykalok.Drop.util.AppIconCatalog { *; }
 -keep class com.ikykalok.Drop.util.AppIconOption { *; }
+-keep class com.ikykalok.Drop.util.CustomIconShortcut { *; }
+-keep class com.ikykalok.Drop.domain.model.AppFont { *; }
+-keep class com.ikykalok.Drop.domain.model.ThemeMode { *; }
 
 # ML Kit specific rules to prevent text recognition models and internal classes from being stripped in Release builds
 -keep class com.google.mlkit.** { *; }

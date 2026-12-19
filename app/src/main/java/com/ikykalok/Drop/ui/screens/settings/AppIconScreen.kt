@@ -1,9 +1,14 @@
 package com.ikykalok.Drop.ui.screens.settings
 
+import android.graphics.Bitmap
 import android.widget.Toast
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.PickVisualMediaRequest
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
+import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
@@ -23,6 +28,7 @@ import androidx.compose.foundation.selection.selectable
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material.icons.outlined.PhotoLibrary
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -39,12 +45,13 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.TopAppBarDefaults
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
-import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.hapticfeedback.HapticFeedbackType
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
@@ -57,9 +64,13 @@ import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import coil.compose.AsyncImage
 import coil.request.ImageRequest
+import com.ikykalok.Drop.R
 import com.ikykalok.Drop.util.AppIconCatalog
 import com.ikykalok.Drop.util.AppIconOption
+import com.ikykalok.Drop.util.CustomIconShortcut
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -73,6 +84,60 @@ fun AppIconScreen(
     val snackbarHostState = remember { SnackbarHostState() }
     val scope = rememberCoroutineScope()
     val icons = remember { AppIconCatalog.all }
+
+    var customIconSource by remember { mutableStateOf<Bitmap?>(null) }
+    val pickCustomIcon = rememberLauncherForActivityResult(
+        ActivityResultContracts.PickVisualMedia()
+    ) { uri ->
+        if (uri == null) return@rememberLauncherForActivityResult
+        scope.launch {
+            val bitmap = withContext(Dispatchers.IO) { CustomIconShortcut.decode(context, uri) }
+            if (bitmap != null) {
+                customIconSource = bitmap
+            } else {
+                snackbarHostState.showSnackbar("Could not load selected image")
+            }
+        }
+    }
+
+    fun startCustomIcon() {
+        if (!CustomIconShortcut.isSupported(context)) {
+            scope.launch {
+                snackbarHostState.showSnackbar("Home-screen shortcut pinning is not supported by your launcher")
+            }
+            return
+        }
+        pickCustomIcon.launch(
+            PickVisualMediaRequest(ActivityResultContracts.PickVisualMedia.ImageOnly)
+        )
+    }
+
+    fun addCustomIcon(source: Bitmap, zoom: Float, panX: Float, panY: Float, label: String) {
+        scope.launch {
+            val result = withContext(Dispatchers.IO) {
+                val icon = CustomIconShortcut.render(source, zoom, panX, panY)
+                CustomIconShortcut.pin(context, icon, label)
+            }
+            val msg = when (result) {
+                CustomIconShortcut.PinResult.REQUESTED -> "Confirm on your home screen to add the custom icon"
+                CustomIconShortcut.PinResult.UPDATED -> "Custom home-screen icon updated"
+                CustomIconShortcut.PinResult.FAILED -> "Could not add custom home-screen icon"
+            }
+            snackbarHostState.showSnackbar(msg)
+        }
+    }
+
+    customIconSource?.let { source ->
+        CustomIconEditorDialog(
+            source = source,
+            defaultLabel = context.getString(R.string.app_name),
+            onDismiss = { customIconSource = null },
+            onConfirm = { zoom, panX, panY, label ->
+                customIconSource = null
+                addCustomIcon(source, zoom, panX, panY, label)
+            }
+        )
+    }
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
@@ -122,13 +187,63 @@ fun AppIconScreen(
                 contentPadding = PaddingValues(horizontal = 16.dp, vertical = 16.dp),
                 verticalArrangement = Arrangement.spacedBy(10.dp)
             ) {
+                item(key = "custom_icon_card", contentType = "custom_icon") {
+                    Surface(
+                        shape = RoundedCornerShape(18.dp),
+                        color = MaterialTheme.colorScheme.surface,
+                        border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.outline),
+                        shadowElevation = 0.dp,
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .clip(RoundedCornerShape(18.dp))
+                            .clickable(onClick = ::startCustomIcon)
+                    ) {
+                        Row(
+                            modifier = Modifier
+                                .fillMaxWidth()
+                                .padding(horizontal = 16.dp, vertical = 16.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Box(
+                                modifier = Modifier
+                                    .size(44.dp)
+                                    .clip(RoundedCornerShape(12.dp))
+                                    .background(MaterialTheme.colorScheme.primaryContainer)
+                                    .border(1.5.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(12.dp)),
+                                contentAlignment = Alignment.Center
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Outlined.PhotoLibrary,
+                                    contentDescription = null,
+                                    tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                    modifier = Modifier.size(22.dp)
+                                )
+                            }
+                            Spacer(modifier = Modifier.width(14.dp))
+                            Column(modifier = Modifier.weight(1f)) {
+                                Text(
+                                    text = "Custom icon",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.onSurface
+                                )
+                                Text(
+                                    text = "Use a picture from your gallery as an icon on your home screen",
+                                    style = MaterialTheme.typography.bodySmall,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                    }
+                }
+
                 item(key = "header", contentType = "header") {
                     Text(
                         text = "Choose your launcher icon",
                         style = MaterialTheme.typography.titleSmall,
                         fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(start = 4.dp, bottom = 4.dp)
+                        color = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.padding(start = 4.dp, top = 8.dp, bottom = 2.dp)
                     )
                 }
 
@@ -174,7 +289,7 @@ private fun AppIconRow(
 ) {
     val outlineColor = MaterialTheme.colorScheme.outline
     val containerColor = if (isSelected) {
-        Color(0xFFFEF08A).copy(alpha = 0.45f)
+        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.55f)
     } else {
         MaterialTheme.colorScheme.surface
     }
@@ -182,7 +297,7 @@ private fun AppIconRow(
     Surface(
         shape = RoundedCornerShape(18.dp),
         color = containerColor,
-        border = BorderStroke(if (isSelected) 2.dp else 1.5.dp, outlineColor),
+        border = BorderStroke(if (isSelected) 2.dp else 1.5.dp, if (isSelected) MaterialTheme.colorScheme.primary else outlineColor),
         shadowElevation = 0.dp,
         modifier = Modifier
             .fillMaxWidth()
@@ -214,7 +329,7 @@ private fun AppIconRow(
                 modifier = Modifier
                     .size(50.dp)
                     .clip(RoundedCornerShape(12.dp))
-                    .background(Color(0xFFECEBE6))
+                    .background(MaterialTheme.colorScheme.surfaceVariant)
                     .border(1.5.dp, outlineColor, RoundedCornerShape(12.dp))
             )
 

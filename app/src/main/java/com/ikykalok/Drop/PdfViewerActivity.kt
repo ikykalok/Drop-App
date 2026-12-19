@@ -127,12 +127,19 @@ class PdfViewerActivity : ComponentActivity() {
                 if (incomingUri == null || (!isResolving && pdfUri == null)) finish()
             }
 
+            val themeMode by mainViewModel.themeMode.collectAsStateWithLifecycle()
+            val dynamicColorEnabled by mainViewModel.dynamicColorEnabled.collectAsStateWithLifecycle()
+            val themeColorArgb by mainViewModel.themeColorArgb.collectAsStateWithLifecycle()
+            val selectedFont by mainViewModel.selectedFont.collectAsStateWithLifecycle()
+            val customFontPath by mainViewModel.customFontPath.collectAsStateWithLifecycle()
             val hapticsEnabled by mainViewModel.hapticsEnabled.collectAsStateWithLifecycle()
 
             DropTheme(
-                darkTheme = false,
-                dynamicColor = false,
-                appThemeStyle = com.ikykalok.Drop.domain.model.AppThemeStyle.NEO_BRUTALIST,
+                themeMode = themeMode,
+                dynamicColor = dynamicColorEnabled,
+                themeColorArgb = themeColorArgb,
+                selectedFont = selectedFont,
+                customFontPath = customFontPath,
                 hapticsEnabled = hapticsEnabled
             ) {
                 Surface(

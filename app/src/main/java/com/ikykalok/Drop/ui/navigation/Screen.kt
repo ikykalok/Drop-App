@@ -23,7 +23,10 @@ sealed class Screen(val route: String) {
         fun createRoute(historyId: Long) = "history_detail/$historyId"
     }
     data object Settings : Screen("settings")
+    data object Appearance : Screen("appearance")
     data object AppIcon : Screen("app_icon")
+    data object AppFont : Screen("app_font")
+    data object ThemeColors : Screen("theme_colors")
     data object About : Screen("about")
     data object Welcome : Screen("welcome")
     data object Ocr : Screen("ocr")

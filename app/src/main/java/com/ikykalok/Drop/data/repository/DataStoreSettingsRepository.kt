@@ -48,6 +48,10 @@ class DataStoreSettingsRepository @Inject constructor(
         val DYNAMIC_COLOR_ENABLED = booleanPreferencesKey("dynamic_color_enabled")
         val HAPTICS_ENABLED = booleanPreferencesKey("haptics_enabled")
         val SELECTED_APP_ICON = stringPreferencesKey("selected_app_icon")
+        val SELECTED_FONT = stringPreferencesKey("selected_font")
+        val CUSTOM_FONT_PATH = stringPreferencesKey("custom_font_path")
+        val THEME_COLOR_ARGB = intPreferencesKey("theme_color_argb")
+        val HIGH_REFRESH_RATE = booleanPreferencesKey("high_refresh_rate")
         val LAST_PDF_URI = stringPreferencesKey("last_pdf_uri")
         val LAST_PDF_PAGE = intPreferencesKey("last_pdf_page")
         val LAST_PDF_TIMESTAMP = longPreferencesKey("last_pdf_timestamp")
@@ -58,11 +62,11 @@ class DataStoreSettingsRepository @Inject constructor(
     }
 
     override val themeMode: Flow<ThemeMode> = context.dataStore.data.map { preferences ->
-        val modeString = preferences[PreferencesKeys.THEME_MODE] ?: ThemeMode.SYSTEM.name
+        val modeString = preferences[PreferencesKeys.THEME_MODE] ?: ThemeMode.LIGHT.name
         try {
             ThemeMode.valueOf(modeString)
         } catch (_: Exception) {
-            ThemeMode.SYSTEM
+            ThemeMode.LIGHT
         }
     }
 
@@ -261,6 +265,46 @@ class DataStoreSettingsRepository @Inject constructor(
     override suspend fun setSelectedAppIcon(iconId: String) {
         context.dataStore.edit { preferences ->
             preferences[PreferencesKeys.SELECTED_APP_ICON] = iconId
+        }
+    }
+
+    override val selectedFont: Flow<String> = context.dataStore.data.map { preferences ->
+        preferences[PreferencesKeys.SELECTED_FONT] ?: "system"
+    }
+
+    override suspend fun setSelectedFont(fontValue: String) {
+        context.dataStore.edit { preferences ->
+            preferences[PreferencesKeys.SELECTED_FONT] = fontValue
+        }
+    }
+
+    override val customFontPath: Flow<String> = context.dataStore.data.map { preferences ->
+        preferences[PreferencesKeys.CUSTOM_FONT_PATH] ?: ""
+    }
+
+    override suspend fun setCustomFontPath(path: String) {
+        context.dataStore.edit { preferences ->
+            preferences[PreferencesKeys.CUSTOM_FONT_PATH] = path
+        }
+    }
+
+    override val themeColorArgb: Flow<Int> = context.dataStore.data.map { preferences ->
+        preferences[PreferencesKeys.THEME_COLOR_ARGB] ?: 0
+    }
+
+    override suspend fun setThemeColorArgb(argb: Int) {
+        context.dataStore.edit { preferences ->
+            preferences[PreferencesKeys.THEME_COLOR_ARGB] = argb
+        }
+    }
+
+    override val highRefreshRate: Flow<Boolean> = context.dataStore.data.map { preferences ->
+        preferences[PreferencesKeys.HIGH_REFRESH_RATE] ?: true
+    }
+
+    override suspend fun setHighRefreshRate(enabled: Boolean) {
+        context.dataStore.edit { preferences ->
+            preferences[PreferencesKeys.HIGH_REFRESH_RATE] = enabled
         }
     }
 

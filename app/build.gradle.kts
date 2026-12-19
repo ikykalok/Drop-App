@@ -15,8 +15,8 @@ android {
         applicationId = "com.ikykalok.Drop"
         minSdk = 26
         targetSdk = 36
-        versionCode = 4
-        versionName = "1.0.3"
+        versionCode = 5
+        versionName = "1.0.4"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {
@@ -192,6 +192,8 @@ dependencies {
     // AppCompat & ExifInterface
     implementation(libs.androidx.appcompat)
     implementation("androidx.exifinterface:exifinterface:1.3.7")
+    implementation(libs.materialKolor)
+    implementation(libs.androidx.palette)
     
     // Lottie
     implementation(libs.com.airbnb.android.lottie.compose)

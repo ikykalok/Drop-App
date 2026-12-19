@@ -5,128 +5,148 @@ import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.darkColorScheme
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
-import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.SideEffect
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.staticCompositionLocalOf
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalView
+import androidx.compose.ui.text.font.FontFamily
 import androidx.core.view.WindowCompat
+import com.ikykalok.Drop.domain.model.AppFont
 import com.ikykalok.Drop.domain.model.AppThemeStyle
-import com.ikykalok.Drop.domain.model.isBrutalistStyle
+import com.ikykalok.Drop.domain.model.ThemeMode
 import com.ikykalok.Drop.ui.utils.LocalHapticsEnabled
+import com.materialkolor.PaletteStyle
+import com.materialkolor.dynamiccolor.ColorSpec
+import com.materialkolor.rememberDynamicColorScheme
+import java.io.File
 
-private val EmberLightColorScheme = lightColorScheme(
-    primary = EmberPrimaryLight,
-    onPrimary = EmberOnPrimaryLight,
-    primaryContainer = EmberPrimaryContainerLight,
-    onPrimaryContainer = EmberOnPrimaryContainerLight,
-    secondary = EmberSecondaryLight,
-    onSecondary = EmberOnSecondaryLight,
-    secondaryContainer = EmberSecondaryContainerLight,
-    onSecondaryContainer = EmberOnSecondaryContainerLight,
-    tertiary = EmberTertiaryLight,
-    onTertiary = EmberOnTertiaryLight,
-    tertiaryContainer = EmberTertiaryContainerLight,
-    onTertiaryContainer = EmberOnTertiaryContainerLight,
-    background = EmberBackgroundLight,
-    onBackground = EmberOnBackgroundLight,
-    surface = EmberSurfaceLight,
-    onSurface = EmberOnSurfaceLight,
-    surfaceVariant = EmberSurfaceVariantLight,
-    onSurfaceVariant = EmberOnSurfaceVariantLight,
-    surfaceContainerLowest = EmberSurfaceLowestLight,
-    surfaceContainerLow = EmberSurfaceLowLight,
-    surfaceContainer = EmberSurfaceContainerLight,
-    surfaceContainerHigh = EmberSurfaceHighLight,
-    surfaceContainerHighest = EmberSurfaceHighestLight,
-    outline = EmberOutlineLight,
-    outlineVariant = EmberOutlineVariantLight,
-    error = Color(0xFFBA1A1A),
-    onError = Color(0xFFFFFFFF),
-    errorContainer = Color(0xFFFFDAD6),
-    onErrorContainer = Color(0xFF410002),
-    inverseSurface = EmberInverseSurfaceLight,
-    inverseOnSurface = EmberInverseOnSurfaceLight,
-    inversePrimary = EmberInversePrimaryLight,
-    scrim = Color(0xFF000000)
-)
+val DefaultThemeColor = Color(0xFFED5564)
 
-private val EmberDarkColorScheme = darkColorScheme(
-    primary = EmberPrimaryDark,
-    onPrimary = EmberOnPrimaryDark,
-    primaryContainer = EmberPrimaryContainerDark,
-    onPrimaryContainer = EmberOnPrimaryContainerDark,
-    secondary = EmberSecondaryDark,
-    onSecondary = EmberOnSecondaryDark,
-    secondaryContainer = EmberSecondaryContainerDark,
-    onSecondaryContainer = EmberOnSecondaryContainerDark,
-    tertiary = EmberTertiaryDark,
-    onTertiary = EmberOnTertiaryDark,
-    tertiaryContainer = EmberTertiaryContainerDark,
-    onTertiaryContainer = EmberOnTertiaryContainerDark,
-    background = EmberBackgroundDark,
-    onBackground = EmberOnBackgroundDark,
-    surface = EmberSurfaceDark,
-    onSurface = EmberOnSurfaceDark,
-    surfaceVariant = EmberSurfaceVariantDark,
-    onSurfaceVariant = EmberOnSurfaceVariantDark,
-    surfaceContainerLowest = EmberSurfaceLowestDark,
-    surfaceContainerLow = EmberSurfaceLowDark,
-    surfaceContainer = EmberSurfaceContainerDark,
-    surfaceContainerHigh = EmberSurfaceHighDark,
-    surfaceContainerHighest = EmberSurfaceHighestDark,
-    outline = EmberOutlineDark,
-    outlineVariant = EmberOutlineVariantDark,
-    error = Color(0xFFFFB4AB),
-    onError = Color(0xFF690005),
-    errorContainer = Color(0xFF93000A),
-    onErrorContainer = Color(0xFFFFDAD6),
-    inverseSurface = EmberInverseSurfaceDark,
-    inverseOnSurface = EmberInverseOnSurfaceDark,
-    inversePrimary = EmberInversePrimaryDark,
-    scrim = Color(0xFF000000)
-)
-
-/**
- * The design language in effect for the composition below
- * [DropTheme]. The palette ([resolveThemeScheme]) already switches
- * on it, but the v2.0.0 components also restyle themselves — ink
- * borders, hard shadows, pastel fills — and those must exist ONLY
- * under Neo-Brutalist. Components read [isNeoBrutalist] and fall back
- * to the original Ember/Material look under SYSTEM. Default is
- * Neo-Brutalist, so previews (which don't set a style) show the
- * redesigned look.
- */
 val LocalAppThemeStyle = staticCompositionLocalOf { AppThemeStyle.NEO_BRUTALIST }
 
-/**
- * True only under the Neo-Brutalist design style. The single gate for
- * every brutalist treatment in the components: read this, never the
- * style enum directly, so a missed gate is a grep away.
- */
 val isNeoBrutalist: Boolean
     @Composable
     @ReadOnlyComposable
     get() = true
 
 @Composable
+fun resolveActiveFontFamily(selectedFont: String, customFontPath: String): FontFamily =
+    remember(selectedFont, customFontPath) {
+        when (AppFont.fromValue(selectedFont)) {
+            AppFont.SYSTEM -> FontFamily.Default
+            AppFont.GOOGLE_SANS -> GoogleSansFontFamily
+            AppFont.SANS_FLEX -> SansFlexFontFamily
+            AppFont.OUTFIT -> OutfitFontFamily
+            AppFont.PLUS_JAKARTA_SANS -> PlusJakartaSansFontFamily
+            AppFont.CUSTOM -> {
+                runCatching {
+                    val f = File(customFontPath)
+                    if (customFontPath.isNotEmpty() && f.exists()) {
+                        val typeface = android.graphics.Typeface.createFromFile(f)
+                        FontFamily(androidx.compose.ui.text.font.Typeface(typeface))
+                    } else {
+                        FontFamily.Default
+                    }
+                }.getOrDefault(FontFamily.Default)
+            }
+        }
+    }
+
+@Composable
 fun DropTheme(
+    themeMode: ThemeMode = ThemeMode.LIGHT,
     darkTheme: Boolean = false,
     dynamicColor: Boolean = false,
+    themeColorArgb: Int = DefaultThemeColor.toArgb(),
+    selectedFont: String = AppFont.SYSTEM.value,
+    customFontPath: String = "",
     appThemeStyle: AppThemeStyle = AppThemeStyle.NEO_BRUTALIST,
     hapticsEnabled: Boolean = true,
     content: @Composable () -> Unit
 ) {
-    val lockedDarkTheme = false
-    val lockedStyle = AppThemeStyle.NEO_BRUTALIST
-    val colorScheme: ColorScheme = NeoBrutalistLightColorScheme
+    val context = LocalContext.current
+    val systemDark = isSystemInDarkTheme()
+
+    val isNothingTheme = themeMode == ThemeMode.NOTHING || themeMode == ThemeMode.NOTHING_LIGHT
+    val isMonochrome = themeMode == ThemeMode.MONOCHROME || themeMode == ThemeMode.MONOCHROME_OLED
+    val pureBlack = themeMode == ThemeMode.AMOLED || themeMode == ThemeMode.MONOCHROME_OLED || themeMode == ThemeMode.NOTHING
+
+    val isDark = when (themeMode) {
+        ThemeMode.NOTHING -> true
+        ThemeMode.NOTHING_LIGHT -> false
+        ThemeMode.LIGHT -> false
+        ThemeMode.DARK -> true
+        ThemeMode.AMOLED -> true
+        ThemeMode.MONOCHROME -> systemDark
+        ThemeMode.MONOCHROME_OLED -> true
+        ThemeMode.SYSTEM -> systemDark
+    }
+
+    val themeColor = remember(themeColorArgb) {
+        if (themeColorArgb == 0) DefaultThemeColor else Color(themeColorArgb)
+    }
+
+    val useSystemDynamic = !isNothingTheme &&
+        !isMonochrome &&
+        dynamicColor &&
+        themeColor == DefaultThemeColor &&
+        Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
+
+    val baseColorScheme: ColorScheme = when {
+        isNothingTheme -> remember(isDark) { nothingColorScheme(isDark) }
+        isMonochrome -> {
+            val dynamicMono = rememberDynamicColorScheme(
+                seedColor = Color(0xFF808080),
+                isDark = isDark,
+                specVersion = ColorSpec.SpecVersion.SPEC_2025,
+                style = PaletteStyle.Monochrome,
+            )
+            remember(dynamicMono) { dynamicMono.toGrayscaleColorScheme() }
+        }
+        useSystemDynamic -> {
+            if (isDark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
+        }
+        themeColor != DefaultThemeColor -> {
+            rememberDynamicColorScheme(
+                seedColor = themeColor,
+                isDark = isDark,
+                specVersion = ColorSpec.SpecVersion.SPEC_2025,
+                style = PaletteStyle.TonalSpot,
+            )
+        }
+        else -> {
+            if (isDark) NeoBrutalistDarkColorScheme else NeoBrutalistLightColorScheme
+        }
+    }
+
+    val colorScheme = remember(baseColorScheme, pureBlack, isDark, isNothingTheme) {
+        if (!isNothingTheme && isDark && pureBlack) {
+            baseColorScheme.pureBlack(true)
+        } else {
+            baseColorScheme
+        }
+    }
+
+    val nothingTokens = remember(isDark) {
+        if (isDark) NothingDarkTokens else NothingLightTokens
+    }
+
+    val brandFont = resolveActiveFontFamily(selectedFont, customFontPath)
+    val activeTypography = remember(isNothingTheme, brandFont) {
+        if (isNothingTheme) {
+            buildDropTypography(NothingDotMatrixFont)
+        } else {
+            buildDropTypography(brandFont)
+        }
+    }
 
     val view = LocalView.current
     if (!view.isInEditMode) {
@@ -139,20 +159,22 @@ fun DropTheme(
             if (ctx is Activity) {
                 val window = ctx.window
                 val insetsController = WindowCompat.getInsetsController(window, window.decorView)
-                insetsController.isAppearanceLightStatusBars = !lockedDarkTheme
-                insetsController.isAppearanceLightNavigationBars = !lockedDarkTheme
+                insetsController.isAppearanceLightStatusBars = !isDark
+                insetsController.isAppearanceLightNavigationBars = !isDark
             }
         }
     }
 
     CompositionLocalProvider(
-        LocalMorphColors provides lightMorphColors,
-        LocalAppThemeStyle provides lockedStyle,
+        LocalMorphColors provides if (isDark) darkMorphColors else lightMorphColors,
+        LocalAppThemeStyle provides AppThemeStyle.NEO_BRUTALIST,
         LocalHapticsEnabled provides hapticsEnabled,
+        LocalIsNothingTheme provides isNothingTheme,
+        LocalNothingTokens provides nothingTokens,
     ) {
         MaterialTheme(
             colorScheme = colorScheme,
-            typography = Typography,
+            typography = activeTypography,
             content = content
         )
     }

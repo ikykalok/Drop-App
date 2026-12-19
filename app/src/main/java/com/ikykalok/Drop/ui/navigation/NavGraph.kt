@@ -23,8 +23,11 @@ import com.ikykalok.Drop.ui.screens.signpdf.SignPdfScreen
 import com.ikykalok.Drop.ui.screens.processing.ProcessingScreen
 import com.ikykalok.Drop.ui.screens.result.ResultScreen
 import com.ikykalok.Drop.ui.screens.settings.AboutScreen
+import com.ikykalok.Drop.ui.screens.settings.AppFontScreen
 import com.ikykalok.Drop.ui.screens.settings.AppIconScreen
+import com.ikykalok.Drop.ui.screens.settings.AppearanceScreen
 import com.ikykalok.Drop.ui.screens.settings.SettingsScreen
+import com.ikykalok.Drop.ui.screens.settings.ThemeColorsScreen
 import com.ikykalok.Drop.ui.screens.welcome.WelcomeScreen
 import com.ikykalok.Drop.ui.screens.markdown.MarkdownViewerScreen
 import com.ikykalok.Drop.ui.screens.markdown.MarkdownEditorScreen
@@ -238,8 +241,8 @@ fun NavGraph(
             SettingsScreen(
                 onNavigateBack = navigateUpOrFinish,
                 onCheckForUpdates = { mainViewModel.checkForUpdates(force = true) },
-                onNavigateToAppIcon = {
-                    navigateSingle(Screen.AppIcon.route)
+                onNavigateToAppearance = {
+                    navigateSingle(Screen.Appearance.route)
                 },
                 onNavigateToAbout = {
                     navigateSingle(Screen.About.route)
@@ -247,8 +250,29 @@ fun NavGraph(
             )
         }
 
+        composable(Screen.Appearance.route) {
+            AppearanceScreen(
+                onNavigateBack = navigateUpOrFinish,
+                onNavigateToAppIcon = { navigateSingle(Screen.AppIcon.route) },
+                onNavigateToAppFont = { navigateSingle(Screen.AppFont.route) },
+                onNavigateToTheme = { navigateSingle(Screen.ThemeColors.route) }
+            )
+        }
+
         composable(Screen.AppIcon.route) {
             AppIconScreen(
+                onNavigateBack = navigateUpOrFinish
+            )
+        }
+
+        composable(Screen.AppFont.route) {
+            AppFontScreen(
+                onNavigateBack = navigateUpOrFinish
+            )
+        }
+
+        composable(Screen.ThemeColors.route) {
+            ThemeColorsScreen(
                 onNavigateBack = navigateUpOrFinish
             )
         }

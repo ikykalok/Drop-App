@@ -39,6 +39,10 @@ class SettingsViewModelTest {
         override val lastSeenAppVersion: Flow<String> = MutableStateFlow("")
         override val dynamicColorEnabled: Flow<Boolean> = MutableStateFlow(true)
         override val selectedAppIcon: Flow<String> = MutableStateFlow("default")
+        override val selectedFont: Flow<String> = MutableStateFlow("system")
+        override val customFontPath: Flow<String> = MutableStateFlow("")
+        override val themeColorArgb: Flow<Int> = MutableStateFlow(0)
+        override val highRefreshRate: Flow<Boolean> = MutableStateFlow(true)
         override val lastOpenedPdf: Flow<com.ikykalok.Drop.domain.model.LastOpenedPdf?> = MutableStateFlow(null)
 
         override fun toolPreset(toolId: String): Flow<com.ikykalok.Drop.domain.model.ToolPreset?> =
@@ -73,6 +77,10 @@ class SettingsViewModelTest {
             hapticsFlow.value = enabled
         }
         override suspend fun setSelectedAppIcon(iconId: String) {}
+        override suspend fun setSelectedFont(fontValue: String) {}
+        override suspend fun setCustomFontPath(path: String) {}
+        override suspend fun setThemeColorArgb(argb: Int) {}
+        override suspend fun setHighRefreshRate(enabled: Boolean) {}
         override suspend fun saveLastOpenedPdf(
             uri: String,
             page: Int,

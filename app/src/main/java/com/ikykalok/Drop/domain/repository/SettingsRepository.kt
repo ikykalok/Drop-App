@@ -32,6 +32,18 @@ interface SettingsRepository {
     /** Selected launcher app icon id. Defaults to "default". */
     val selectedAppIcon: Flow<String>
 
+    /** Selected app font key (AppFont.value). Defaults to "system". */
+    val selectedFont: Flow<String>
+
+    /** Internal file path of imported custom .ttf/.otf font. */
+    val customFontPath: Flow<String>
+
+    /** Seed color ARGB for custom palette, or DefaultThemeColor when Dynamic. */
+    val themeColorArgb: Flow<Int>
+
+    /** Force highest supported display refresh rate (90/120/144Hz). */
+    val highRefreshRate: Flow<Boolean>
+
     /** Last PDF opened in the viewer + page, for the Home continue-reading card. */
     val lastOpenedPdf: Flow<LastOpenedPdf?>
 
@@ -56,6 +68,10 @@ interface SettingsRepository {
     suspend fun setDynamicColorEnabled(enabled: Boolean)
     suspend fun setHapticsEnabled(enabled: Boolean)
     suspend fun setSelectedAppIcon(iconId: String)
+    suspend fun setSelectedFont(fontValue: String)
+    suspend fun setCustomFontPath(path: String)
+    suspend fun setThemeColorArgb(argb: Int)
+    suspend fun setHighRefreshRate(enabled: Boolean)
     suspend fun saveLastOpenedPdf(
         uri: String,
         page: Int,

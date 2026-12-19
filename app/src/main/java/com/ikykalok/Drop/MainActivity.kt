@@ -479,9 +479,32 @@ class MainActivity : ComponentActivity() {
         }
 
         setContent {
+            val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
+            val dynamicColorEnabled by viewModel.dynamicColorEnabled.collectAsStateWithLifecycle()
+            val themeColorArgb by viewModel.themeColorArgb.collectAsStateWithLifecycle()
+            val selectedFont by viewModel.selectedFont.collectAsStateWithLifecycle()
+            val customFontPath by viewModel.customFontPath.collectAsStateWithLifecycle()
+            val highRefreshRate by viewModel.highRefreshRate.collectAsStateWithLifecycle()
             val hapticsEnabled by viewModel.hapticsEnabled.collectAsStateWithLifecycle()
-            val dynamicColorEnabled = false
-            val appThemeStyle = com.ikykalok.Drop.domain.model.AppThemeStyle.NEO_BRUTALIST
+
+            LaunchedEffect(highRefreshRate) {
+                runCatching {
+                    val activeDisplay = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+                        display
+                    } else {
+                        @Suppress("DEPRECATION")
+                        windowManager.defaultDisplay
+                    }
+                    val targetMode = if (highRefreshRate) {
+                        activeDisplay?.supportedModes?.maxByOrNull { it.refreshRate }
+                    } else {
+                        null
+                    }
+                    val params = window.attributes
+                    params.preferredDisplayModeId = targetMode?.modeId ?: 0
+                    window.attributes = params
+                }
+            }
 
 
             val context = androidx.compose.ui.platform.LocalContext.current
@@ -506,7 +529,6 @@ class MainActivity : ComponentActivity() {
                 }
             }
 
-            val isDarkMode = false
             val hasSeenWelcome by viewModel.hasSeenWelcome.collectAsState()
 
             val markdownUriEvent by pendingMarkdownUri.collectAsState()
@@ -534,7 +556,14 @@ class MainActivity : ComponentActivity() {
                     }
                 }
                 
-                DropTheme(darkTheme = isDarkMode, dynamicColor = dynamicColorEnabled, appThemeStyle = appThemeStyle, hapticsEnabled = hapticsEnabled) {
+                DropTheme(
+                    themeMode = themeMode,
+                    dynamicColor = dynamicColorEnabled,
+                    themeColorArgb = themeColorArgb,
+                    selectedFont = selectedFont,
+                    customFontPath = customFontPath,
+                    hapticsEnabled = hapticsEnabled
+                ) {
                     val navController = rememberNavController()
                     val navBackStackEntry by navController.currentBackStackEntryAsState()
                     val currentRoute = navBackStackEntry?.destination?.route ?: initialRoute
@@ -725,7 +754,14 @@ class MainActivity : ComponentActivity() {
                 }
             } else {
                 // Fallback while loading
-                DropTheme(darkTheme = isDarkMode, dynamicColor = dynamicColorEnabled, appThemeStyle = appThemeStyle, hapticsEnabled = hapticsEnabled) {
+                DropTheme(
+                    themeMode = themeMode,
+                    dynamicColor = dynamicColorEnabled,
+                    themeColorArgb = themeColorArgb,
+                    selectedFont = selectedFont,
+                    customFontPath = customFontPath,
+                    hapticsEnabled = hapticsEnabled
+                ) {
                     androidx.compose.material3.Surface(
                         modifier = Modifier.fillMaxSize(),
                         color = androidx.compose.material3.MaterialTheme.colorScheme.background

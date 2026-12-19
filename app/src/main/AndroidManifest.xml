@@ -162,12 +162,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.ikykalok.Drop.LauncherBillieEilish"
+            android:name="com.ikykalok.Drop.LauncherCustom01"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_billie_eilish"
+            android:icon="@mipmap/ic_launcher_custom_01"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/ic_launcher_billie_eilish_round"
+            android:roundIcon="@mipmap/ic_launcher_custom_01_round"
             android:targetActivity="com.ikykalok.Drop.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -179,12 +179,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.ikykalok.Drop.LauncherSabrinaBlue"
+            android:name="com.ikykalok.Drop.LauncherCustom02"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_sabrina_blue"
+            android:icon="@mipmap/ic_launcher_custom_02"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/ic_launcher_sabrina_blue_round"
+            android:roundIcon="@mipmap/ic_launcher_custom_02_round"
             android:targetActivity="com.ikykalok.Drop.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -196,12 +196,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.ikykalok.Drop.LauncherSabrinaNight"
+            android:name="com.ikykalok.Drop.LauncherCustom03"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_sabrina_night"
+            android:icon="@mipmap/ic_launcher_custom_03"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/ic_launcher_sabrina_night_round"
+            android:roundIcon="@mipmap/ic_launcher_custom_03_round"
             android:targetActivity="com.ikykalok.Drop.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -213,12 +213,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.ikykalok.Drop.LauncherSadieSink"
+            android:name="com.ikykalok.Drop.LauncherCustom04"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_sadie_sink"
+            android:icon="@mipmap/ic_launcher_custom_04"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/ic_launcher_sadie_sink_round"
+            android:roundIcon="@mipmap/ic_launcher_custom_04_round"
             android:targetActivity="com.ikykalok.Drop.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -230,12 +230,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.ikykalok.Drop.LauncherSpiralCat"
+            android:name="com.ikykalok.Drop.LauncherCustom05"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_spiral_cat"
+            android:icon="@mipmap/ic_launcher_custom_05"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/ic_launcher_spiral_cat_round"
+            android:roundIcon="@mipmap/ic_launcher_custom_05_round"
             android:targetActivity="com.ikykalok.Drop.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -247,12 +247,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.ikykalok.Drop.LauncherPopMarilyn"
+            android:name="com.ikykalok.Drop.LauncherCustom06"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_pop_marilyn"
+            android:icon="@mipmap/ic_launcher_custom_06"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/ic_launcher_pop_marilyn_round"
+            android:roundIcon="@mipmap/ic_launcher_custom_06_round"
             android:targetActivity="com.ikykalok.Drop.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -264,12 +264,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.ikykalok.Drop.LauncherStudioNoir"
+            android:name="com.ikykalok.Drop.LauncherCustom07"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_studio_noir"
+            android:icon="@mipmap/ic_launcher_custom_07"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/ic_launcher_studio_noir_round"
+            android:roundIcon="@mipmap/ic_launcher_custom_07_round"
             android:targetActivity="com.ikykalok.Drop.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -281,12 +281,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.ikykalok.Drop.LauncherStarlightSmile"
+            android:name="com.ikykalok.Drop.LauncherCustom08"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_starlight_smile"
+            android:icon="@mipmap/ic_launcher_custom_08"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/ic_launcher_starlight_smile_round"
+            android:roundIcon="@mipmap/ic_launcher_custom_08_round"
             android:targetActivity="com.ikykalok.Drop.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -298,12 +298,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.ikykalok.Drop.LauncherCrimsonBridal"
+            android:name="com.ikykalok.Drop.LauncherCustom09"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_crimson_bridal"
+            android:icon="@mipmap/ic_launcher_custom_09"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/ic_launcher_crimson_bridal_round"
+            android:roundIcon="@mipmap/ic_launcher_custom_09_round"
             android:targetActivity="com.ikykalok.Drop.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -315,12 +315,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.ikykalok.Drop.LauncherGoldenLounge"
+            android:name="com.ikykalok.Drop.LauncherCustom10"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_golden_lounge"
+            android:icon="@mipmap/ic_launcher_custom_10"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/ic_launcher_golden_lounge_round"
+            android:roundIcon="@mipmap/ic_launcher_custom_10_round"
             android:targetActivity="com.ikykalok.Drop.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -332,12 +332,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.ikykalok.Drop.LauncherAmberGlow"
+            android:name="com.ikykalok.Drop.LauncherCustom11"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_amber_glow"
+            android:icon="@mipmap/ic_launcher_custom_11"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/ic_launcher_amber_glow_round"
+            android:roundIcon="@mipmap/ic_launcher_custom_11_round"
             android:targetActivity="com.ikykalok.Drop.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -349,12 +349,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.ikykalok.Drop.LauncherCoastalSun"
+            android:name="com.ikykalok.Drop.LauncherCustom12"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_coastal_sun"
+            android:icon="@mipmap/ic_launcher_custom_12"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/ic_launcher_coastal_sun_round"
+            android:roundIcon="@mipmap/ic_launcher_custom_12_round"
             android:targetActivity="com.ikykalok.Drop.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -366,12 +366,12 @@
         </activity-alias>
 
         <activity-alias
-            android:name="com.ikykalok.Drop.LauncherMintShades"
+            android:name="com.ikykalok.Drop.LauncherCustom13"
             android:enabled="false"
             android:exported="true"
-            android:icon="@mipmap/ic_launcher_mint_shades"
+            android:icon="@mipmap/ic_launcher_custom_13"
             android:label="@string/app_name"
-            android:roundIcon="@mipmap/ic_launcher_mint_shades_round"
+            android:roundIcon="@mipmap/ic_launcher_custom_13_round"
             android:targetActivity="com.ikykalok.Drop.MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
@@ -381,6 +381,807 @@
                 android:name="android.app.shortcuts"
                 android:resource="@xml/shortcuts" />
         </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom14"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_14"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_14_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom15"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_15"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_15_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom16"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_16"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_16_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom17"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_17"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_17_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom18"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_18"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_18_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom19"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_19"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_19_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom20"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_20"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_20_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom21"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_21"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_21_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom22"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_22"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_22_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom23"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_23"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_23_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom24"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_24"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_24_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom25"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_25"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_25_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom26"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_26"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_26_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom27"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_27"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_27_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom28"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_28"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_28_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom29"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_29"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_29_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom30"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_30"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_30_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom31"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_31"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_31_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom32"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_32"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_32_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom33"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_33"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_33_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom34"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_34"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_34_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom35"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_35"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_35_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom36"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_36"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_36_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom37"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_37"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_37_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom38"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_38"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_38_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom39"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_39"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_39_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom40"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_40"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_40_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom41"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_41"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_41_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom42"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_42"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_42_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom43"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_43"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_43_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom44"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_44"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_44_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom45"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_45"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_45_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom46"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_46"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_46_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom47"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_47"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_47_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom48"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_48"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_48_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom49"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_49"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_49_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom50"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_50"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_50_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom51"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_51"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_51_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom52"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_52"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_52_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom53"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_53"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_53_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom54"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_54"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_54_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom55"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_55"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_55_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom56"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_56"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_56_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom57"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_57"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_57_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom58"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_58"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_58_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom59"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_59"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_59_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+        <activity-alias
+            android:name="com.ikykalok.Drop.LauncherCustom60"
+            android:enabled="false"
+            android:exported="true"
+            android:icon="@mipmap/ic_launcher_custom_60"
+            android:label="@string/app_name"
+            android:roundIcon="@mipmap/ic_launcher_custom_60_round"
+            android:targetActivity="com.ikykalok.Drop.MainActivity">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+            <meta-data
+                android:name="android.app.shortcuts"
+                android:resource="@xml/shortcuts" />
+        </activity-alias>
+
+
 
         <activity
             android:name="com.ikykalok.Drop.PdfViewerActivity"
