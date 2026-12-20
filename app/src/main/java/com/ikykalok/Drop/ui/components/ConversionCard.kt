@@ -44,8 +44,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import com.ikykalok.Drop.domain.model.ConversionType
-import com.ikykalok.Drop.ui.theme.brutalistCategoryFill
 import com.ikykalok.Drop.ui.theme.chipColors
+import com.ikykalok.Drop.ui.theme.dropColors
 import com.ikykalok.Drop.ui.theme.isNeoBrutalist
 
 /** Tools whose output format is chosen per conversion, so no single "to X" label is honest. */
@@ -98,14 +98,10 @@ fun ConversionCard(
         label = "holdNudge"
     )
     val scheme = MaterialTheme.colorScheme
-    val isDark = scheme.surface.luminance() < 0.5f
-    // Neo-Brutalist only: pastel fill per category (cream / peach /
-    // mint / lemon / peri), ink border, hard offset shadow. Under the
-    // System style the card is the original M3 elevated card — same
-    // layout and content, no brutalist skin.
+    val dropColors = MaterialTheme.dropColors
     val brutalist = isNeoBrutalist
     val shape = if (brutalist) RoundedCornerShape(12.dp) else RoundedCornerShape(16.dp)
-    val fill = if (brutalist) brutalistCategoryFill(conversionType.category, isDark)
+    val fill = if (brutalist) dropColors.categoryFill(conversionType.category, scheme.surfaceContainerHigh)
         else scheme.surfaceContainerHigh
     // Long-press opens the tool-info popup for every tool now (the
     // quick conversion moved inside the popup), so the accessibility

@@ -135,9 +135,8 @@ import com.ikykalok.Drop.ui.components.TransformIndicator
 import com.ikykalok.Drop.ui.components.brutalistShadowColor
 import com.ikykalok.Drop.ui.components.hardShadow
 import com.ikykalok.Drop.ui.navigation.Screen
-import com.ikykalok.Drop.ui.theme.BrutalistLemonDark
-import com.ikykalok.Drop.ui.theme.BrutalistLemonLight
 import com.ikykalok.Drop.ui.theme.DropTheme
+import com.ikykalok.Drop.ui.theme.dropColors
 import com.ikykalok.Drop.ui.theme.isNeoBrutalist
 import com.ikykalok.Drop.ui.util.rememberImeVisible
 import com.ikykalok.Drop.ui.util.TimeUtils
@@ -1094,7 +1093,7 @@ fun HomeScreenContent(
                                             // the v1.7.0 additions.
                                             unselectedContainerColor =
                                                 if (filter == HomeFilter.AUDIO || filter == HomeFilter.ARCHIVES) {
-                                                    MaterialTheme.colorScheme.primaryContainer
+                                                    MaterialTheme.dropColors.accentHighlight
                                                 } else {
                                                     MaterialTheme.colorScheme.surface
                                                 },
@@ -1429,7 +1428,7 @@ private fun DropZoneCard(onPickFile: () -> Unit) {
         interactionSource = dropZoneInteractionSource,
         shape = shape,
         color = if (brutalist) {
-            if (isDark) BrutalistLemonDark else BrutalistLemonLight
+            MaterialTheme.dropColors.accentHighlight
         } else {
             scheme.primaryContainer.copy(alpha = 0.35f)
         },
@@ -1503,17 +1502,18 @@ private fun DropZoneCard(onPickFile: () -> Unit) {
                     }
                 }
                 Spacer(modifier = Modifier.height(12.dp))
+                val dropTextColor = if (brutalist) MaterialTheme.dropColors.onAccentHighlight else scheme.onSurface
                 Text(
                     text = "Drop a file",
                     style = MaterialTheme.typography.titleMedium,
                     fontWeight = FontWeight.Bold,
-                    color = scheme.onSurface
+                    color = dropTextColor
                 )
                 Spacer(modifier = Modifier.height(4.dp))
                 Text(
                     text = "Pick any file — we'll suggest the right tools",
                     style = MaterialTheme.typography.bodySmall,
-                    color = scheme.onSurfaceVariant
+                    color = dropTextColor.copy(alpha = 0.85f)
                 )
             }
         }

@@ -36,8 +36,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
-import com.ikykalok.Drop.ui.theme.BrutalistLemonDark
-import com.ikykalok.Drop.ui.theme.BrutalistLemonLight
+import com.ikykalok.Drop.ui.theme.dropColors
 import com.ikykalok.Drop.ui.theme.isNeoBrutalist
 
 /**
@@ -110,23 +109,15 @@ private fun BrutalistSearchBar(
     focusRequester: FocusRequester = remember { FocusRequester() }
 ) {
     val scheme = MaterialTheme.colorScheme
+    val dropColors = MaterialTheme.dropColors
     val shape = RoundedCornerShape(12.dp)
-    // Highlighted (bottom bar open): lemon fill, like the selected tab
-    // in the navbar. Dark theme flips to the darker lemon, same as the
-    // drop zone's inversion.
-    val isDark = scheme.surface.luminance() < 0.5f
-    // 4dp hard shadow — the same as the navbar pill and the tool
-    // cards, so the bar's shadow matches the pill exactly.
+    val contentTint = if (highlighted) dropColors.onAccentHighlight else scheme.onSurface
     Surface(
         modifier = modifier
             .fillMaxWidth()
             .hardShadow(shape, offset = 4.dp, color = MaterialTheme.brutalistShadowColor),
         shape = shape,
-        color = if (highlighted) {
-            if (isDark) BrutalistLemonDark else BrutalistLemonLight
-        } else {
-            scheme.surface
-        },
+        color = if (highlighted) dropColors.accentHighlight else scheme.surface,
         border = BorderStroke(3.dp, scheme.outline)
     ) {
         Row(
@@ -138,7 +129,7 @@ private fun BrutalistSearchBar(
             Icon(
                 imageVector = Icons.Default.Search,
                 contentDescription = "Search",
-                tint = scheme.onSurface,
+                tint = contentTint,
                 modifier = Modifier.size(20.dp)
             )
             BasicTextField(

@@ -66,6 +66,7 @@ import coil.compose.AsyncImage
 import coil.request.ImageRequest
 import com.ikykalok.Drop.BuildConfig
 import com.ikykalok.Drop.R
+import com.ikykalok.Drop.ui.theme.dropColors
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -395,6 +396,9 @@ private fun AboutLinkRow(
     onClick: () -> Unit,
     iconContent: @Composable () -> Unit
 ) {
+    val dropColors = MaterialTheme.dropColors
+    val monoOrNothing = dropColors.isMonochrome || dropColors.isNothing
+    val resolvedIconBg = if (monoOrNothing) MaterialTheme.colorScheme.surfaceVariant else iconBgColor
     Row(
         modifier = Modifier
             .fillMaxWidth()
@@ -406,7 +410,7 @@ private fun AboutLinkRow(
             modifier = Modifier
                 .size(44.dp)
                 .clip(RoundedCornerShape(12.dp))
-                .background(iconBgColor)
+                .background(resolvedIconBg)
                 .border(1.5.dp, outlineColor, RoundedCornerShape(12.dp)),
             contentAlignment = Alignment.Center
         ) {
@@ -434,10 +438,11 @@ private fun AboutLinkRow(
 @Composable
 private fun GitHubVectorIcon(modifier: Modifier = Modifier) {
     val path = androidx.compose.runtime.remember { Path() }
+    val dropColors = MaterialTheme.dropColors
+    val ink = if (dropColors.isMonochrome || dropColors.isNothing) MaterialTheme.colorScheme.onSurface else Color(0xFF1F1A1B)
     Canvas(modifier = modifier) {
         val w = size.width
         val h = size.height
-        val ink = Color(0xFF1F1A1B)
         path.reset()
         path.apply {
             // Head + ears
@@ -462,8 +467,9 @@ private fun GitHubVectorIcon(modifier: Modifier = Modifier) {
 
 @Composable
 private fun InstagramVectorIcon(modifier: Modifier = Modifier) {
+    val dropColors = MaterialTheme.dropColors
+    val ink = if (dropColors.isMonochrome || dropColors.isNothing) MaterialTheme.colorScheme.onSurface else Color(0xFF1F1A1B)
     Canvas(modifier = modifier) {
-        val ink = Color(0xFF1F1A1B)
         val stroke = Stroke(width = size.minDimension * 0.11f, cap = StrokeCap.Round)
         val pad = size.minDimension * 0.08f
         drawRoundRect(
@@ -489,8 +495,9 @@ private fun InstagramVectorIcon(modifier: Modifier = Modifier) {
 
 @Composable
 private fun XVectorIcon(modifier: Modifier = Modifier) {
+    val dropColors = MaterialTheme.dropColors
+    val ink = if (dropColors.isMonochrome || dropColors.isNothing) MaterialTheme.colorScheme.onSurface else Color(0xFF1F1A1B)
     Canvas(modifier = modifier) {
-        val ink = Color(0xFF1F1A1B)
         val strokeWidth = size.minDimension * 0.13f
         val pad = size.minDimension * 0.12f
         drawLine(

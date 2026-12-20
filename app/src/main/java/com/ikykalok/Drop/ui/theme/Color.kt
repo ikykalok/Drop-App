@@ -147,8 +147,19 @@ fun formatChipColors(fileType: FileType, darkTheme: Boolean): Pair<Color, Color>
 @Composable
 @ReadOnlyComposable
 fun FileType.chipColors(): Pair<Color, Color> {
-    val darkTheme = MaterialTheme.colorScheme.surface.luminance() < 0.5f
-    return formatChipColors(this, darkTheme)
+    val drop = MaterialTheme.dropColors
+    val scheme = MaterialTheme.colorScheme
+    if (drop.isMonochrome) {
+        return scheme.surfaceContainerHighest to scheme.onSurface
+    }
+    if (drop.isNothing) {
+        return if (drop.isDark) {
+            NothingDarkTokens.surface2 to NothingDarkTokens.textPrimary
+        } else {
+            NothingLightTokens.surface2 to NothingLightTokens.textPrimary
+        }
+    }
+    return formatChipColors(this, drop.isDark)
 }
 
 // ---------------------------------------------------------------------------

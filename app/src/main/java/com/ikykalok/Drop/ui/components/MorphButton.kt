@@ -36,9 +36,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import com.ikykalok.Drop.ui.theme.BrutalistRoseDark
-import com.ikykalok.Drop.ui.theme.BrutalistRoseLight
 import com.ikykalok.Drop.ui.theme.DropTheme
+import com.ikykalok.Drop.ui.theme.dropColors
 import com.ikykalok.Drop.ui.theme.isNeoBrutalist
 import com.ikykalok.Drop.ui.utils.rememberHapticHelper
 
@@ -111,17 +110,10 @@ fun MorphButton(
             border = null
         }
         MorphButtonVariant.Destructive -> {
-            // Rose fill, ink border — the Cancel/Delete action. The rose
-            // flips to its darker inverted version in dark theme, and the
-            // label stays the surface color so it reads on both.
             if (brutalist) {
-                val dark = scheme.surface.luminance() < 0.5f
-                containerColor = if (enabled) {
-                    if (dark) BrutalistRoseDark else BrutalistRoseLight
-                } else {
-                    scheme.surfaceVariant
-                }
-                contentColor = if (enabled) scheme.onSurface else scheme.onSurfaceVariant
+                val dropColors = MaterialTheme.dropColors
+                containerColor = if (enabled) dropColors.destructiveFill else scheme.surfaceVariant
+                contentColor = if (enabled) dropColors.onDestructiveFill else scheme.onSurfaceVariant
                 border = BorderStroke(2.5.dp, if (enabled) scheme.outline else scheme.outlineVariant)
             } else {
                 containerColor = if (enabled) scheme.errorContainer else scheme.surfaceVariant

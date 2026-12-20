@@ -17,6 +17,7 @@ import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -25,15 +26,20 @@ import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.selection.selectable
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.outlined.PhotoLibrary
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.OutlinedButton
 import androidx.compose.material3.RadioButton
 import androidx.compose.material3.RadioButtonDefaults
 import androidx.compose.material3.Scaffold
@@ -58,6 +64,7 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.LocalHapticFeedback
 import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.style.TextOverflow
 import androidx.compose.ui.unit.dp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
@@ -85,7 +92,9 @@ fun AppIconScreen(
     val scope = rememberCoroutineScope()
     val icons = remember { AppIconCatalog.all }
 
+    var pendingConfirmIcon by remember { mutableStateOf<AppIconOption?>(null) }
     var customIconSource by remember { mutableStateOf<Bitmap?>(null) }
+
     val pickCustomIcon = rememberLauncherForActivityResult(
         ActivityResultContracts.PickVisualMedia()
     ) { uri ->
@@ -135,6 +144,24 @@ fun AppIconScreen(
             onConfirm = { zoom, panX, panY, label ->
                 customIconSource = null
                 addCustomIcon(source, zoom, panX, panY, label)
+            }
+        )
+    }
+
+    pendingConfirmIcon?.let { iconToApply ->
+        ApplyIconConfirmDialog(
+            option = iconToApply,
+            onDismiss = { pendingConfirmIcon = null },
+            onConfirm = {
+                pendingConfirmIcon = null
+                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
+                viewModel.selectAppIcon(iconToApply.id)
+                scope.launch {
+                    snackbarHostState.currentSnackbarData?.dismiss()
+                    snackbarHostState.showSnackbar(
+                        "App icon updated to ${iconToApply.name}! Launcher may take a moment to refresh."
+                    )
+                }
             }
         )
     }
@@ -256,16 +283,10 @@ fun AppIconScreen(
                     AppIconRow(
                         option = option,
                         isSelected = isSelected,
+                        isDefault = option.id == AppIconCatalog.DEFAULT_ID,
                         onClick = {
                             if (!isSelected) {
-                                haptic.performHapticFeedback(HapticFeedbackType.TextHandleMove)
-                                viewModel.selectAppIcon(option.id)
-                                scope.launch {
-                                    snackbarHostState.currentSnackbarData?.dismiss()
-                                    snackbarHostState.showSnackbar(
-                                        "App icon updated! Launcher may take a moment to refresh."
-                                    )
-                                }
+                                pendingConfirmIcon = option
                             } else {
                                 Toast.makeText(
                                     context,
@@ -282,9 +303,103 @@ fun AppIconScreen(
 }
 
 @Composable
+private fun ApplyIconConfirmDialog(
+    option: AppIconOption,
+    onDismiss: () -> Unit,
+    onConfirm: () -> Unit
+) {
+    val context = LocalContext.current
+    val previewRequest = remember(option.previewRes) {
+        ImageRequest.Builder(context)
+            .data(option.previewRes)
+            .size(256)
+            .crossfade(false)
+            .build()
+    }
+
+    AlertDialog(
+        onDismissRequest = onDismiss,
+        shape = RoundedCornerShape(24.dp),
+        containerColor = MaterialTheme.colorScheme.surface,
+        modifier = Modifier.border(
+            BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
+            RoundedCornerShape(24.dp)
+        ),
+        title = null,
+        text = {
+            Column(
+                modifier = Modifier.fillMaxWidth(),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                AsyncImage(
+                    model = previewRequest,
+                    contentDescription = option.name,
+                    contentScale = if (option.id == AppIconCatalog.DEFAULT_ID) ContentScale.Fit else ContentScale.Crop,
+                    modifier = Modifier
+                        .size(76.dp)
+                        .clip(RoundedCornerShape(18.dp))
+                        .background(MaterialTheme.colorScheme.surfaceVariant)
+                        .border(1.5.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(18.dp))
+                )
+                Spacer(modifier = Modifier.height(16.dp))
+                Text(
+                    text = "Apply App Icon?",
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = MaterialTheme.colorScheme.onSurface,
+                    textAlign = TextAlign.Center
+                )
+                Spacer(modifier = Modifier.height(8.dp))
+                Text(
+                    text = "Set \"${option.name}\" as Drop's launcher icon? Your home screen launcher may refresh briefly after applying.",
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = MaterialTheme.colorScheme.onSurfaceVariant,
+                    textAlign = TextAlign.Center
+                )
+                Spacer(modifier = Modifier.height(20.dp))
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    OutlinedButton(
+                        onClick = onDismiss,
+                        shape = RoundedCornerShape(14.dp),
+                        border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.outline),
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text(
+                            text = "Cancel",
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                    Button(
+                        onClick = onConfirm,
+                        shape = RoundedCornerShape(14.dp),
+                        colors = ButtonDefaults.buttonColors(
+                            containerColor = MaterialTheme.colorScheme.primary,
+                            contentColor = MaterialTheme.colorScheme.onPrimary
+                        ),
+                        modifier = Modifier.weight(1f)
+                    ) {
+                        Text(
+                            text = "OK",
+                            fontWeight = FontWeight.Bold
+                        )
+                    }
+                }
+            }
+        },
+        confirmButton = {},
+        dismissButton = {}
+    )
+}
+
+@Composable
 private fun AppIconRow(
     option: AppIconOption,
     isSelected: Boolean,
+    isDefault: Boolean,
     onClick: () -> Unit
 ) {
     val outlineColor = MaterialTheme.colorScheme.outline
@@ -318,7 +433,7 @@ private fun AppIconRow(
             val imageRequest = remember(option.previewRes) {
                 ImageRequest.Builder(context)
                     .data(option.previewRes)
-                    .size(160)
+                    .size(256)
                     .crossfade(false)
                     .build()
             }
@@ -327,10 +442,10 @@ private fun AppIconRow(
                 contentDescription = option.name,
                 contentScale = if (option.id == AppIconCatalog.DEFAULT_ID) ContentScale.Fit else ContentScale.Crop,
                 modifier = Modifier
-                    .size(50.dp)
-                    .clip(RoundedCornerShape(12.dp))
+                    .size(52.dp)
+                    .clip(RoundedCornerShape(13.dp))
                     .background(MaterialTheme.colorScheme.surfaceVariant)
-                    .border(1.5.dp, outlineColor, RoundedCornerShape(12.dp))
+                    .border(1.5.dp, outlineColor, RoundedCornerShape(13.dp))
             )
 
             Spacer(modifier = Modifier.width(14.dp))
@@ -353,7 +468,24 @@ private fun AppIconRow(
                 )
             }
 
-            Spacer(modifier = Modifier.width(8.dp))
+            if (isDefault) {
+                Spacer(modifier = Modifier.width(8.dp))
+                Surface(
+                    shape = CircleShape,
+                    color = MaterialTheme.colorScheme.secondaryContainer,
+                    border = BorderStroke(1.dp, outlineColor)
+                ) {
+                    Text(
+                        text = "Default",
+                        style = MaterialTheme.typography.labelSmall,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSecondaryContainer,
+                        modifier = Modifier.padding(horizontal = 9.dp, vertical = 3.dp)
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.width(6.dp))
 
             RadioButton(
                 selected = isSelected,

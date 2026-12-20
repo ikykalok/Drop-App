@@ -42,8 +42,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.animation.AnimatedVisibility
 import com.ikykalok.Drop.domain.model.ConversionType
-import com.ikykalok.Drop.ui.theme.brutalistCategoryFill
 import com.ikykalok.Drop.ui.theme.chipColors
+import com.ikykalok.Drop.ui.theme.dropColors
 import com.ikykalok.Drop.ui.theme.isNeoBrutalist
 
 /**
@@ -84,7 +84,7 @@ fun ToolInfoPopup(
     ) {
         val (badgeContainer, badgeContent) = conversionType.inputType.chipColors()
         val scheme = MaterialTheme.colorScheme
-        val isDark = scheme.surface.luminance() < 0.5f
+        val dropColors = MaterialTheme.dropColors
         val brutalist = isNeoBrutalist
         val shape = RoundedCornerShape(20.dp)
         // A centered card: cards near the bottom edge have no room for
@@ -92,7 +92,7 @@ fun ToolInfoPopup(
         Card(
             shape = shape,
             colors = CardDefaults.cardColors(
-                containerColor = if (brutalist) brutalistCategoryFill(conversionType.category, isDark)
+                containerColor = if (brutalist) dropColors.categoryFill(conversionType.category, scheme.surfaceContainerHigh)
                     else scheme.surfaceContainerHigh,
                 contentColor = scheme.onSurface
             ),

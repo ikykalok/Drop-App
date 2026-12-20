@@ -5,6 +5,7 @@ import android.os.Build
 import androidx.compose.foundation.isSystemInDarkTheme
 import androidx.compose.material3.ColorScheme
 import androidx.compose.material3.MaterialTheme
+import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
 import androidx.compose.runtime.Composable
@@ -100,6 +101,8 @@ fun DropTheme(
         themeColor == DefaultThemeColor &&
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
+    val useCustomHue = !isNothingTheme && !isMonochrome && themeColor != DefaultThemeColor
+
     val baseColorScheme: ColorScheme = when {
         isNothingTheme -> remember(isDark) { nothingColorScheme(isDark) }
         isMonochrome -> {
@@ -114,7 +117,7 @@ fun DropTheme(
         useSystemDynamic -> {
             if (isDark) dynamicDarkColorScheme(context) else dynamicLightColorScheme(context)
         }
-        themeColor != DefaultThemeColor -> {
+        useCustomHue -> {
             rememberDynamicColorScheme(
                 seedColor = themeColor,
                 isDark = isDark,
@@ -135,17 +138,29 @@ fun DropTheme(
         }
     }
 
+    val dropColors = remember(themeMode, isDark, useSystemDynamic, useCustomHue, colorScheme) {
+        buildDropColors(
+            themeMode = themeMode,
+            isDark = isDark,
+            useCustomPalette = useSystemDynamic || useCustomHue,
+            colorScheme = colorScheme
+        )
+    }
+
     val nothingTokens = remember(isDark) {
         if (isDark) NothingDarkTokens else NothingLightTokens
     }
 
-    val brandFont = resolveActiveFontFamily(selectedFont, customFontPath)
-    val activeTypography = remember(isNothingTheme, brandFont) {
-        if (isNothingTheme) {
-            buildDropTypography(NothingDotMatrixFont)
+    val userFont = resolveActiveFontFamily(selectedFont, customFontPath)
+    val effectiveFont = remember(isNothingTheme, selectedFont, userFont) {
+        if (isNothingTheme && AppFont.fromValue(selectedFont) == AppFont.SYSTEM) {
+            NothingDotMatrixFont
         } else {
-            buildDropTypography(brandFont)
+            userFont
         }
+    }
+    val activeTypography = remember(effectiveFont) {
+        buildDropTypography(effectiveFont)
     }
 
     val view = LocalView.current
@@ -171,11 +186,14 @@ fun DropTheme(
         LocalHapticsEnabled provides hapticsEnabled,
         LocalIsNothingTheme provides isNothingTheme,
         LocalNothingTokens provides nothingTokens,
+        LocalDropColors provides dropColors,
+        LocalDropFontFamily provides effectiveFont,
     ) {
         MaterialTheme(
             colorScheme = colorScheme,
-            typography = activeTypography,
-            content = content
-        )
+            typography = activeTypography
+        ) {
+            ProvideTextStyle(value = activeTypography.bodyMedium, content = content)
+        }
     }
 }
