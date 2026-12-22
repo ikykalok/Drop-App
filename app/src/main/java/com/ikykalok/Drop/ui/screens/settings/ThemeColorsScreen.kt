@@ -145,6 +145,12 @@ fun ThemeColorsScreen(
                     )
 
                     Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        NeoPastelModeCard(
+                            modifier = Modifier.fillMaxWidth(),
+                            isSelected = currentMode == ThemeMode.NEO_PASTEL,
+                            onClick = { viewModel.setThemeMode(ThemeMode.NEO_PASTEL) }
+                        )
+
                         Row(
                             modifier = Modifier.fillMaxWidth(),
                             horizontalArrangement = Arrangement.spacedBy(12.dp)
@@ -341,6 +347,64 @@ fun ThemeColorsScreen(
                     }
                 }
             }
+        }
+    }
+}
+
+@Composable
+private fun NeoPastelModeCard(
+    modifier: Modifier = Modifier,
+    isSelected: Boolean,
+    onClick: () -> Unit
+) {
+    val bg = Color(0xFFFFF9F0)
+    val ink = Color(0xFF141310)
+    val borderColor = if (isSelected) MaterialTheme.colorScheme.primary else ink
+    Row(
+        modifier = modifier
+            .clip(RoundedCornerShape(22.dp))
+            .background(bg)
+            .border(if (isSelected) 2.5.dp else 1.5.dp, borderColor, RoundedCornerShape(22.dp))
+            .clickable(onClick = onClick)
+            .padding(horizontal = 18.dp, vertical = 16.dp),
+        verticalAlignment = Alignment.CenterVertically,
+        horizontalArrangement = Arrangement.SpaceBetween
+    ) {
+        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+            Text(
+                text = "Neo Pastel",
+                style = MaterialTheme.typography.titleMedium,
+                fontWeight = FontWeight.Bold,
+                color = ink
+            )
+            Text(
+                text = "Drop's default soft pastel Neo-Brutalist look",
+                style = MaterialTheme.typography.bodySmall,
+                color = Color(0xFF4A453C)
+            )
+        }
+        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
+            Box(
+                modifier = Modifier
+                    .size(22.dp)
+                    .clip(CircleShape)
+                    .background(Color(0xFFFDF097))
+                    .border(1.5.dp, ink, CircleShape)
+            )
+            Box(
+                modifier = Modifier
+                    .size(22.dp)
+                    .clip(CircleShape)
+                    .background(Color(0xFFEADDFF))
+                    .border(1.5.dp, ink, CircleShape)
+            )
+            Box(
+                modifier = Modifier
+                    .size(22.dp)
+                    .clip(CircleShape)
+                    .background(Color(0xFFFFD9D2))
+                    .border(1.5.dp, ink, CircleShape)
+            )
         }
     }
 }

@@ -13,6 +13,7 @@ import com.ikykalok.Drop.domain.model.ThemeMode
 @Immutable
 data class DropColors(
     val themeMode: ThemeMode,
+    val isNeoPastel: Boolean,
     val isDark: Boolean,
     val isNothing: Boolean,
     val isMonochrome: Boolean,
@@ -39,7 +40,8 @@ data class DropColors(
 
 val LocalDropColors = staticCompositionLocalOf {
     DropColors(
-        themeMode = ThemeMode.LIGHT,
+        themeMode = ThemeMode.NEO_PASTEL,
+        isNeoPastel = true,
         isDark = false,
         isNothing = false,
         isMonochrome = false,
@@ -67,13 +69,29 @@ fun buildDropColors(
     useCustomPalette: Boolean,
     colorScheme: ColorScheme
 ): DropColors {
-    val isNothing = themeMode == ThemeMode.NOTHING || themeMode == ThemeMode.NOTHING_LIGHT
-    val isMonochrome = themeMode == ThemeMode.MONOCHROME || themeMode == ThemeMode.MONOCHROME_OLED
     val isAmoled = themeMode == ThemeMode.AMOLED || themeMode == ThemeMode.MONOCHROME_OLED
 
     return when {
+        themeMode == ThemeMode.NEO_PASTEL -> DropColors(
+            themeMode = themeMode,
+            isNeoPastel = true,
+            isDark = false,
+            isNothing = false,
+            isMonochrome = false,
+            useCustomPalette = useCustomPalette,
+            accentHighlight = if (useCustomPalette) colorScheme.primaryContainer else BrutalistLemonLight,
+            onAccentHighlight = if (useCustomPalette) colorScheme.onPrimaryContainer else BrutalistInk,
+            destructiveFill = BrutalistRoseLight,
+            onDestructiveFill = BrutalistInk,
+            conversionsFill = BrutalistCreamLight,
+            pdfToolsFill = BrutalistPeachLight,
+            imageToolsFill = BrutalistMintLight,
+            audioFill = BrutalistLemonLight,
+            archivesFill = BrutalistPeriLight,
+        )
         themeMode == ThemeMode.NOTHING -> DropColors(
             themeMode = themeMode,
+            isNeoPastel = false,
             isDark = true,
             isNothing = true,
             isMonochrome = false,
@@ -90,6 +108,7 @@ fun buildDropColors(
         )
         themeMode == ThemeMode.NOTHING_LIGHT -> DropColors(
             themeMode = themeMode,
+            isNeoPastel = false,
             isDark = false,
             isNothing = true,
             isMonochrome = false,
@@ -104,8 +123,9 @@ fun buildDropColors(
             audioFill = NothingLightTokens.surface2,
             archivesFill = NothingLightTokens.surface2,
         )
-        isMonochrome -> DropColors(
+        themeMode == ThemeMode.MONOCHROME || themeMode == ThemeMode.MONOCHROME_OLED -> DropColors(
             themeMode = themeMode,
+            isNeoPastel = false,
             isDark = isDark,
             isNothing = false,
             isMonochrome = true,
@@ -122,6 +142,7 @@ fun buildDropColors(
         )
         useCustomPalette -> DropColors(
             themeMode = themeMode,
+            isNeoPastel = false,
             isDark = isDark,
             isNothing = false,
             isMonochrome = false,
@@ -138,6 +159,7 @@ fun buildDropColors(
         )
         isAmoled -> DropColors(
             themeMode = themeMode,
+            isNeoPastel = false,
             isDark = true,
             isNothing = false,
             isMonochrome = false,
@@ -154,6 +176,7 @@ fun buildDropColors(
         )
         isDark -> DropColors(
             themeMode = themeMode,
+            isNeoPastel = false,
             isDark = true,
             isNothing = false,
             isMonochrome = false,
@@ -169,20 +192,21 @@ fun buildDropColors(
             archivesFill = BrutalistPeriDark,
         )
         else -> DropColors(
-            themeMode = ThemeMode.LIGHT,
+            themeMode = themeMode,
+            isNeoPastel = false,
             isDark = false,
             isNothing = false,
             isMonochrome = false,
             useCustomPalette = false,
-            accentHighlight = BrutalistLemonLight,
-            onAccentHighlight = BrutalistInk,
-            destructiveFill = BrutalistRoseLight,
-            onDestructiveFill = BrutalistInk,
-            conversionsFill = BrutalistCreamLight,
-            pdfToolsFill = BrutalistPeachLight,
-            imageToolsFill = BrutalistMintLight,
-            audioFill = BrutalistLemonLight,
-            archivesFill = BrutalistPeriLight,
+            accentHighlight = colorScheme.primaryContainer,
+            onAccentHighlight = colorScheme.onPrimaryContainer,
+            destructiveFill = colorScheme.errorContainer,
+            onDestructiveFill = colorScheme.onErrorContainer,
+            conversionsFill = colorScheme.surface,
+            pdfToolsFill = colorScheme.surface,
+            imageToolsFill = colorScheme.surface,
+            audioFill = colorScheme.surfaceContainerLow,
+            archivesFill = colorScheme.surfaceContainerLow,
         )
     }
 }

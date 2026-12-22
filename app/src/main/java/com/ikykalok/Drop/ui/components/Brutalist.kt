@@ -11,6 +11,7 @@ import androidx.compose.runtime.ReadOnlyComposable
 import androidx.compose.runtime.State
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.composed
 import androidx.compose.ui.draw.drawBehind
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.Shape
@@ -21,6 +22,7 @@ import androidx.compose.ui.graphics.luminance
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
 import com.ikykalok.Drop.ui.theme.BrutalistInk
+import com.ikykalok.Drop.ui.theme.dropColors
 
 /**
  * A hard offset shadow: the shape drawn once, shifted down-right, with no
@@ -34,9 +36,21 @@ import com.ikykalok.Drop.ui.theme.BrutalistInk
  */
 fun Modifier.hardShadow(
     shape: Shape,
-    offset: Dp = 0.dp,
+    offset: Dp = 4.dp,
     color: Color = BrutalistInk
-): Modifier = this
+): Modifier = composed {
+    if (!MaterialTheme.dropColors.isNeoPastel || offset <= 0.dp) {
+        this
+    } else {
+        drawBehind {
+            val offsetPx = offset.toPx()
+            val outline = shape.createOutline(size, layoutDirection, this)
+            translate(left = offsetPx, top = offsetPx) {
+                drawOutline(outline, color)
+            }
+        }
+    }
+}
 
 /**
  * The shadow color for the current theme. It must contrast with the canvas
@@ -79,8 +93,9 @@ fun rememberPressAmount(
     )
 }
 
-/** Hard-shadow offset removed globally (flat bordered UI). */
-fun pressedShadowOffset(pressAmount: Float): Dp = 0.dp
+/** Hard-shadow offset: 4dp at rest, 2dp pressed when [enabled] (Neo Pastel), 0dp otherwise. */
+fun pressedShadowOffset(pressAmount: Float, enabled: Boolean = true): Dp =
+    if (enabled) (4f - 2f * pressAmount).dp else 0.dp
 
 /**
  * The press transform for [pressAmount]: sink 2dp down-right under

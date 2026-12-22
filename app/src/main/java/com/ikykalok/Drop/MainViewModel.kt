@@ -37,7 +37,7 @@ class MainViewModel @Inject constructor(
         .stateIn(
             scope = viewModelScope,
             started = SharingStarted.Eagerly,
-            initialValue = com.ikykalok.Drop.domain.model.ThemeMode.LIGHT
+            initialValue = com.ikykalok.Drop.domain.model.ThemeMode.NEO_PASTEL
         )
 
     val dynamicColorEnabled: StateFlow<Boolean> = settingsRepository.dynamicColorEnabled
@@ -155,6 +155,13 @@ class MainViewModel @Inject constructor(
     private val _whatsNewInfo = MutableStateFlow<WhatsNewInfo?>(savedStateHandle.get<WhatsNewInfo?>("whats_new_info"))
     val whatsNewInfo = _whatsNewInfo.asStateFlow()
 
+    private val _onboardingPreviewTheme = MutableStateFlow<com.ikykalok.Drop.domain.model.ThemeMode?>(null)
+    val onboardingPreviewTheme = _onboardingPreviewTheme.asStateFlow()
+
+    fun setOnboardingPreviewTheme(mode: com.ikykalok.Drop.domain.model.ThemeMode?) {
+        _onboardingPreviewTheme.value = mode
+    }
+
     // Bottom search (Home + History redesign): the search button beside
     // the navbar is permanent on those screens, and tapping it opens the
     // bottom search bar. The button only bumps a counter here — it never
@@ -265,8 +272,12 @@ class MainViewModel @Inject constructor(
         }
     }
 
-    fun completeOnboarding() {
+    fun completeOnboarding(selectedTheme: com.ikykalok.Drop.domain.model.ThemeMode? = null) {
+        _onboardingPreviewTheme.value = null
         viewModelScope.launch {
+            if (selectedTheme != null) {
+                settingsRepository.setThemeMode(selectedTheme)
+            }
             settingsRepository.setHasSeenWelcome(true)
             val pending = pendingUpdateInfo
             if (pending != null) {

@@ -62,11 +62,11 @@ class DataStoreSettingsRepository @Inject constructor(
     }
 
     override val themeMode: Flow<ThemeMode> = context.dataStore.data.map { preferences ->
-        val modeString = preferences[PreferencesKeys.THEME_MODE] ?: ThemeMode.LIGHT.name
+        val modeString = preferences[PreferencesKeys.THEME_MODE] ?: ThemeMode.NEO_PASTEL.name
         try {
             ThemeMode.valueOf(modeString)
         } catch (_: Exception) {
-            ThemeMode.LIGHT
+            ThemeMode.NEO_PASTEL
         }
     }
 

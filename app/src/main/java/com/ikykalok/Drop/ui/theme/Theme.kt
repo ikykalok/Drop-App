@@ -8,6 +8,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ProvideTextStyle
 import androidx.compose.material3.dynamicDarkColorScheme
 import androidx.compose.material3.dynamicLightColorScheme
+import androidx.compose.material3.lightColorScheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
 import androidx.compose.runtime.ReadOnlyComposable
@@ -30,6 +31,42 @@ import com.materialkolor.rememberDynamicColorScheme
 import java.io.File
 
 val DefaultThemeColor = Color(0xFFED5564)
+
+private val CleanStandardLightColorScheme = lightColorScheme(
+    primary = Color(0xFF1A73E8),
+    onPrimary = Color.White,
+    primaryContainer = Color(0xFFE8F0FE),
+    onPrimaryContainer = Color(0xFF0F2942),
+    secondary = Color(0xFF4B5563),
+    onSecondary = Color.White,
+    secondaryContainer = Color(0xFFF1F3F4),
+    onSecondaryContainer = Color(0xFF1F2937),
+    tertiary = Color(0xFF0D9488),
+    onTertiary = Color.White,
+    tertiaryContainer = Color(0xFFE0F2F1),
+    onTertiaryContainer = Color(0xFF0F3D38),
+    background = Color(0xFFF8F9FA),
+    onBackground = Color(0xFF1A1C1E),
+    surface = Color(0xFFFFFFFF),
+    onSurface = Color(0xFF1A1C1E),
+    surfaceVariant = Color(0xFFF1F3F4),
+    onSurfaceVariant = Color(0xFF5F6368),
+    surfaceContainerLowest = Color(0xFFFFFFFF),
+    surfaceContainerLow = Color(0xFFF4F6F8),
+    surfaceContainer = Color(0xFFECEFF3),
+    surfaceContainerHigh = Color(0xFFE5E9EF),
+    surfaceContainerHighest = Color(0xFFDDE2EA),
+    outline = Color(0xFFDADCE0),
+    outlineVariant = Color(0xFFE8EAED),
+    error = Color(0xFFD93025),
+    onError = Color.White,
+    errorContainer = Color(0xFFFCE8E6),
+    onErrorContainer = Color(0xFF5F1410),
+    inverseSurface = Color(0xFF202124),
+    inverseOnSurface = Color(0xFFF8F9FA),
+    inversePrimary = Color(0xFF8AB4F8),
+    scrim = Color(0xFF000000)
+)
 
 val LocalAppThemeStyle = staticCompositionLocalOf { AppThemeStyle.NEO_BRUTALIST }
 
@@ -63,7 +100,7 @@ fun resolveActiveFontFamily(selectedFont: String, customFontPath: String): FontF
 
 @Composable
 fun DropTheme(
-    themeMode: ThemeMode = ThemeMode.LIGHT,
+    themeMode: ThemeMode = ThemeMode.NEO_PASTEL,
     darkTheme: Boolean = false,
     dynamicColor: Boolean = false,
     themeColorArgb: Int = DefaultThemeColor.toArgb(),
@@ -81,6 +118,7 @@ fun DropTheme(
     val pureBlack = themeMode == ThemeMode.AMOLED || themeMode == ThemeMode.MONOCHROME_OLED || themeMode == ThemeMode.NOTHING
 
     val isDark = when (themeMode) {
+        ThemeMode.NEO_PASTEL -> false
         ThemeMode.NOTHING -> true
         ThemeMode.NOTHING_LIGHT -> false
         ThemeMode.LIGHT -> false
@@ -125,9 +163,9 @@ fun DropTheme(
                 style = PaletteStyle.TonalSpot,
             )
         }
-        else -> {
-            if (isDark) NeoBrutalistDarkColorScheme else NeoBrutalistLightColorScheme
-        }
+        themeMode == ThemeMode.NEO_PASTEL -> NeoBrutalistLightColorScheme
+        isDark -> NeoBrutalistDarkColorScheme
+        else -> CleanStandardLightColorScheme
     }
 
     val colorScheme = remember(baseColorScheme, pureBlack, isDark, isNothingTheme) {

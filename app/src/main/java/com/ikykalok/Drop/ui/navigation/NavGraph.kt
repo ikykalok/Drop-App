@@ -285,11 +285,14 @@ fun NavGraph(
 
         composable(Screen.Welcome.route) {
             WelcomeScreen(
-                onFinish = {
+                onPreviewTheme = { mode ->
+                    mainViewModel.setOnboardingPreviewTheme(mode)
+                },
+                onFinish = { selectedTheme ->
+                    mainViewModel.completeOnboarding(selectedTheme)
                     navController.navigate(Screen.Home.route) {
                         popUpTo(Screen.Welcome.route) { inclusive = true }
                     }
-                    mainViewModel.completeOnboarding()
                 }
             )
         }

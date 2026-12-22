@@ -21,7 +21,7 @@ import java.io.File
 import javax.inject.Inject
 
 data class SettingsUiState(
-    val themeMode: ThemeMode = ThemeMode.LIGHT,
+    val themeMode: ThemeMode = ThemeMode.NEO_PASTEL,
     val appThemeStyle: AppThemeStyle = AppThemeStyle.NEO_BRUTALIST,
     val dynamicColorEnabled: Boolean = false,
     val themeColorArgb: Int = 0,

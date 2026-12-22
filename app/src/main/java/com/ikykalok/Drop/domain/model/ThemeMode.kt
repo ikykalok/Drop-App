@@ -1,6 +1,7 @@
 package com.ikykalok.Drop.domain.model
 
 enum class ThemeMode {
+    NEO_PASTEL,
     NOTHING,
     NOTHING_LIGHT,
     SYSTEM,
