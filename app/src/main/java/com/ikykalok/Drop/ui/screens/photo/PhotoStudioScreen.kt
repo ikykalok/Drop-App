@@ -80,8 +80,6 @@ import com.ikykalok.Drop.ui.screens.result.ResultScreenContent
 import com.ikykalok.Drop.ui.screens.result.ResultUiState
 import com.ikykalok.Drop.util.FileHelper
 import androidx.compose.foundation.BorderStroke
-import com.ikykalok.Drop.ui.components.brutalistShadowColor
-import com.ikykalok.Drop.ui.components.hardShadow
 import com.ikykalok.Drop.ui.theme.isNeoBrutalist
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -352,13 +350,7 @@ private fun PhotoStudioContent(
             // Preview / picker card
             Card(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .then(
-                        if (isNeoBrutalist) Modifier.hardShadow(
-                            RoundedCornerShape(24.dp),
-                            color = MaterialTheme.brutalistShadowColor
-                        ) else Modifier
-                    ),
+                    .fillMaxWidth(),
                 shape = RoundedCornerShape(24.dp),
                 colors = CardDefaults.cardColors(
                     containerColor = if (isNeoBrutalist) MaterialTheme.colorScheme.surface

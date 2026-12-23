@@ -78,8 +78,6 @@ import io.noties.markwon.image.coil.CoilImagesPlugin
 import io.noties.markwon.linkify.LinkifyPlugin
 import kotlinx.coroutines.delay
 import java.io.File
-import com.ikykalok.Drop.ui.components.brutalistShadowColor
-import com.ikykalok.Drop.ui.components.hardShadow
 import com.ikykalok.Drop.ui.theme.isNeoBrutalist
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -286,13 +284,7 @@ fun MarkdownEditorScreen(
                             Surface(
                                 modifier = Modifier
                                     .weight(1f)
-                                    .fillMaxHeight()
-                                    .then(
-                                        if (isNeoBrutalist) Modifier.hardShadow(
-                                            RoundedCornerShape(16.dp),
-                                            color = MaterialTheme.brutalistShadowColor
-                                        ) else Modifier
-                                    ),
+                                    .fillMaxHeight(),
                                 shape = RoundedCornerShape(16.dp),
                                 color = if (isNeoBrutalist) MaterialTheme.colorScheme.surface
                                         else MaterialTheme.colorScheme.surfaceContainerLow,
@@ -310,13 +302,7 @@ fun MarkdownEditorScreen(
                             Surface(
                                 modifier = Modifier
                                     .weight(1f)
-                                    .fillMaxHeight()
-                                    .then(
-                                        if (isNeoBrutalist) Modifier.hardShadow(
-                                            RoundedCornerShape(16.dp),
-                                            color = MaterialTheme.brutalistShadowColor
-                                        ) else Modifier
-                                    ),
+                                    .fillMaxHeight(),
                                 shape = RoundedCornerShape(16.dp),
                                 color = if (isNeoBrutalist) MaterialTheme.colorScheme.surface
                                         else MaterialTheme.colorScheme.surfaceContainerLow,
@@ -339,13 +325,7 @@ fun MarkdownEditorScreen(
                             Surface(
                                 modifier = Modifier
                                     .weight(1f)
-                                    .fillMaxWidth()
-                                    .then(
-                                        if (isNeoBrutalist) Modifier.hardShadow(
-                                            RoundedCornerShape(16.dp),
-                                            color = MaterialTheme.brutalistShadowColor
-                                        ) else Modifier
-                                    ),
+                                    .fillMaxWidth(),
                                 shape = RoundedCornerShape(16.dp),
                                 color = if (isNeoBrutalist) MaterialTheme.colorScheme.surface
                                         else MaterialTheme.colorScheme.surfaceContainerLow,
@@ -363,13 +343,7 @@ fun MarkdownEditorScreen(
                             Surface(
                                 modifier = Modifier
                                     .weight(1f)
-                                    .fillMaxWidth()
-                                    .then(
-                                        if (isNeoBrutalist) Modifier.hardShadow(
-                                            RoundedCornerShape(16.dp),
-                                            color = MaterialTheme.brutalistShadowColor
-                                        ) else Modifier
-                                    ),
+                                    .fillMaxWidth(),
                                 shape = RoundedCornerShape(16.dp),
                                 color = if (isNeoBrutalist) MaterialTheme.colorScheme.surface
                                         else MaterialTheme.colorScheme.surfaceContainerLow,
@@ -797,12 +771,6 @@ private fun EditorTopAppBar(
                     .fillMaxWidth()
                     .padding(end = 4.dp)
                     .clip(RoundedCornerShape(18.dp))
-                    .then(
-                        if (isNeoBrutalist) Modifier.hardShadow(
-                            RoundedCornerShape(18.dp),
-                            color = MaterialTheme.brutalistShadowColor
-                        ) else Modifier
-                    )
                     .combinedClickable(
                         onClick = onRequestRename,
                         onLongClick = {

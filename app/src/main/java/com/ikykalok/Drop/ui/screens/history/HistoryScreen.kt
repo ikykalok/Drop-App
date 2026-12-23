@@ -110,8 +110,6 @@ import com.ikykalok.Drop.ui.components.MorphButton
 import com.ikykalok.Drop.ui.components.MorphButtonVariant
 import com.ikykalok.Drop.ui.components.DropSearchBar
 import com.ikykalok.Drop.ui.components.DropTopAppBar
-import com.ikykalok.Drop.ui.components.brutalistShadowColor
-import com.ikykalok.Drop.ui.components.hardShadow
 import com.ikykalok.Drop.ui.theme.DropTheme
 import com.ikykalok.Drop.ui.theme.isNeoBrutalist
 import com.ikykalok.Drop.ui.util.rememberImeVisible
@@ -878,10 +876,6 @@ private fun HistoryItemCard(
         modifier = modifier
             .fillMaxWidth()
             .then(sharedModifier)
-            .then(
-                if (neo) Modifier.hardShadow(shape, color = MaterialTheme.brutalistShadowColor)
-                else Modifier
-            )
             .combinedClickable(
                 role = Role.Button,
                 onClickLabel = "View conversion details",

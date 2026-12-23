@@ -68,8 +68,6 @@ import com.ikykalok.Drop.data.local.entity.ConversionHistoryEntity
 import com.ikykalok.Drop.ui.components.MorphButton
 import com.ikykalok.Drop.ui.components.MorphButtonVariant
 import com.ikykalok.Drop.ui.components.DropTopAppBar
-import com.ikykalok.Drop.ui.components.brutalistShadowColor
-import com.ikykalok.Drop.ui.components.hardShadow
 import com.ikykalok.Drop.ui.theme.DropTheme
 import com.ikykalok.Drop.ui.theme.isNeoBrutalist
 import com.ikykalok.Drop.ui.util.TimeUtils
@@ -222,11 +220,7 @@ fun HistoryDetailScreenContent(
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .then(headerSharedModifier)
-                        .then(
-                            if (neo) Modifier.hardShadow(headerShape, color = MaterialTheme.brutalistShadowColor)
-                            else Modifier
-                        ),
+                        .then(headerSharedModifier),
                     shape = headerShape,
                     colors = CardDefaults.cardColors(
                         containerColor = if (item.success) MaterialTheme.colorScheme.primaryContainer
@@ -297,11 +291,7 @@ fun HistoryDetailScreenContent(
                 // File Information Card
                 Card(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .then(
-                            if (neo) Modifier.hardShadow(headerShape, color = MaterialTheme.brutalistShadowColor)
-                            else Modifier
-                        ),
+                        .fillMaxWidth(),
                     shape = headerShape,
                     colors = CardDefaults.cardColors(containerColor = if (neo) MaterialTheme.colorScheme.surface else MaterialTheme.colorScheme.surfaceContainerLow),
                     border = if (neo) BorderStroke(2.5.dp, MaterialTheme.colorScheme.outline) else null

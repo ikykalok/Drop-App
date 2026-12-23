@@ -101,8 +101,6 @@ import com.ikykalok.Drop.domain.model.MetadataEditParams
 import com.ikykalok.Drop.ui.components.BrutalistFilterChip
 import com.ikykalok.Drop.ui.components.ErrorBanner
 import com.ikykalok.Drop.ui.components.FormatChip
-import com.ikykalok.Drop.ui.components.brutalistShadowColor
-import com.ikykalok.Drop.ui.components.hardShadow
 import com.ikykalok.Drop.ui.components.ImageWorkbenchGrid
 import com.ikykalok.Drop.ui.components.InteractiveCropDialog
 import com.ikykalok.Drop.ui.components.MorphButton
@@ -1114,11 +1112,7 @@ private fun FileDropZone(
 
     Surface(
         modifier = modifier
-            .fillMaxWidth()
-            .then(
-                if (brutalist) Modifier.hardShadow(cardShape, color = MaterialTheme.brutalistShadowColor)
-                else Modifier
-            ),
+            .fillMaxWidth(),
         shape = cardShape,
         color = if (brutalist) scheme.surface else scheme.surfaceContainerLow,
         border = if (brutalist) BorderStroke(3.dp, scheme.outline) else null
@@ -1462,7 +1456,6 @@ private fun ConfigSection(title: String, content: @Composable () -> Unit) {
             border = BorderStroke(2.5.dp, scheme.outline),
             modifier = Modifier
                 .fillMaxWidth()
-                .hardShadow(shape, color = MaterialTheme.brutalistShadowColor)
         ) {
             Column(
                 modifier = Modifier.padding(16.dp),
@@ -1803,14 +1796,6 @@ private fun ExcelPreviewCard(
                 border = if (isNeoBrutalist) BorderStroke(2.dp, scheme.outline) else null,
                 modifier = Modifier
                     .size(72.dp)
-                    .then(
-                        if (isNeoBrutalist) {
-                            Modifier.hardShadow(
-                                RoundedCornerShape(18.dp),
-                                color = MaterialTheme.brutalistShadowColor
-                            )
-                        } else Modifier
-                    )
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     Icon(
@@ -2203,10 +2188,6 @@ private fun MediaLocationPermissionBanner(
         border = if (brutalist) BorderStroke(2.5.dp, scheme.outline) else null,
         modifier = Modifier
             .fillMaxWidth()
-            .then(
-                if (brutalist) Modifier.hardShadow(shape, color = MaterialTheme.brutalistShadowColor)
-                else Modifier
-            )
     ) {
         Row(
             modifier = Modifier

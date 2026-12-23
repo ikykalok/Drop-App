@@ -138,8 +138,6 @@ import com.ikykalok.Drop.ui.components.DropTopAppBar
 import com.ikykalok.Drop.ui.components.PrimaryButton
 import com.ikykalok.Drop.ui.theme.DropTheme
 import com.ikykalok.Drop.util.FileHelper
-import com.ikykalok.Drop.ui.components.brutalistShadowColor
-import com.ikykalok.Drop.ui.components.hardShadow
 import com.ikykalok.Drop.ui.theme.isNeoBrutalist
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -409,13 +407,7 @@ private fun SelectFilesStepContent(
         // Selection Summary Card
         OutlinedCard(
             modifier = Modifier
-                .fillMaxWidth()
-                .then(
-                    if (isNeoBrutalist) Modifier.hardShadow(
-                        RoundedCornerShape(16.dp),
-                        color = MaterialTheme.brutalistShadowColor
-                    ) else Modifier
-                ),
+                .fillMaxWidth(),
             shape = RoundedCornerShape(16.dp),
             colors = CardDefaults.outlinedCardColors(
                 containerColor = if (isNeoBrutalist) MaterialTheme.colorScheme.surface
@@ -503,12 +495,6 @@ private fun SelectFilesStepContent(
                     ElevatedCard(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .then(
-                                if (isNeoBrutalist) Modifier.hardShadow(
-                                    RoundedCornerShape(14.dp),
-                                    color = MaterialTheme.brutalistShadowColor
-                                ) else Modifier
-                            )
                             .then(
                                 if (isNeoBrutalist) Modifier.border(
                                     BorderStroke(2.dp, MaterialTheme.colorScheme.outline),
@@ -633,12 +619,6 @@ private fun SelectOperationStepContent(
                         .fillMaxWidth()
                         .clickable { onSelectOperation(op) }
                         .then(
-                            if (isNeoBrutalist) Modifier.hardShadow(
-                                RoundedCornerShape(16.dp),
-                                color = MaterialTheme.brutalistShadowColor
-                            ) else Modifier
-                        )
-                        .then(
                             if (isNeoBrutalist) Modifier.border(
                                 BorderStroke(2.5.dp, MaterialTheme.colorScheme.outline),
                                 RoundedCornerShape(16.dp)
@@ -745,13 +725,7 @@ private fun CompressConfigSection(
 
     Card(
         modifier = Modifier
-            .fillMaxWidth()
-            .then(
-                if (isNeoBrutalist) Modifier.hardShadow(
-                    RoundedCornerShape(16.dp),
-                    color = MaterialTheme.brutalistShadowColor
-                ) else Modifier
-            ),
+            .fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
             containerColor = if (isNeoBrutalist) MaterialTheme.colorScheme.surface
@@ -846,12 +820,6 @@ private fun CompressConfigSection(
                     border = if (isNeoBrutalist) BorderStroke(2.dp, MaterialTheme.colorScheme.outline) else null,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .then(
-                            if (isNeoBrutalist) Modifier.hardShadow(
-                                RoundedCornerShape(12.dp),
-                                color = MaterialTheme.brutalistShadowColor
-                            ) else Modifier
-                        )
                 ) {
                     Row(
                         modifier = Modifier.padding(12.dp),
@@ -923,13 +891,7 @@ private fun WatermarkConfigSection(
 
     Card(
         modifier = Modifier
-            .fillMaxWidth()
-            .then(
-                if (isNeoBrutalist) Modifier.hardShadow(
-                    RoundedCornerShape(16.dp),
-                    color = MaterialTheme.brutalistShadowColor
-                ) else Modifier
-            ),
+            .fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
             containerColor = if (isNeoBrutalist) MaterialTheme.colorScheme.surface
@@ -1139,13 +1101,7 @@ private fun WatermarkLivePreviewCard(config: WatermarkConfig) {
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .height(170.dp)
-            .then(
-                if (isNeoBrutalist) Modifier.hardShadow(
-                    RoundedCornerShape(12.dp),
-                    color = MaterialTheme.brutalistShadowColor
-                ) else Modifier
-            ),
+            .height(170.dp),
         shape = RoundedCornerShape(12.dp),
         color = Color.White,
         border = if (isNeoBrutalist) BorderStroke(2.dp, MaterialTheme.colorScheme.outline)
@@ -1239,13 +1195,7 @@ private fun PageNumbersConfigSection(
 
     Card(
         modifier = Modifier
-            .fillMaxWidth()
-            .then(
-                if (isNeoBrutalist) Modifier.hardShadow(
-                    RoundedCornerShape(16.dp),
-                    color = MaterialTheme.brutalistShadowColor
-                ) else Modifier
-            ),
+            .fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
             containerColor = if (isNeoBrutalist) MaterialTheme.colorScheme.surface
@@ -1348,13 +1298,7 @@ private fun PageNumberLivePreviewCard(config: PageNumberConfig) {
     Surface(
         modifier = Modifier
             .fillMaxWidth()
-            .height(150.dp)
-            .then(
-                if (isNeoBrutalist) Modifier.hardShadow(
-                    RoundedCornerShape(12.dp),
-                    color = MaterialTheme.brutalistShadowColor
-                ) else Modifier
-            ),
+            .height(150.dp),
         shape = RoundedCornerShape(12.dp),
         color = Color.White,
         border = if (isNeoBrutalist) BorderStroke(2.dp, MaterialTheme.colorScheme.outline)
@@ -1410,13 +1354,7 @@ private fun PasswordConfigSection(
 
     Card(
         modifier = Modifier
-            .fillMaxWidth()
-            .then(
-                if (isNeoBrutalist) Modifier.hardShadow(
-                    RoundedCornerShape(16.dp),
-                    color = MaterialTheme.brutalistShadowColor
-                ) else Modifier
-            ),
+            .fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
             containerColor = if (isNeoBrutalist) MaterialTheme.colorScheme.surface
@@ -1489,13 +1427,7 @@ private fun RotateConfigSection(
 
     Card(
         modifier = Modifier
-            .fillMaxWidth()
-            .then(
-                if (isNeoBrutalist) Modifier.hardShadow(
-                    RoundedCornerShape(16.dp),
-                    color = MaterialTheme.brutalistShadowColor
-                ) else Modifier
-            ),
+            .fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
             containerColor = if (isNeoBrutalist) MaterialTheme.colorScheme.surface
@@ -1590,13 +1522,7 @@ private fun MergeConfigSection(
 
     Card(
         modifier = Modifier
-            .fillMaxWidth()
-            .then(
-                if (isNeoBrutalist) Modifier.hardShadow(
-                    RoundedCornerShape(16.dp),
-                    color = MaterialTheme.brutalistShadowColor
-                ) else Modifier
-            ),
+            .fillMaxWidth(),
         shape = RoundedCornerShape(16.dp),
         colors = CardDefaults.cardColors(
             containerColor = if (isNeoBrutalist) MaterialTheme.colorScheme.surface
@@ -1766,12 +1692,6 @@ private fun ProcessingStepContent(
             border = if (isNeoBrutalist) BorderStroke(2.dp, MaterialTheme.colorScheme.outline) else null,
             modifier = Modifier
                 .fillMaxWidth()
-                .then(
-                    if (isNeoBrutalist) Modifier.hardShadow(
-                        RoundedCornerShape(12.dp),
-                        color = MaterialTheme.brutalistShadowColor
-                    ) else Modifier
-                )
         ) {
             Row(
                 modifier = Modifier.padding(14.dp),
@@ -1827,12 +1747,6 @@ private fun ResultsStepContent(
         ElevatedCard(
             modifier = Modifier
                 .fillMaxWidth()
-                .then(
-                    if (isNeoBrutalist) Modifier.hardShadow(
-                        RoundedCornerShape(16.dp),
-                        color = MaterialTheme.brutalistShadowColor
-                    ) else Modifier
-                )
                 .then(
                     if (isNeoBrutalist) Modifier.border(
                         BorderStroke(2.5.dp, MaterialTheme.colorScheme.outline),
@@ -1942,13 +1856,7 @@ private fun ResultsStepContent(
                         .fillMaxWidth()
                         .clickable(enabled = res.isSuccess && res.outputUriString != null) {
                             res.outputUriString?.let { onOpenFile(it) }
-                        }
-                        .then(
-                            if (isNeoBrutalist) Modifier.hardShadow(
-                                RoundedCornerShape(12.dp),
-                                color = MaterialTheme.brutalistShadowColor
-                            ) else Modifier
-                        ),
+                        },
                     shape = RoundedCornerShape(12.dp),
                     border = if (isNeoBrutalist) BorderStroke(2.dp, MaterialTheme.colorScheme.outline) else CardDefaults.outlinedCardBorder()
                 ) {

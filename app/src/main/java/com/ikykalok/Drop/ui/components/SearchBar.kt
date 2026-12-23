@@ -114,8 +114,7 @@ private fun BrutalistSearchBar(
     val contentTint = if (highlighted) dropColors.onAccentHighlight else scheme.onSurface
     Surface(
         modifier = modifier
-            .fillMaxWidth()
-            .hardShadow(shape, offset = 4.dp, color = MaterialTheme.brutalistShadowColor),
+            .fillMaxWidth(),
         shape = shape,
         color = if (highlighted) dropColors.accentHighlight else scheme.surface,
         border = BorderStroke(3.dp, scheme.outline)

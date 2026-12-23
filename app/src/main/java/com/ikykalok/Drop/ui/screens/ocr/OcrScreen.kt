@@ -92,8 +92,6 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ikykalok.Drop.domain.model.OcrScript
 import com.ikykalok.Drop.ui.components.DropTopAppBar
 import com.ikykalok.Drop.ui.components.PrimaryButton
-import com.ikykalok.Drop.ui.components.brutalistShadowColor
-import com.ikykalok.Drop.ui.components.hardShadow
 import com.ikykalok.Drop.ui.theme.DropTheme
 import com.ikykalok.Drop.ui.theme.isNeoBrutalist
 import androidx.compose.foundation.BorderStroke
@@ -246,13 +244,7 @@ fun OcrScreenContent(
             Card(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .clickable { onNavigateToBatchOcr() }
-                    .then(
-                        if (isNeoBrutalist) Modifier.hardShadow(
-                            RoundedCornerShape(16.dp),
-                            color = MaterialTheme.brutalistShadowColor
-                        ) else Modifier
-                    ),
+                    .clickable { onNavigateToBatchOcr() },
                 shape = RoundedCornerShape(16.dp),
                 colors = CardDefaults.cardColors(
                     containerColor = MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
@@ -293,13 +285,7 @@ fun OcrScreenContent(
                 modifier = Modifier
                     .fillMaxWidth()
                     .clip(RoundedCornerShape(20.dp))
-                    .clickable { onPickFileClick() }
-                    .then(
-                        if (isNeoBrutalist) Modifier.hardShadow(
-                            RoundedCornerShape(20.dp),
-                            color = MaterialTheme.brutalistShadowColor
-                        ) else Modifier
-                    ),
+                    .clickable { onPickFileClick() },
                 shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.cardColors(
                     containerColor = if (isNeoBrutalist) MaterialTheme.colorScheme.surface
@@ -467,13 +453,7 @@ fun OcrScreenContent(
             if (state.isPdf && state.selectedUri != null) {
                 Card(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .then(
-                            if (isNeoBrutalist) Modifier.hardShadow(
-                                RoundedCornerShape(16.dp),
-                                color = MaterialTheme.brutalistShadowColor
-                            ) else Modifier
-                        ),
+                        .fillMaxWidth(),
                     shape = RoundedCornerShape(16.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                     border = if (isNeoBrutalist) BorderStroke(2.5.dp, MaterialTheme.colorScheme.outline) else null
@@ -624,13 +604,7 @@ fun OcrScreenContent(
             ) {
                 Card(
                     modifier = Modifier
-                        .fillMaxWidth()
-                        .then(
-                            if (isNeoBrutalist) Modifier.hardShadow(
-                                RoundedCornerShape(20.dp),
-                                color = MaterialTheme.brutalistShadowColor
-                            ) else Modifier
-                        ),
+                        .fillMaxWidth(),
                     shape = RoundedCornerShape(20.dp),
                     colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
                     elevation = CardDefaults.cardElevation(defaultElevation = if (isNeoBrutalist) 0.dp else 2.dp),

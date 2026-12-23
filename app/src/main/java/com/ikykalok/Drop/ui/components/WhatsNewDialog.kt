@@ -29,8 +29,6 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
 import com.ikykalok.Drop.domain.model.WhatsNewInfo
-import com.ikykalok.Drop.ui.components.brutalistShadowColor
-import com.ikykalok.Drop.ui.components.hardShadow
 import com.ikykalok.Drop.ui.theme.isNeoBrutalist
 
 @Composable
@@ -49,13 +47,7 @@ fun WhatsNewDialog(
             Surface(
                 modifier = Modifier
                     .fillMaxWidth(0.92f)
-                    .fillMaxHeight(0.85f)
-                    .then(
-                        if (isNeoBrutalist) Modifier.hardShadow(
-                            RoundedCornerShape(28.dp),
-                            color = MaterialTheme.brutalistShadowColor
-                        ) else Modifier
-                    ),
+                    .fillMaxHeight(0.85f),
                 // The shape is set here (not via a clip modifier):
                 // the border follows this shape, and the clip used to
                 // sit in front of the hard shadow, cutting the shadow

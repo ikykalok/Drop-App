@@ -108,8 +108,6 @@ import com.ikykalok.Drop.ui.screens.result.ResultScreenContent
 import com.ikykalok.Drop.ui.screens.result.ResultUiState
 import com.ikykalok.Drop.ui.theme.DropTheme
 import com.ikykalok.Drop.util.FileHelper
-import com.ikykalok.Drop.ui.components.brutalistShadowColor
-import com.ikykalok.Drop.ui.components.hardShadow
 import com.ikykalok.Drop.ui.theme.isNeoBrutalist
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -322,13 +320,7 @@ fun PdfWatermarkContent(
 
             Card(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .then(
-                        if (isNeoBrutalist) Modifier.hardShadow(
-                            RoundedCornerShape(24.dp),
-                            color = MaterialTheme.brutalistShadowColor
-                        ) else Modifier
-                    ),
+                    .fillMaxWidth(),
                 shape = RoundedCornerShape(24.dp),
                 colors = CardDefaults.cardColors(
                     containerColor = if (isNeoBrutalist) MaterialTheme.colorScheme.surface
@@ -463,13 +455,7 @@ fun PdfWatermarkContent(
 
             Card(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .then(
-                        if (isNeoBrutalist) Modifier.hardShadow(
-                            RoundedCornerShape(20.dp),
-                            color = MaterialTheme.brutalistShadowColor
-                        ) else Modifier
-                    ),
+                    .fillMaxWidth(),
                 shape = RoundedCornerShape(20.dp),
                 colors = CardDefaults.cardColors(
                     containerColor = if (isNeoBrutalist) MaterialTheme.colorScheme.surface

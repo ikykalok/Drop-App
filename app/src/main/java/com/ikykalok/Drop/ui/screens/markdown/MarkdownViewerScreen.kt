@@ -93,8 +93,6 @@ import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.WindowInsetsControllerCompat
 import androidx.hilt.navigation.compose.hiltViewModel
 import com.ikykalok.Drop.domain.model.ReadingMode
-import com.ikykalok.Drop.ui.components.brutalistShadowColor
-import com.ikykalok.Drop.ui.components.hardShadow
 import com.ikykalok.Drop.ui.theme.DropTheme
 import com.ikykalok.Drop.ui.theme.isNeoBrutalist
 import io.noties.markwon.AbstractMarkwonPlugin
@@ -838,12 +836,6 @@ fun MarkdownViewerContent(
                                 modifier = Modifier
                                     .fillMaxWidth()
                                     .height(42.dp)
-                                    .then(
-                                        if (isNeoBrutalist && state.readingMode != ReadingMode.NIGHT) Modifier.hardShadow(
-                                            RoundedCornerShape(24.dp),
-                                            color = MaterialTheme.brutalistShadowColor
-                                        ) else Modifier
-                                    )
                             ) {
                                 Row(
                                     modifier = Modifier
@@ -1168,12 +1160,7 @@ fun MarkdownViewerContent(
                             contentColor = MaterialTheme.colorScheme.onErrorContainer
                         ),
                         border = if (isNeoBrutalist) BorderStroke(2.dp, MaterialTheme.colorScheme.outline) else null,
-                        modifier = Modifier.then(
-                            if (isNeoBrutalist) Modifier.hardShadow(
-                                RoundedCornerShape(12.dp),
-                                color = MaterialTheme.brutalistShadowColor
-                            ) else Modifier
-                        )
+                        modifier = Modifier
                     ) {
                         Column(
                             modifier = Modifier.padding(24.dp),

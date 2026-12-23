@@ -59,8 +59,6 @@ import com.ikykalok.Drop.domain.model.ThemeMode
 import com.ikykalok.Drop.ui.components.MorphButton
 import com.ikykalok.Drop.ui.components.MorphButtonVariant
 import com.ikykalok.Drop.ui.components.DropTopAppBar
-import com.ikykalok.Drop.ui.components.brutalistShadowColor
-import com.ikykalok.Drop.ui.components.hardShadow
 import com.ikykalok.Drop.ui.theme.DropTheme
 import com.ikykalok.Drop.ui.theme.isNeoBrutalist
 
@@ -236,12 +234,6 @@ fun SettingsScreenContent(
                              else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
                     modifier = Modifier
                         .fillMaxWidth()
-                        .then(
-                            if (isNeoBrutalist) Modifier.hardShadow(
-                                RoundedCornerShape(20.dp),
-                                color = MaterialTheme.brutalistShadowColor
-                            ) else Modifier
-                        )
                 ) {
                     Column(
                         modifier = Modifier
@@ -361,12 +353,6 @@ fun SettingsScreenContent(
                                  else BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.4f)),
                         modifier = Modifier
                             .fillMaxWidth()
-                            .then(
-                                if (isNeoBrutalist) Modifier.hardShadow(
-                                    RoundedCornerShape(20.dp),
-                                    color = MaterialTheme.brutalistShadowColor
-                                ) else Modifier
-                            )
                     ) {
                         Column(
                             modifier = Modifier
@@ -689,12 +675,6 @@ fun SettingsScreenContent(
                 border = if (isNeoBrutalist) BorderStroke(2.5.dp, MaterialTheme.colorScheme.outline) else null,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .then(
-                        if (isNeoBrutalist) Modifier.hardShadow(
-                            RoundedCornerShape(24.dp),
-                            color = MaterialTheme.brutalistShadowColor
-                        ) else Modifier
-                    )
             ) {
                 Column(
                     modifier = Modifier
@@ -996,12 +976,6 @@ private fun SettingsSection(title: String, content: @Composable () -> Unit) {
                      ),
             modifier = Modifier
                 .fillMaxWidth()
-                .then(
-                    if (isNeoBrutalist) Modifier.hardShadow(
-                        RoundedCornerShape(24.dp),
-                        color = MaterialTheme.brutalistShadowColor
-                    ) else Modifier
-                )
         ) {
             Column(modifier = Modifier.padding(vertical = 4.dp)) {
                 content()
@@ -1140,12 +1114,6 @@ private fun SwipeableSegmentedControl(
         modifier = Modifier
             .fillMaxWidth()
             .height(46.dp)
-            .then(
-                if (isNeoBrutalist) Modifier.hardShadow(
-                    CircleShape,
-                    color = MaterialTheme.brutalistShadowColor
-                ) else Modifier
-            )
     ) {
         BoxWithConstraints(modifier = Modifier.fillMaxSize()) {
             val padPx = with(density) { 3.dp.toPx() }

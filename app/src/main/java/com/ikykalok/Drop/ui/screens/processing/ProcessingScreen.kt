@@ -49,8 +49,6 @@ import com.ikykalok.Drop.ui.components.ErrorState
 import com.ikykalok.Drop.ui.components.FormatChip
 import com.ikykalok.Drop.ui.components.MorphButton
 import com.ikykalok.Drop.ui.components.MorphButtonVariant
-import com.ikykalok.Drop.ui.components.brutalistShadowColor
-import com.ikykalok.Drop.ui.components.hardShadow
 import com.ikykalok.Drop.ui.components.DropTopAppBar
 import com.ikykalok.Drop.ui.components.MorphScaffold
 import com.ikykalok.Drop.ui.components.TransformIndicator
@@ -179,10 +177,6 @@ private fun ProgressContent(
                 border = if (brutalist) BorderStroke(2.5.dp, scheme.outline) else null,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .then(
-                        if (brutalist) Modifier.hardShadow(cardShape, color = MaterialTheme.brutalistShadowColor)
-                        else Modifier
-                    )
             ) {
                 Row(
                     modifier = Modifier.padding(16.dp),
@@ -252,10 +246,6 @@ private fun ProgressContent(
                     border = if (brutalist) BorderStroke(2.5.dp, scheme.outline) else null,
                     modifier = Modifier
                         .size(88.dp)
-                        .then(
-                            if (brutalist) Modifier.hardShadow(CircleShape, color = MaterialTheme.brutalistShadowColor)
-                            else Modifier
-                        )
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(
@@ -368,10 +358,6 @@ private fun CancelledState(
             border = if (brutalist) BorderStroke(2.5.dp, scheme.outline) else null,
             modifier = Modifier
                 .size(88.dp)
-                .then(
-                    if (brutalist) Modifier.hardShadow(CircleShape, color = MaterialTheme.brutalistShadowColor)
-                    else Modifier
-                )
         ) {
             Box(contentAlignment = Alignment.Center) {
                 Icon(

@@ -7,8 +7,6 @@ import androidx.compose.foundation.Canvas
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.ui.tooling.preview.Preview
-import com.ikykalok.Drop.ui.components.brutalistShadowColor
-import com.ikykalok.Drop.ui.components.hardShadow
 import com.ikykalok.Drop.ui.theme.DropTheme
 import com.ikykalok.Drop.ui.theme.isNeoBrutalist
 import androidx.compose.foundation.clickable
@@ -109,12 +107,6 @@ fun AnnotationBottomBar(
                     border = if (neo) BorderStroke(2.5.dp, MaterialTheme.colorScheme.outline) else null,
                     modifier = Modifier
                         .padding(bottom = 8.dp)
-                        .then(
-                            if (neo) Modifier.hardShadow(
-                                RoundedCornerShape(28.dp),
-                                color = MaterialTheme.brutalistShadowColor
-                            ) else Modifier
-                        )
                 ) {
                     Column(modifier = Modifier.padding(16.dp)) {
                         Text(
@@ -161,12 +153,7 @@ fun AnnotationBottomBar(
                     tonalElevation = if (neo) 0.dp else 6.dp,
                     shadowElevation = if (neo) 0.dp else 8.dp,
                     border = if (neo) BorderStroke(2.5.dp, MaterialTheme.colorScheme.outline) else null,
-                    modifier = Modifier.then(
-                        if (neo) Modifier.hardShadow(
-                            RoundedCornerShape(28.dp),
-                            color = MaterialTheme.brutalistShadowColor
-                        ) else Modifier
-                    )
+                    modifier = Modifier
                 ) {
                     Column(
                         modifier = Modifier.padding(16.dp).widthIn(min = 260.dp, max = 320.dp),
@@ -273,12 +260,7 @@ fun AnnotationBottomBar(
                 tonalElevation = if (neo) 0.dp else 4.dp,
                 shadowElevation = if (neo) 0.dp else 8.dp,
                 border = if (neo) BorderStroke(2.5.dp, MaterialTheme.colorScheme.outline) else null,
-                modifier = Modifier.then(
-                    if (neo) Modifier.hardShadow(
-                        CircleShape,
-                        color = MaterialTheme.brutalistShadowColor
-                    ) else Modifier
-                )
+                modifier = Modifier
             ) {
                 Row(
                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 8.dp),

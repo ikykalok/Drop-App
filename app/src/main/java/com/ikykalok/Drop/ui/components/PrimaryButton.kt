@@ -58,18 +58,6 @@ fun PrimaryButton(
     // outline-colored border would be invisible against it. The shadow
     // compresses 4dp → 2dp while pressed.
     val buttonModifier = modifier
-        .then(
-            if (brutalist) {
-                if (enabled) Modifier.hardShadow(
-                    shape,
-                    offset = pressedShadowOffset(pressAmount),
-                    color = MaterialTheme.brutalistShadowColor
-                )
-                else Modifier
-            } else {
-                Modifier
-            }
-        )
         .clip(shape)
         .background(
             color = if (enabled) scheme.primary else scheme.surfaceVariant

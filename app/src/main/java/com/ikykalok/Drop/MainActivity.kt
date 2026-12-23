@@ -480,8 +480,6 @@ class MainActivity : ComponentActivity() {
 
         setContent {
             val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
-            val onboardingPreviewTheme by viewModel.onboardingPreviewTheme.collectAsStateWithLifecycle()
-            val activeThemeMode = onboardingPreviewTheme ?: themeMode
             val dynamicColorEnabled by viewModel.dynamicColorEnabled.collectAsStateWithLifecycle()
             val themeColorArgb by viewModel.themeColorArgb.collectAsStateWithLifecycle()
             val selectedFont by viewModel.selectedFont.collectAsStateWithLifecycle()
@@ -559,7 +557,7 @@ class MainActivity : ComponentActivity() {
                 }
                 
                 DropTheme(
-                    themeMode = activeThemeMode,
+                    themeMode = themeMode,
                     dynamicColor = dynamicColorEnabled,
                     themeColorArgb = themeColorArgb,
                     selectedFont = selectedFont,
@@ -757,7 +755,7 @@ class MainActivity : ComponentActivity() {
             } else {
                 // Fallback while loading
                 DropTheme(
-                    themeMode = activeThemeMode,
+                    themeMode = themeMode,
                     dynamicColor = dynamicColorEnabled,
                     themeColorArgb = themeColorArgb,
                     selectedFont = selectedFont,

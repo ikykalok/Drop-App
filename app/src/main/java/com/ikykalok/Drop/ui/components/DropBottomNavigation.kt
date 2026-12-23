@@ -226,12 +226,6 @@ fun DropBottomNavigation(
                         }
                     }
                 )
-                .then(
-                    if (brutalist) Modifier.hardShadow(
-                        RoundedCornerShape(100.dp),
-                        color = MaterialTheme.brutalistShadowColor
-                    ) else Modifier
-                )
         ) {
             // wrapContentWidth, NOT fillMaxSize: a full-width Box
             // stretched the pill across the screen and pushed the
@@ -350,13 +344,6 @@ fun DropBottomNavigation(
                     modifier = Modifier
                         .size(64.dp)
                         .pressTransform(searchPressAmount, brutalist)
-                        .then(
-                            if (brutalist) Modifier.hardShadow(
-                                CircleShape,
-                                offset = pressedShadowOffset(searchPressAmount),
-                                color = MaterialTheme.brutalistShadowColor
-                            ) else Modifier
-                        )
                 ) {
                     Box(contentAlignment = Alignment.Center) {
                         Icon(

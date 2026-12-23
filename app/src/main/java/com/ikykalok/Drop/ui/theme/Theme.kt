@@ -113,6 +113,7 @@ fun DropTheme(
     val context = LocalContext.current
     val systemDark = isSystemInDarkTheme()
 
+    val isNeoPastel = themeMode == ThemeMode.NEO_PASTEL
     val isNothingTheme = themeMode == ThemeMode.NOTHING || themeMode == ThemeMode.NOTHING_LIGHT
     val isMonochrome = themeMode == ThemeMode.MONOCHROME || themeMode == ThemeMode.MONOCHROME_OLED
     val pureBlack = themeMode == ThemeMode.AMOLED || themeMode == ThemeMode.MONOCHROME_OLED || themeMode == ThemeMode.NOTHING
@@ -133,13 +134,14 @@ fun DropTheme(
         if (themeColorArgb == 0) DefaultThemeColor else Color(themeColorArgb)
     }
 
-    val useSystemDynamic = !isNothingTheme &&
+    val useSystemDynamic = !isNeoPastel &&
+        !isNothingTheme &&
         !isMonochrome &&
         dynamicColor &&
         themeColor == DefaultThemeColor &&
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
-    val useCustomHue = !isNothingTheme && !isMonochrome && themeColor != DefaultThemeColor
+    val useCustomHue = !isNeoPastel && !isNothingTheme && !isMonochrome && themeColor != DefaultThemeColor
 
     val baseColorScheme: ColorScheme = when {
         isNothingTheme -> remember(isDark) { nothingColorScheme(isDark) }

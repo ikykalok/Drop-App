@@ -126,14 +126,11 @@ import com.ikykalok.Drop.ui.components.DEDICATED_SCREEN_TOOL_IDS
 import com.ikykalok.Drop.ui.components.ToolInfoPopup
 import com.ikykalok.Drop.ui.components.dashedBorder
 import com.ikykalok.Drop.ui.components.pressTransform
-import com.ikykalok.Drop.ui.components.pressedShadowOffset
 import com.ikykalok.Drop.ui.components.rememberPressAmount
 import com.ikykalok.Drop.ui.components.EmptyState
 import com.ikykalok.Drop.ui.components.DropSearchBar
 import com.ikykalok.Drop.ui.components.MorphScaffold
 import com.ikykalok.Drop.ui.components.TransformIndicator
-import com.ikykalok.Drop.ui.components.brutalistShadowColor
-import com.ikykalok.Drop.ui.components.hardShadow
 import com.ikykalok.Drop.ui.navigation.Screen
 import com.ikykalok.Drop.ui.theme.DropTheme
 import com.ikykalok.Drop.ui.theme.dropColors
@@ -1435,13 +1432,6 @@ private fun DropZoneCard(onPickFile: () -> Unit) {
         modifier = Modifier
             .fillMaxWidth()
             .pressTransform(dropZonePressAmount, brutalist)
-            .then(
-                if (brutalist) Modifier.hardShadow(
-                    shape,
-                    offset = pressedShadowOffset(dropZonePressAmount),
-                    color = MaterialTheme.brutalistShadowColor
-                ) else Modifier
-            )
     ) {
         Box(
             modifier = Modifier
@@ -1547,13 +1537,6 @@ private fun FavoritesSeeAllCard(count: Int, onClick: () -> Unit) {
         modifier = Modifier
             .width(110.dp)
             .pressTransform(seeAllPressAmount, brutalist)
-            .then(
-                if (brutalist) Modifier.hardShadow(
-                    shape,
-                    offset = pressedShadowOffset(seeAllPressAmount),
-                    color = MaterialTheme.brutalistShadowColor
-                ) else Modifier
-            )
     ) {
         Box(
             modifier = Modifier
@@ -1590,12 +1573,6 @@ private fun ToolPickerDialog(
             border = if (isNeoBrutalist) BorderStroke(2.5.dp, MaterialTheme.colorScheme.outline) else null,
             modifier = Modifier
                 .fillMaxWidth()
-                .then(
-                    if (isNeoBrutalist) Modifier.hardShadow(
-                        RoundedCornerShape(24.dp),
-                        color = MaterialTheme.brutalistShadowColor
-                    ) else Modifier
-                )
         ) {
             Column(
                 modifier = Modifier

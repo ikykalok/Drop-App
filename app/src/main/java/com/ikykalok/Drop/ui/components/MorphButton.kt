@@ -76,7 +76,6 @@ fun MorphButton(
     val shape = if (brutalist) RoundedCornerShape(12.dp) else RoundedCornerShape(16.dp)
     val minHeight = if (variant == MorphButtonVariant.Primary) 56.dp else 48.dp
     val scheme = MaterialTheme.colorScheme
-    val shadowColor = MaterialTheme.brutalistShadowColor
     // Press feedback: sink + shadow compress under Neo-Brutalist,
     // 0.97 scale under System — the same interaction source the
     // Surface click uses, so press and tap stay in sync.
@@ -123,15 +122,6 @@ fun MorphButton(
         }
     }
 
-    // Hard offset shadow on the filled, outlined and destructive variants,
-    // Neo-Brutalist only; the ghost variant and the disabled state stay flat.
-    // The shadow compresses 4dp → 2dp while pressed.
-    val shadowModifier = if (brutalist && enabled && variant != MorphButtonVariant.Ghost) {
-        Modifier.hardShadow(shape, offset = pressedShadowOffset(pressAmount), color = shadowColor)
-    } else {
-        Modifier
-    }
-
     Surface(
         onClick = {
             haptic.click()
@@ -140,7 +130,6 @@ fun MorphButton(
         enabled = enabled,
         interactionSource = interactionSource,
         modifier = modifier
-            .then(shadowModifier)
             .pressTransform(pressAmount, brutalist)
             .defaultMinSize(minHeight = minHeight)
             .semantics { role = Role.Button }

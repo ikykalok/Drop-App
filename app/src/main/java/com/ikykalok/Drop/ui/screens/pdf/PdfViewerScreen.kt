@@ -12,8 +12,6 @@ import android.graphics.Bitmap
 import android.net.Uri
 import android.widget.Toast
 import androidx.compose.ui.tooling.preview.Preview
-import com.ikykalok.Drop.ui.components.brutalistShadowColor
-import com.ikykalok.Drop.ui.components.hardShadow
 import com.ikykalok.Drop.ui.theme.DropTheme
 import com.ikykalok.Drop.ui.theme.isNeoBrutalist
 import androidx.compose.animation.*
@@ -379,6 +377,12 @@ fun PdfViewerScreen(
                 if (!shouldHideSystemUI && !pdfUiState.isAnnotationMode) {
                     androidx.compose.material3.FloatingActionButton(
                         onClick = { viewModel.toggleAnnotationMode() },
+                        elevation = androidx.compose.material3.FloatingActionButtonDefaults.elevation(
+                            defaultElevation = 0.dp,
+                            pressedElevation = 0.dp,
+                            focusedElevation = 0.dp,
+                            hoveredElevation = 0.dp
+                        ),
                         modifier = Modifier.padding(16.dp)
                     ) {
                         Icon(androidx.compose.material.icons.Icons.Default.Edit, contentDescription = "Annotate")
@@ -768,13 +772,7 @@ fun PdfViewerScreen(
                                     modifier = Modifier
                                         .align(Alignment.TopCenter)
                                         .statusBarsPadding()
-                                        .padding(top = 16.dp)
-                                        .then(
-                                            if (neo) Modifier.hardShadow(
-                                                RoundedCornerShape(100.dp),
-                                                color = MaterialTheme.brutalistShadowColor
-                                            ) else Modifier
-                                        ),
+                                        .padding(top = 16.dp),
                                     shape = RoundedCornerShape(100.dp),
                                     color = if (neo) MaterialTheme.colorScheme.surface
                                             else MaterialTheme.colorScheme.surfaceContainerHigh.copy(alpha = 0.95f),
@@ -1042,16 +1040,6 @@ private fun ThumbnailItem(
                 .then(
                     if (isSelected) Modifier.background(MaterialTheme.colorScheme.primaryContainer)
                     else Modifier
-                )
-                .then(
-                    // Neo-Brutalist only: thumbnails carry an ink border
-                    // and a hard shadow; the selected one keeps the
-                    // primary border, thicker. Under the System style
-                    // the rail stays as it was.
-                    if (isNeoBrutalist) Modifier.hardShadow(
-                        RoundedCornerShape(8.dp),
-                        color = MaterialTheme.brutalistShadowColor
-                    ) else Modifier
                 ),
             border = if (isSelected) androidx.compose.foundation.BorderStroke(
                 if (isNeoBrutalist) 2.5.dp else 2.dp,
@@ -1751,12 +1739,6 @@ fun PdfPageItem(
                                                      else androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
                                             modifier = Modifier
                                                 .fillMaxWidth()
-                                                .then(
-                                                    if (isNeoBrutalist) Modifier.hardShadow(
-                                                        RoundedCornerShape(16.dp),
-                                                        color = MaterialTheme.brutalistShadowColor
-                                                    ) else Modifier
-                                                )
                                         ) {
                                             Row(
                                                 modifier = Modifier.fillMaxWidth().padding(horizontal = 8.dp, vertical = 4.dp),
@@ -1809,12 +1791,6 @@ fun PdfPageItem(
                                                      else androidx.compose.foundation.BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)),
                                             modifier = Modifier
                                                 .fillMaxWidth()
-                                                .then(
-                                                    if (isNeoBrutalist) Modifier.hardShadow(
-                                                        RoundedCornerShape(16.dp),
-                                                        color = MaterialTheme.brutalistShadowColor
-                                                    ) else Modifier
-                                                )
                                         ) {
                                             Row(
                                                 modifier = Modifier.fillMaxWidth().padding(horizontal = 16.dp, vertical = 12.dp),

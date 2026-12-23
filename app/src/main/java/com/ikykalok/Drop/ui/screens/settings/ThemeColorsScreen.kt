@@ -11,6 +11,7 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -21,6 +22,7 @@ import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.shape.CircleShape
@@ -144,91 +146,99 @@ fun ThemeColorsScreen(
                         modifier = Modifier.padding(bottom = 12.dp, start = 4.dp)
                     )
 
-                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                        NeoPastelModeCard(
-                            modifier = Modifier.fillMaxWidth(),
-                            isSelected = currentMode == ThemeMode.NEO_PASTEL,
-                            onClick = { viewModel.setThemeMode(ThemeMode.NEO_PASTEL) }
-                        )
+                    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
+                        val cardWidth = ((maxWidth - 12.dp) / 2f).coerceAtLeast(120.dp)
+                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.Center
+                            ) {
+                                NeoPastelModeCard(
+                                    modifier = Modifier.width(cardWidth),
+                                    isSelected = currentMode == ThemeMode.NEO_PASTEL,
+                                    onClick = { viewModel.setThemeMode(ThemeMode.NEO_PASTEL) }
+                                )
+                            }
 
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            NothingModeCard(
-                                modifier = Modifier.weight(1f),
-                                title = "NOTHING",
-                                darkPreview = true,
-                                isSelected = currentMode == ThemeMode.NOTHING,
-                                onClick = { viewModel.setThemeMode(ThemeMode.NOTHING) }
-                            )
-                            NothingModeCard(
-                                modifier = Modifier.weight(1f),
-                                title = "NOTHING LIGHT",
-                                darkPreview = false,
-                                isSelected = currentMode == ThemeMode.NOTHING_LIGHT,
-                                onClick = { viewModel.setThemeMode(ThemeMode.NOTHING_LIGHT) }
-                            )
-                        }
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            ) {
+                                NothingModeCard(
+                                    modifier = Modifier.weight(1f),
+                                    title = "NOTHING",
+                                    darkPreview = true,
+                                    isSelected = currentMode == ThemeMode.NOTHING,
+                                    onClick = { viewModel.setThemeMode(ThemeMode.NOTHING) }
+                                )
+                                NothingModeCard(
+                                    modifier = Modifier.weight(1f),
+                                    title = "NOTHING LIGHT",
+                                    darkPreview = false,
+                                    isSelected = currentMode == ThemeMode.NOTHING_LIGHT,
+                                    onClick = { viewModel.setThemeMode(ThemeMode.NOTHING_LIGHT) }
+                                )
+                            }
 
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            ThemeModeCard(
-                                modifier = Modifier.weight(1f),
-                                title = "Follow system",
-                                icon = Icons.Rounded.BrightnessAuto,
-                                isSelected = currentMode == ThemeMode.SYSTEM,
-                                onClick = { viewModel.setThemeMode(ThemeMode.SYSTEM) }
-                            )
-                            ThemeModeCard(
-                                modifier = Modifier.weight(1f),
-                                title = "Light",
-                                icon = Icons.Rounded.LightMode,
-                                isSelected = currentMode == ThemeMode.LIGHT,
-                                onClick = { viewModel.setThemeMode(ThemeMode.LIGHT) }
-                            )
-                        }
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            ) {
+                                ThemeModeCard(
+                                    modifier = Modifier.weight(1f),
+                                    title = "Follow system",
+                                    icon = Icons.Rounded.BrightnessAuto,
+                                    isSelected = currentMode == ThemeMode.SYSTEM,
+                                    onClick = { viewModel.setThemeMode(ThemeMode.SYSTEM) }
+                                )
+                                ThemeModeCard(
+                                    modifier = Modifier.weight(1f),
+                                    title = "Light",
+                                    icon = Icons.Rounded.LightMode,
+                                    isSelected = currentMode == ThemeMode.LIGHT,
+                                    onClick = { viewModel.setThemeMode(ThemeMode.LIGHT) }
+                                )
+                            }
 
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            ThemeModeCard(
-                                modifier = Modifier.weight(1f),
-                                title = "Dark",
-                                icon = Icons.Rounded.DarkMode,
-                                isSelected = currentMode == ThemeMode.DARK,
-                                onClick = { viewModel.setThemeMode(ThemeMode.DARK) }
-                            )
-                            ThemeModeCard(
-                                modifier = Modifier.weight(1f),
-                                title = "AMOLED",
-                                icon = Icons.Rounded.Contrast,
-                                isSelected = currentMode == ThemeMode.AMOLED,
-                                onClick = { viewModel.setThemeMode(ThemeMode.AMOLED) }
-                            )
-                        }
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            ) {
+                                ThemeModeCard(
+                                    modifier = Modifier.weight(1f),
+                                    title = "Dark",
+                                    icon = Icons.Rounded.DarkMode,
+                                    isSelected = currentMode == ThemeMode.DARK,
+                                    onClick = { viewModel.setThemeMode(ThemeMode.DARK) }
+                                )
+                                ThemeModeCard(
+                                    modifier = Modifier.weight(1f),
+                                    title = "AMOLED",
+                                    icon = Icons.Rounded.Contrast,
+                                    isSelected = currentMode == ThemeMode.AMOLED,
+                                    onClick = { viewModel.setThemeMode(ThemeMode.AMOLED) }
+                                )
+                            }
 
-                        Row(
-                            modifier = Modifier.fillMaxWidth(),
-                            horizontalArrangement = Arrangement.spacedBy(12.dp)
-                        ) {
-                            ThemeModeCard(
-                                modifier = Modifier.weight(1f),
-                                title = "Monochrome",
-                                icon = Icons.Rounded.InvertColors,
-                                isSelected = currentMode == ThemeMode.MONOCHROME,
-                                onClick = { viewModel.setThemeMode(ThemeMode.MONOCHROME) }
-                            )
-                            ThemeModeCard(
-                                modifier = Modifier.weight(1f),
-                                title = "Monochrome OLED",
-                                icon = Icons.Rounded.InvertColors,
-                                isSelected = currentMode == ThemeMode.MONOCHROME_OLED,
-                                onClick = { viewModel.setThemeMode(ThemeMode.MONOCHROME_OLED) }
-                            )
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            ) {
+                                ThemeModeCard(
+                                    modifier = Modifier.weight(1f),
+                                    title = "Monochrome",
+                                    icon = Icons.Rounded.InvertColors,
+                                    isSelected = currentMode == ThemeMode.MONOCHROME,
+                                    onClick = { viewModel.setThemeMode(ThemeMode.MONOCHROME) }
+                                )
+                                ThemeModeCard(
+                                    modifier = Modifier.weight(1f),
+                                    title = "Monochrome OLED",
+                                    icon = Icons.Rounded.InvertColors,
+                                    isSelected = currentMode == ThemeMode.MONOCHROME_OLED,
+                                    onClick = { viewModel.setThemeMode(ThemeMode.MONOCHROME_OLED) }
+                                )
+                            }
                         }
                     }
                 }
@@ -263,7 +273,8 @@ fun ThemeColorsScreen(
                             verticalArrangement = Arrangement.spacedBy(16.dp)
                         ) {
                             val isPaletteLocked =
-                                currentMode == ThemeMode.NOTHING ||
+                                currentMode == ThemeMode.NEO_PASTEL ||
+                                    currentMode == ThemeMode.NOTHING ||
                                     currentMode == ThemeMode.NOTHING_LIGHT ||
                                     currentMode == ThemeMode.MONOCHROME ||
                                     currentMode == ThemeMode.MONOCHROME_OLED
@@ -357,53 +368,69 @@ private fun NeoPastelModeCard(
     isSelected: Boolean,
     onClick: () -> Unit
 ) {
-    val bg = Color(0xFFFFF9F0)
-    val ink = Color(0xFF141310)
-    val borderColor = if (isSelected) MaterialTheme.colorScheme.primary else ink
-    Row(
+    val borderWidth by animateDpAsState(
+        targetValue = if (isSelected) 2.5.dp else 1.5.dp,
+        animationSpec = spring(stiffness = Spring.StiffnessMedium),
+        label = "neoPastelBorderWidth"
+    )
+    val borderColor = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.outline
+    val bgColor = if (isSelected) {
+        MaterialTheme.colorScheme.primaryContainer.copy(alpha = 0.5f)
+    } else {
+        MaterialTheme.colorScheme.surface
+    }
+    val dotInk = Color(0xFF141310)
+
+    Box(
         modifier = modifier
+            .height(106.dp)
             .clip(RoundedCornerShape(22.dp))
-            .background(bg)
-            .border(if (isSelected) 2.5.dp else 1.5.dp, borderColor, RoundedCornerShape(22.dp))
+            .background(bgColor)
+            .border(borderWidth, borderColor, RoundedCornerShape(22.dp))
             .clickable(onClick = onClick)
-            .padding(horizontal = 18.dp, vertical = 16.dp),
-        verticalAlignment = Alignment.CenterVertically,
-        horizontalArrangement = Arrangement.SpaceBetween
+            .padding(horizontal = 12.dp),
+        contentAlignment = Alignment.Center
     ) {
-        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            Box(
+                modifier = Modifier.height(30.dp),
+                contentAlignment = Alignment.Center
+            ) {
+                Row(
+                    horizontalArrangement = Arrangement.spacedBy(6.dp),
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Box(
+                        modifier = Modifier
+                            .size(18.dp)
+                            .clip(CircleShape)
+                            .background(Color(0xFFFDF097))
+                            .border(1.5.dp, dotInk, CircleShape)
+                    )
+                    Box(
+                        modifier = Modifier
+                            .size(18.dp)
+                            .clip(CircleShape)
+                            .background(Color(0xFFEADDFF))
+                            .border(1.5.dp, dotInk, CircleShape)
+                    )
+                    Box(
+                        modifier = Modifier
+                            .size(18.dp)
+                            .clip(CircleShape)
+                            .background(Color(0xFFFFD9D2))
+                            .border(1.5.dp, dotInk, CircleShape)
+                    )
+                }
+            }
             Text(
                 text = "Neo Pastel",
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = ink
-            )
-            Text(
-                text = "Drop's default soft pastel Neo-Brutalist look",
-                style = MaterialTheme.typography.bodySmall,
-                color = Color(0xFF4A453C)
-            )
-        }
-        Row(horizontalArrangement = Arrangement.spacedBy(6.dp)) {
-            Box(
-                modifier = Modifier
-                    .size(22.dp)
-                    .clip(CircleShape)
-                    .background(Color(0xFFFDF097))
-                    .border(1.5.dp, ink, CircleShape)
-            )
-            Box(
-                modifier = Modifier
-                    .size(22.dp)
-                    .clip(CircleShape)
-                    .background(Color(0xFFEADDFF))
-                    .border(1.5.dp, ink, CircleShape)
-            )
-            Box(
-                modifier = Modifier
-                    .size(22.dp)
-                    .clip(CircleShape)
-                    .background(Color(0xFFFFD9D2))
-                    .border(1.5.dp, ink, CircleShape)
+                style = MaterialTheme.typography.titleSmall,
+                fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
+                color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
             )
         }
     }
@@ -420,6 +447,7 @@ private fun NothingModeCard(
     val previewTokens = if (darkPreview) NothingDarkTokens else NothingLightTokens
     Box(
         modifier = modifier
+            .height(106.dp)
             .clip(RoundedCornerShape(22.dp))
             .background(previewTokens.surface1)
             .border(
@@ -428,21 +456,22 @@ private fun NothingModeCard(
                 shape = RoundedCornerShape(22.dp)
             )
             .clickable(onClick = onClick)
-            .padding(vertical = 20.dp, horizontal = 12.dp),
+            .padding(horizontal = 12.dp),
         contentAlignment = Alignment.Center
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
-            verticalArrangement = Arrangement.spacedBy(10.dp)
+            verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(6.dp),
                 modifier = Modifier
+                    .height(30.dp)
                     .clip(CircleShape)
                     .background(previewTokens.canvas)
                     .border(1.dp, previewTokens.border, CircleShape)
-                    .padding(horizontal = 12.dp, vertical = 6.dp)
+                    .padding(horizontal = 12.dp)
             ) {
                 Box(modifier = Modifier.size(7.dp).clip(CircleShape).background(NothingRed))
                 Text(
@@ -486,11 +515,12 @@ private fun ThemeModeCard(
 
     Box(
         modifier = modifier
+            .height(106.dp)
             .clip(RoundedCornerShape(22.dp))
             .background(bgColor)
             .border(borderWidth, borderColor, RoundedCornerShape(22.dp))
             .clickable(onClick = onClick)
-            .padding(vertical = 22.dp, horizontal = 12.dp),
+            .padding(horizontal = 12.dp),
         contentAlignment = Alignment.Center
     ) {
         Column(

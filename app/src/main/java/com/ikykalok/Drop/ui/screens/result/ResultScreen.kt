@@ -76,8 +76,6 @@ import com.ikykalok.Drop.ui.components.MorphButton
 import com.ikykalok.Drop.ui.components.MorphButtonVariant
 import com.ikykalok.Drop.ui.components.DropTopAppBar
 import com.ikykalok.Drop.ui.components.MorphScaffold
-import com.ikykalok.Drop.ui.components.brutalistShadowColor
-import com.ikykalok.Drop.ui.components.hardShadow
 import com.ikykalok.Drop.ui.theme.BrutalistPeachDark
 import com.ikykalok.Drop.ui.theme.BrutalistPeachLight
 import com.ikykalok.Drop.ui.theme.DropTheme
@@ -221,11 +219,6 @@ private fun ResultBody(
                 border = if (isNeoBrutalist) BorderStroke(2.5.dp, scheme.outline) else null,
                 modifier = Modifier
                     .size(96.dp)
-                    .then(
-                        if (isNeoBrutalist) {
-                            Modifier.hardShadow(checkShape, color = MaterialTheme.brutalistShadowColor)
-                        } else Modifier
-                    )
             ) {
                 Box(contentAlignment = Alignment.Center) {
                     val completeDesc = stringResource(R.string.result_conversion_complete)
@@ -275,10 +268,6 @@ private fun ResultBody(
                 border = if (brutalist) BorderStroke(2.5.dp, scheme.outline) else null,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .then(
-                        if (brutalist) Modifier.hardShadow(warningShape, color = MaterialTheme.brutalistShadowColor)
-                        else Modifier
-                    )
             ) {
                 Row(
                     modifier = Modifier
@@ -315,10 +304,6 @@ private fun ResultBody(
                 border = if (brutalist) BorderStroke(2.5.dp, scheme.outline) else null,
                 modifier = Modifier
                     .fillMaxWidth()
-                    .then(
-                        if (brutalist) Modifier.hardShadow(sizeShape, color = MaterialTheme.brutalistShadowColor)
-                        else Modifier
-                    )
             ) {
                 Row(
                     modifier = Modifier
@@ -392,10 +377,6 @@ private fun ResultBody(
                         border = if (brutalist) BorderStroke(2.5.dp, scheme.outline) else null,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .then(
-                                if (brutalist) Modifier.hardShadow(folderShape, color = MaterialTheme.brutalistShadowColor)
-                                else Modifier
-                            )
                     ) {
                         Row(
                             modifier = Modifier
@@ -446,10 +427,6 @@ private fun ResultBody(
                     border = if (brutalist) BorderStroke(2.5.dp, scheme.outline) else null,
                     modifier = Modifier
                         .fillMaxWidth()
-                        .then(
-                            if (brutalist) Modifier.hardShadow(fileShape, color = MaterialTheme.brutalistShadowColor)
-                            else Modifier
-                        )
                 ) {
                     Column(modifier = Modifier.padding(14.dp)) {
                         Row(verticalAlignment = Alignment.CenterVertically) {

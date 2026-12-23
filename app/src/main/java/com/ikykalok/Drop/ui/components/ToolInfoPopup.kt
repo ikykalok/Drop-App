@@ -107,12 +107,6 @@ fun ToolInfoPopup(
                     indication = null,
                     onClick = {}
                 )
-                .then(
-                    if (brutalist) Modifier.hardShadow(
-                        shape,
-                        color = MaterialTheme.brutalistShadowColor
-                    ) else Modifier
-                )
         ) {
             Column(
                 modifier = Modifier

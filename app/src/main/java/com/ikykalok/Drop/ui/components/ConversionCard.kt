@@ -130,13 +130,6 @@ fun ConversionCard(
     Card(
         modifier = modifier
             .then(sharedModifier)
-            .then(
-                if (brutalist) Modifier.hardShadow(
-                    shape,
-                    offset = pressedShadowOffset(pressAmount),
-                    color = MaterialTheme.brutalistShadowColor
-                ) else Modifier
-            )
             .combinedClickable(
                 interactionSource = interactionSource,
                 indication = LocalIndication.current,

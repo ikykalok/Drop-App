@@ -135,8 +135,7 @@ fun EmptyState(
         if (neo) {
             Surface(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .hardShadow(cardShape, color = MaterialTheme.brutalistShadowColor),
+                    .fillMaxWidth(),
                 shape = cardShape,
                 color = MaterialTheme.colorScheme.surface,
                 border = BorderStroke(2.5.dp, MaterialTheme.colorScheme.outline)
@@ -277,11 +276,7 @@ fun ErrorBanner(
     val shape = RoundedCornerShape(16.dp)
     Surface(
         modifier = modifier
-            .fillMaxWidth()
-            .then(
-                if (isNeoBrutalist) Modifier.hardShadow(shape, color = MaterialTheme.brutalistShadowColor)
-                else Modifier
-            ),
+            .fillMaxWidth(),
         shape = shape,
         color = MaterialTheme.colorScheme.errorContainer,
         contentColor = MaterialTheme.colorScheme.onErrorContainer,

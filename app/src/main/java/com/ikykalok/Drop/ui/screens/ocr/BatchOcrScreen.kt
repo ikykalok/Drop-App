@@ -95,8 +95,6 @@ import coil.request.ImageRequest
 import com.ikykalok.Drop.domain.model.OcrScript
 import com.ikykalok.Drop.ui.components.DropTopAppBar
 import com.ikykalok.Drop.ui.components.PrimaryButton
-import com.ikykalok.Drop.ui.components.brutalistShadowColor
-import com.ikykalok.Drop.ui.components.hardShadow
 import com.ikykalok.Drop.ui.theme.DropTheme
 import com.ikykalok.Drop.ui.theme.isNeoBrutalist
 
@@ -391,13 +389,7 @@ fun BatchOcrScreenContent(
                 Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .weight(1f)
-                        .then(
-                            if (isNeoBrutalist) Modifier.hardShadow(
-                                RoundedCornerShape(20.dp),
-                                color = MaterialTheme.brutalistShadowColor
-                            ) else Modifier
-                        ),
+                        .weight(1f),
                     shape = RoundedCornerShape(20.dp),
                     colors = CardDefaults.cardColors(
                         containerColor = if (isNeoBrutalist) MaterialTheme.colorScheme.surface
@@ -461,13 +453,7 @@ fun BatchOcrScreenContent(
                     Card(
                         modifier = Modifier
                             .fillMaxWidth()
-                            .weight(1f)
-                            .then(
-                                if (isNeoBrutalist) Modifier.hardShadow(
-                                    RoundedCornerShape(12.dp),
-                                    color = MaterialTheme.brutalistShadowColor
-                                ) else Modifier
-                            ),
+                            .weight(1f),
                         colors = CardDefaults.cardColors(
                             containerColor = if (isNeoBrutalist) MaterialTheme.colorScheme.surface
                                            else MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f)
@@ -499,13 +485,7 @@ fun BatchOcrScreenContent(
                                 Card(
                                     modifier = Modifier
                                         .fillMaxSize()
-                                        .padding(4.dp)
-                                        .then(
-                                            if (isNeoBrutalist) Modifier.hardShadow(
-                                                RoundedCornerShape(12.dp),
-                                                color = MaterialTheme.brutalistShadowColor
-                                            ) else Modifier
-                                        ),
+                                        .padding(4.dp),
                                     colors = CardDefaults.cardColors(
                                         containerColor = MaterialTheme.colorScheme.surface
                                     ),

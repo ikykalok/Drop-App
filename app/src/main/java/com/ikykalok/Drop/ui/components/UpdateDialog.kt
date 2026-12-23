@@ -43,8 +43,6 @@ import com.ikykalok.Drop.data.updater.DownloadStatus
 import com.ikykalok.Drop.domain.model.UpdateInfo
 import com.ikykalok.Drop.ui.theme.DropTheme
 import java.util.Locale
-import com.ikykalok.Drop.ui.components.brutalistShadowColor
-import com.ikykalok.Drop.ui.components.hardShadow
 import com.ikykalok.Drop.ui.theme.isNeoBrutalist
 
 @Composable
@@ -75,13 +73,7 @@ fun UpdateDialog(
             Surface(
                 modifier = Modifier
                     .fillMaxWidth(0.92f)
-                    .fillMaxHeight(0.85f)
-                    .then(
-                        if (isNeoBrutalist) Modifier.hardShadow(
-                            RoundedCornerShape(28.dp),
-                            color = MaterialTheme.brutalistShadowColor
-                        ) else Modifier
-                    ),
+                    .fillMaxHeight(0.85f),
                 // The shape is set here (not via a clip modifier):
                 // the border follows this shape, and the clip used to
                 // sit in front of the hard shadow, cutting the shadow
