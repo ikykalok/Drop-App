@@ -103,6 +103,9 @@ appreance/
 appearance/
 new icon/
 pdf look/
+notype-main/
+DESIGN.md
+notype.io-DESIGN.md
 
 # Kotlin build directories
 .kotlin/

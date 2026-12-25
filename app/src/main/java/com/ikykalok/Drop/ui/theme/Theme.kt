@@ -114,12 +114,14 @@ fun DropTheme(
     val systemDark = isSystemInDarkTheme()
 
     val isNeoPastel = themeMode == ThemeMode.NEO_PASTEL
+    val isNotype = themeMode == ThemeMode.NOTYPE
     val isNothingTheme = themeMode == ThemeMode.NOTHING || themeMode == ThemeMode.NOTHING_LIGHT
     val isMonochrome = themeMode == ThemeMode.MONOCHROME || themeMode == ThemeMode.MONOCHROME_OLED
     val pureBlack = themeMode == ThemeMode.AMOLED || themeMode == ThemeMode.MONOCHROME_OLED || themeMode == ThemeMode.NOTHING
 
     val isDark = when (themeMode) {
         ThemeMode.NEO_PASTEL -> false
+        ThemeMode.NOTYPE -> false
         ThemeMode.NOTHING -> true
         ThemeMode.NOTHING_LIGHT -> false
         ThemeMode.LIGHT -> false
@@ -135,15 +137,17 @@ fun DropTheme(
     }
 
     val useSystemDynamic = !isNeoPastel &&
+        !isNotype &&
         !isNothingTheme &&
         !isMonochrome &&
         dynamicColor &&
         themeColor == DefaultThemeColor &&
         Build.VERSION.SDK_INT >= Build.VERSION_CODES.S
 
-    val useCustomHue = !isNeoPastel && !isNothingTheme && !isMonochrome && themeColor != DefaultThemeColor
+    val useCustomHue = !isNeoPastel && !isNotype && !isNothingTheme && !isMonochrome && themeColor != DefaultThemeColor
 
     val baseColorScheme: ColorScheme = when {
+        isNotype -> remember { notypeColorScheme() }
         isNothingTheme -> remember(isDark) { nothingColorScheme(isDark) }
         isMonochrome -> {
             val dynamicMono = rememberDynamicColorScheme(
@@ -192,15 +196,19 @@ fun DropTheme(
     }
 
     val userFont = resolveActiveFontFamily(selectedFont, customFontPath)
-    val effectiveFont = remember(isNothingTheme, selectedFont, userFont) {
-        if (isNothingTheme && AppFont.fromValue(selectedFont) == AppFont.SYSTEM) {
-            NothingDotMatrixFont
-        } else {
-            userFont
+    val isSystemFont = AppFont.fromValue(selectedFont) == AppFont.SYSTEM
+    val effectiveBodyFont = remember(isNothingTheme, isNotype, isSystemFont, userFont) {
+        when {
+            isNothingTheme && isSystemFont -> NothingDotMatrixFont
+            isNotype && isSystemFont -> FigtreeFontFamily
+            else -> userFont
         }
     }
-    val activeTypography = remember(effectiveFont) {
-        buildDropTypography(effectiveFont)
+    val effectiveDisplayFont = remember(isNothingTheme, isNotype, isSystemFont, effectiveBodyFont) {
+        if (isNotype && isSystemFont) SpecialEliteFontFamily else effectiveBodyFont
+    }
+    val activeTypography = remember(effectiveBodyFont, effectiveDisplayFont) {
+        buildDropTypography(brandFont = effectiveBodyFont, displayFont = effectiveDisplayFont)
     }
 
     val view = LocalView.current
@@ -227,7 +235,7 @@ fun DropTheme(
         LocalIsNothingTheme provides isNothingTheme,
         LocalNothingTokens provides nothingTokens,
         LocalDropColors provides dropColors,
-        LocalDropFontFamily provides effectiveFont,
+        LocalDropFontFamily provides effectiveBodyFont,
     ) {
         MaterialTheme(
             colorScheme = colorScheme,

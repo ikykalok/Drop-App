@@ -11,11 +11,11 @@ import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.BoxScope
 import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
@@ -59,21 +59,32 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clip
+import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.input.pointer.PointerEventPass
+import androidx.compose.ui.input.pointer.pointerInput
+import androidx.compose.ui.layout.onGloballyPositioned
+import androidx.compose.ui.layout.positionInRoot
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.hilt.lifecycle.viewmodel.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.ikykalok.Drop.domain.model.ThemeMode
+import com.ikykalok.Drop.ui.theme.BrutalistInk
 import com.ikykalok.Drop.ui.theme.DefaultThemeColor
+import com.ikykalok.Drop.ui.theme.LocalThemeTransitionController
 import com.ikykalok.Drop.ui.theme.NothingDarkTokens
 import com.ikykalok.Drop.ui.theme.NothingDotMatrixFont
 import com.ikykalok.Drop.ui.theme.NothingLightTokens
 import com.ikykalok.Drop.ui.theme.NothingRed
+import com.ikykalok.Drop.ui.theme.NotypeTokens
+import com.ikykalok.Drop.ui.theme.SpecialEliteFontFamily
 import com.ikykalok.Drop.ui.theme.isNothingTheme
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -89,6 +100,29 @@ fun ThemeColorsScreen(
     val selectedColorArgb = if (uiState.themeColorArgb == 0) defaultArgb else uiState.themeColorArgb
     val selectedColor = Color(selectedColorArgb)
     val isDynamic = uiState.dynamicColorEnabled && selectedColorArgb == defaultArgb
+    val transitionController = LocalThemeTransitionController.current
+    val fallbackRimColor = MaterialTheme.colorScheme.primary
+
+    fun selectTheme(mode: ThemeMode, tapOrigin: Offset) {
+        if (mode == currentMode) return
+        val rimColor = when (mode) {
+            ThemeMode.NEO_PASTEL -> BrutalistInk
+            ThemeMode.NOTHING, ThemeMode.NOTHING_LIGHT -> NothingRed
+            ThemeMode.NOTYPE -> NotypeTokens.FjordGreen
+            ThemeMode.MONOCHROME, ThemeMode.MONOCHROME_OLED -> Color(0xFF808080)
+            ThemeMode.LIGHT, ThemeMode.DARK, ThemeMode.AMOLED, ThemeMode.SYSTEM -> fallbackRimColor
+        }
+        val controller = transitionController
+        if (controller != null) {
+            controller.triggerThemeTransition(
+                originInRoot = tapOrigin,
+                rimColor = rimColor,
+                onApplyTheme = { viewModel.setThemeMode(mode) }
+            )
+        } else {
+            viewModel.setThemeMode(mode)
+        }
+    }
 
     Scaffold(
         containerColor = MaterialTheme.colorScheme.background,
@@ -156,7 +190,7 @@ fun ThemeColorsScreen(
                                 NeoPastelModeCard(
                                     modifier = Modifier.width(cardWidth),
                                     isSelected = currentMode == ThemeMode.NEO_PASTEL,
-                                    onClick = { viewModel.setThemeMode(ThemeMode.NEO_PASTEL) }
+                                    onClick = { origin -> selectTheme(ThemeMode.NEO_PASTEL, origin) }
                                 )
                             }
 
@@ -169,14 +203,14 @@ fun ThemeColorsScreen(
                                     title = "NOTHING",
                                     darkPreview = true,
                                     isSelected = currentMode == ThemeMode.NOTHING,
-                                    onClick = { viewModel.setThemeMode(ThemeMode.NOTHING) }
+                                    onClick = { origin -> selectTheme(ThemeMode.NOTHING, origin) }
                                 )
                                 NothingModeCard(
                                     modifier = Modifier.weight(1f),
                                     title = "NOTHING LIGHT",
                                     darkPreview = false,
                                     isSelected = currentMode == ThemeMode.NOTHING_LIGHT,
-                                    onClick = { viewModel.setThemeMode(ThemeMode.NOTHING_LIGHT) }
+                                    onClick = { origin -> selectTheme(ThemeMode.NOTHING_LIGHT, origin) }
                                 )
                             }
 
@@ -189,14 +223,14 @@ fun ThemeColorsScreen(
                                     title = "Follow system",
                                     icon = Icons.Rounded.BrightnessAuto,
                                     isSelected = currentMode == ThemeMode.SYSTEM,
-                                    onClick = { viewModel.setThemeMode(ThemeMode.SYSTEM) }
+                                    onClick = { origin -> selectTheme(ThemeMode.SYSTEM, origin) }
                                 )
                                 ThemeModeCard(
                                     modifier = Modifier.weight(1f),
                                     title = "Light",
                                     icon = Icons.Rounded.LightMode,
                                     isSelected = currentMode == ThemeMode.LIGHT,
-                                    onClick = { viewModel.setThemeMode(ThemeMode.LIGHT) }
+                                    onClick = { origin -> selectTheme(ThemeMode.LIGHT, origin) }
                                 )
                             }
 
@@ -209,14 +243,14 @@ fun ThemeColorsScreen(
                                     title = "Dark",
                                     icon = Icons.Rounded.DarkMode,
                                     isSelected = currentMode == ThemeMode.DARK,
-                                    onClick = { viewModel.setThemeMode(ThemeMode.DARK) }
+                                    onClick = { origin -> selectTheme(ThemeMode.DARK, origin) }
                                 )
                                 ThemeModeCard(
                                     modifier = Modifier.weight(1f),
                                     title = "AMOLED",
                                     icon = Icons.Rounded.Contrast,
                                     isSelected = currentMode == ThemeMode.AMOLED,
-                                    onClick = { viewModel.setThemeMode(ThemeMode.AMOLED) }
+                                    onClick = { origin -> selectTheme(ThemeMode.AMOLED, origin) }
                                 )
                             }
 
@@ -229,14 +263,25 @@ fun ThemeColorsScreen(
                                     title = "Monochrome",
                                     icon = Icons.Rounded.InvertColors,
                                     isSelected = currentMode == ThemeMode.MONOCHROME,
-                                    onClick = { viewModel.setThemeMode(ThemeMode.MONOCHROME) }
+                                    onClick = { origin -> selectTheme(ThemeMode.MONOCHROME, origin) }
                                 )
                                 ThemeModeCard(
                                     modifier = Modifier.weight(1f),
                                     title = "Monochrome OLED",
                                     icon = Icons.Rounded.InvertColors,
                                     isSelected = currentMode == ThemeMode.MONOCHROME_OLED,
-                                    onClick = { viewModel.setThemeMode(ThemeMode.MONOCHROME_OLED) }
+                                    onClick = { origin -> selectTheme(ThemeMode.MONOCHROME_OLED, origin) }
+                                )
+                            }
+
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.Center
+                            ) {
+                                NotypeModeCard(
+                                    modifier = Modifier.width(cardWidth),
+                                    isSelected = currentMode == ThemeMode.NOTYPE,
+                                    onClick = { origin -> selectTheme(ThemeMode.NOTYPE, origin) }
                                 )
                             }
                         }
@@ -277,7 +322,8 @@ fun ThemeColorsScreen(
                                     currentMode == ThemeMode.NOTHING ||
                                     currentMode == ThemeMode.NOTHING_LIGHT ||
                                     currentMode == ThemeMode.MONOCHROME ||
-                                    currentMode == ThemeMode.MONOCHROME_OLED
+                                    currentMode == ThemeMode.MONOCHROME_OLED ||
+                                    currentMode == ThemeMode.NOTYPE
 
                             Row(
                                 modifier = Modifier
@@ -363,10 +409,58 @@ fun ThemeColorsScreen(
 }
 
 @Composable
+private fun ThemeModeTileFrame(
+    modifier: Modifier = Modifier,
+    backgroundColor: Color,
+    borderWidth: Dp,
+    borderColor: Color,
+    onClickWithOrigin: (Offset) -> Unit,
+    content: @Composable BoxScope.() -> Unit
+) {
+    var rootPos by remember { mutableStateOf(Offset.Zero) }
+    var tileSize by remember { mutableStateOf(IntSize.Zero) }
+    var lastTouchInRoot by remember { mutableStateOf<Offset?>(null) }
+
+    Box(
+        modifier = modifier
+            .height(106.dp)
+            .clip(RoundedCornerShape(22.dp))
+            .background(backgroundColor)
+            .border(borderWidth, borderColor, RoundedCornerShape(22.dp))
+            .onGloballyPositioned { coords ->
+                rootPos = coords.positionInRoot()
+                tileSize = coords.size
+            }
+            .pointerInput(Unit) {
+                awaitPointerEventScope {
+                    while (true) {
+                        val event = awaitPointerEvent(PointerEventPass.Initial)
+                        val down = event.changes.firstOrNull { it.pressed }
+                        if (down != null) {
+                            lastTouchInRoot = rootPos + down.position
+                        }
+                    }
+                }
+            }
+            .clickable {
+                val origin = lastTouchInRoot ?: Offset(
+                    rootPos.x + tileSize.width / 2f,
+                    rootPos.y + tileSize.height / 2f
+                )
+                lastTouchInRoot = null
+                onClickWithOrigin(origin)
+            }
+            .padding(horizontal = 12.dp),
+        contentAlignment = Alignment.Center,
+        content = content
+    )
+}
+
+@Composable
 private fun NeoPastelModeCard(
     modifier: Modifier = Modifier,
     isSelected: Boolean,
-    onClick: () -> Unit
+    onClick: (Offset) -> Unit
 ) {
     val borderWidth by animateDpAsState(
         targetValue = if (isSelected) 2.5.dp else 1.5.dp,
@@ -381,15 +475,12 @@ private fun NeoPastelModeCard(
     }
     val dotInk = Color(0xFF141310)
 
-    Box(
-        modifier = modifier
-            .height(106.dp)
-            .clip(RoundedCornerShape(22.dp))
-            .background(bgColor)
-            .border(borderWidth, borderColor, RoundedCornerShape(22.dp))
-            .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp),
-        contentAlignment = Alignment.Center
+    ThemeModeTileFrame(
+        modifier = modifier,
+        backgroundColor = bgColor,
+        borderWidth = borderWidth,
+        borderColor = borderColor,
+        onClickWithOrigin = onClick
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -442,22 +533,15 @@ private fun NothingModeCard(
     title: String,
     darkPreview: Boolean,
     isSelected: Boolean,
-    onClick: () -> Unit,
+    onClick: (Offset) -> Unit,
 ) {
     val previewTokens = if (darkPreview) NothingDarkTokens else NothingLightTokens
-    Box(
-        modifier = modifier
-            .height(106.dp)
-            .clip(RoundedCornerShape(22.dp))
-            .background(previewTokens.surface1)
-            .border(
-                width = if (isSelected) 2.5.dp else 1.5.dp,
-                color = if (isSelected) NothingRed else previewTokens.border,
-                shape = RoundedCornerShape(22.dp)
-            )
-            .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp),
-        contentAlignment = Alignment.Center
+    ThemeModeTileFrame(
+        modifier = modifier,
+        backgroundColor = previewTokens.surface1,
+        borderWidth = if (isSelected) 2.5.dp else 1.5.dp,
+        borderColor = if (isSelected) NothingRed else previewTokens.border,
+        onClickWithOrigin = onClick
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -499,7 +583,7 @@ private fun ThemeModeCard(
     title: String,
     icon: ImageVector,
     isSelected: Boolean,
-    onClick: () -> Unit,
+    onClick: (Offset) -> Unit,
 ) {
     val borderWidth by animateDpAsState(
         targetValue = if (isSelected) 2.5.dp else 1.5.dp,
@@ -513,15 +597,12 @@ private fun ThemeModeCard(
         MaterialTheme.colorScheme.surface
     }
 
-    Box(
-        modifier = modifier
-            .height(106.dp)
-            .clip(RoundedCornerShape(22.dp))
-            .background(bgColor)
-            .border(borderWidth, borderColor, RoundedCornerShape(22.dp))
-            .clickable(onClick = onClick)
-            .padding(horizontal = 12.dp),
-        contentAlignment = Alignment.Center
+    ThemeModeTileFrame(
+        modifier = modifier,
+        backgroundColor = bgColor,
+        borderWidth = borderWidth,
+        borderColor = borderColor,
+        onClickWithOrigin = onClick
     ) {
         Column(
             horizontalAlignment = Alignment.CenterHorizontally,
@@ -538,6 +619,63 @@ private fun ThemeModeCard(
                 style = MaterialTheme.typography.titleSmall,
                 fontWeight = if (isSelected) FontWeight.Bold else FontWeight.Medium,
                 color = if (isSelected) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.onSurface
+            )
+        }
+    }
+}
+
+@Composable
+private fun NotypeModeCard(
+    modifier: Modifier = Modifier,
+    isSelected: Boolean,
+    onClick: (Offset) -> Unit
+) {
+    val borderWidth by animateDpAsState(
+        targetValue = if (isSelected) 2.5.dp else 1.5.dp,
+        animationSpec = spring(stiffness = Spring.StiffnessMedium),
+        label = "notypeBorderWidth"
+    )
+    val borderColor = if (isSelected) NotypeTokens.FjordGreen else NotypeTokens.InkOutline
+    val bgColor = if (isSelected) NotypeTokens.CardPaper else NotypeTokens.PaperCanvas
+
+    ThemeModeTileFrame(
+        modifier = modifier,
+        backgroundColor = bgColor,
+        borderWidth = borderWidth,
+        borderColor = borderColor,
+        onClickWithOrigin = onClick
+    ) {
+        Column(
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.spacedBy(12.dp)
+        ) {
+            // Iconic Notype miniature cream pill + 5-bar waveform (4 ink + 1 Fjord Green)
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(3.dp),
+                modifier = Modifier
+                    .height(30.dp)
+                    .clip(RoundedCornerShape(10.dp))
+                    .background(NotypeTokens.CardPaper)
+                    .border(1.dp, NotypeTokens.InkOutline.copy(alpha = 0.55f), RoundedCornerShape(10.dp))
+                    .padding(horizontal = 10.dp)
+            ) {
+                val barHeights = listOf(8.dp, 14.dp, 18.dp, 11.dp, 15.dp)
+                barHeights.forEachIndexed { idx, h ->
+                    Box(
+                        modifier = Modifier
+                            .width(2.5.dp)
+                            .height(h)
+                            .clip(CircleShape)
+                            .background(if (idx == 4) NotypeTokens.FjordGreen else NotypeTokens.InkPrimary)
+                    )
+                }
+            }
+            Text(
+                text = "NoType Ink",
+                fontFamily = SpecialEliteFontFamily,
+                fontSize = 14.sp,
+                color = if (isSelected) NotypeTokens.FjordGreen else NotypeTokens.InkPrimary
             )
         }
     }

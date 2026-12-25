@@ -9,5 +9,6 @@ enum class ThemeMode {
     DARK,
     AMOLED,
     MONOCHROME,
-    MONOCHROME_OLED
+    MONOCHROME_OLED,
+    NOTYPE
 }

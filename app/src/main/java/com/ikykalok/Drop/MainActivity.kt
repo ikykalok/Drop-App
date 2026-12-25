@@ -50,6 +50,7 @@ import com.ikykalok.Drop.ui.components.WhatsNewDialog
 import com.ikykalok.Drop.ui.navigation.NavGraph
 import com.ikykalok.Drop.ui.navigation.Screen
 import com.ikykalok.Drop.ui.theme.DropTheme
+import com.ikykalok.Drop.ui.theme.ThemeTransitionHost
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.lifecycleScope
 import dagger.hilt.android.AndroidEntryPoint
@@ -556,15 +557,16 @@ class MainActivity : ComponentActivity() {
                     }
                 }
                 
-                DropTheme(
-                    themeMode = themeMode,
-                    dynamicColor = dynamicColorEnabled,
-                    themeColorArgb = themeColorArgb,
-                    selectedFont = selectedFont,
-                    customFontPath = customFontPath,
-                    hapticsEnabled = hapticsEnabled
-                ) {
-                    val navController = rememberNavController()
+                ThemeTransitionHost {
+                    DropTheme(
+                        themeMode = themeMode,
+                        dynamicColor = dynamicColorEnabled,
+                        themeColorArgb = themeColorArgb,
+                        selectedFont = selectedFont,
+                        customFontPath = customFontPath,
+                        hapticsEnabled = hapticsEnabled
+                    ) {
+                        val navController = rememberNavController()
                     val navBackStackEntry by navController.currentBackStackEntryAsState()
                     val currentRoute = navBackStackEntry?.destination?.route ?: initialRoute
                     
@@ -751,6 +753,7 @@ class MainActivity : ComponentActivity() {
                             }
                         }
                     }
+                }
                 }
             } else {
                 // Fallback while loading

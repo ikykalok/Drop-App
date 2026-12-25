@@ -123,51 +123,94 @@ val NothingDotMatrixFont = FontFamily(
     Font(R.font.dot_gothic_16, FontWeight.Normal)
 )
 
-fun buildDropTypography(brandFont: FontFamily): Typography = Typography(
+val SpecialEliteFontFamily = FontFamily(
+    Font(R.font.special_elite, FontWeight.Normal),
+    Font(R.font.special_elite, FontWeight.Medium),
+    Font(R.font.special_elite, FontWeight.SemiBold),
+    Font(R.font.special_elite, FontWeight.Bold),
+    Font(R.font.special_elite, FontWeight.ExtraBold),
+    Font(R.font.special_elite, FontWeight.Black)
+)
+
+val EBGaramondFontFamily = FontFamily(
+    Font(R.font.eb_garamond, FontWeight.Normal),
+    Font(R.font.eb_garamond, FontWeight.Medium),
+    Font(R.font.eb_garamond, FontWeight.SemiBold),
+    Font(R.font.eb_garamond, FontWeight.Bold)
+)
+
+@OptIn(ExperimentalTextApi::class)
+val FigtreeFontFamily = FontFamily(
+    Font(
+        resId = R.font.figtree,
+        weight = FontWeight.Normal,
+        variationSettings = FontVariation.Settings(FontVariation.weight(400))
+    ),
+    Font(
+        resId = R.font.figtree,
+        weight = FontWeight.Medium,
+        variationSettings = FontVariation.Settings(FontVariation.weight(500))
+    ),
+    Font(
+        resId = R.font.figtree,
+        weight = FontWeight.SemiBold,
+        variationSettings = FontVariation.Settings(FontVariation.weight(600))
+    ),
+    Font(
+        resId = R.font.figtree,
+        weight = FontWeight.Bold,
+        variationSettings = FontVariation.Settings(FontVariation.weight(700))
+    )
+)
+
+fun buildDropTypography(
+    brandFont: FontFamily,
+    displayFont: FontFamily = brandFont
+): Typography = Typography(
     displayLarge = TextStyle(
-        fontFamily = brandFont,
+        fontFamily = displayFont,
         fontWeight = FontWeight.Normal,
         fontSize = 57.sp,
         lineHeight = 64.sp,
         letterSpacing = (-0.25).sp
     ),
     displayMedium = TextStyle(
-        fontFamily = brandFont,
+        fontFamily = displayFont,
         fontWeight = FontWeight.Normal,
         fontSize = 45.sp,
         lineHeight = 52.sp,
         letterSpacing = 0.sp
     ),
     displaySmall = TextStyle(
-        fontFamily = brandFont,
+        fontFamily = displayFont,
         fontWeight = FontWeight.Normal,
         fontSize = 36.sp,
         lineHeight = 44.sp,
         letterSpacing = 0.sp
     ),
     headlineLarge = TextStyle(
-        fontFamily = brandFont,
+        fontFamily = displayFont,
         fontWeight = FontWeight.Normal,
         fontSize = 32.sp,
         lineHeight = 40.sp,
         letterSpacing = 0.sp
     ),
     headlineMedium = TextStyle(
-        fontFamily = brandFont,
+        fontFamily = displayFont,
         fontWeight = FontWeight.Normal,
         fontSize = 28.sp,
         lineHeight = 36.sp,
         letterSpacing = 0.sp
     ),
     headlineSmall = TextStyle(
-        fontFamily = brandFont,
+        fontFamily = displayFont,
         fontWeight = FontWeight.Normal,
         fontSize = 24.sp,
         lineHeight = 32.sp,
         letterSpacing = 0.sp
     ),
     titleLarge = TextStyle(
-        fontFamily = brandFont,
+        fontFamily = displayFont,
         fontWeight = FontWeight.Normal,
         fontSize = 22.sp,
         lineHeight = 28.sp,

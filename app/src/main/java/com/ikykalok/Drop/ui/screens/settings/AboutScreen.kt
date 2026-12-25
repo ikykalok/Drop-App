@@ -174,34 +174,41 @@ fun AboutScreen(
             Spacer(modifier = Modifier.height(10.dp))
 
             // Side-by-side Version & RELEASE pills
+            val aboutDropColors = MaterialTheme.dropColors
+            val isCuratedPaperOrMono = aboutDropColors.isNotype || aboutDropColors.isMonochrome || aboutDropColors.isNothing
+            val versionPillBg = if (isCuratedPaperOrMono) MaterialTheme.colorScheme.primaryContainer else Color(0xFFFEF08A)
+            val versionPillFg = if (isCuratedPaperOrMono) MaterialTheme.colorScheme.onPrimaryContainer else Color(0xFF1F1A1B)
+            val releasePillBg = if (isCuratedPaperOrMono) MaterialTheme.colorScheme.secondaryContainer else Color(0xFFE9D5FF)
+            val releasePillFg = if (isCuratedPaperOrMono) MaterialTheme.colorScheme.onSecondaryContainer else Color(0xFF1F1A1B)
+
             Row(
                 horizontalArrangement = Arrangement.spacedBy(8.dp),
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Surface(
                     shape = CircleShape,
-                    color = Color(0xFFFEF08A),
+                    color = versionPillBg,
                     border = BorderStroke(1.5.dp, outlineColor)
                 ) {
                     Text(
                         text = BuildConfig.VERSION_NAME,
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF1F1A1B),
+                        color = versionPillFg,
                         modifier = Modifier.padding(horizontal = 14.dp, vertical = 5.dp)
                     )
                 }
 
                 Surface(
                     shape = CircleShape,
-                    color = Color(0xFFE9D5FF),
+                    color = releasePillBg,
                     border = BorderStroke(1.5.dp, outlineColor)
                 ) {
                     Text(
                         text = "RELEASE",
                         style = MaterialTheme.typography.labelMedium,
                         fontWeight = FontWeight.Bold,
-                        color = Color(0xFF1F1A1B),
+                        color = releasePillFg,
                         modifier = Modifier.padding(horizontal = 14.dp, vertical = 5.dp)
                     )
                 }
@@ -248,10 +255,11 @@ fun AboutScreen(
                     outlineColor = outlineColor,
                     onClick = { openUrl("https://drop.itsalok.in") }
                 ) {
+                    val rowIconInk = if (isCuratedPaperOrMono) MaterialTheme.colorScheme.onSurface else Color(0xFF1F1A1B)
                     Icon(
                         imageVector = Icons.Default.Public,
                         contentDescription = null,
-                        tint = Color(0xFF1F1A1B),
+                        tint = rowIconInk,
                         modifier = Modifier.size(22.dp)
                     )
                 }
@@ -306,10 +314,11 @@ fun AboutScreen(
                     outlineColor = outlineColor,
                     onClick = { openUrl("https://buymeacoffee.com/ikyk") }
                 ) {
+                    val coffeeIconInk = if (isCuratedPaperOrMono) MaterialTheme.colorScheme.onSurface else Color(0xFF1F1A1B)
                     Icon(
                         imageVector = Icons.Default.LocalCafe,
                         contentDescription = null,
-                        tint = Color(0xFF1F1A1B),
+                        tint = coffeeIconInk,
                         modifier = Modifier.size(20.dp)
                     )
                 }
@@ -328,7 +337,7 @@ fun AboutScreen(
                         fontSize = 8.sp,
                         lineHeight = 9.sp,
                         fontWeight = FontWeight.ExtraBold,
-                        color = Color(0xFF1F1A1B),
+                        color = if (isCuratedPaperOrMono) MaterialTheme.colorScheme.onSurface else Color(0xFF1F1A1B),
                         textAlign = TextAlign.Center
                     )
                 }
@@ -397,7 +406,7 @@ private fun AboutLinkRow(
     iconContent: @Composable () -> Unit
 ) {
     val dropColors = MaterialTheme.dropColors
-    val monoOrNothing = dropColors.isMonochrome || dropColors.isNothing
+    val monoOrNothing = dropColors.isMonochrome || dropColors.isNothing || dropColors.isNotype
     val resolvedIconBg = if (monoOrNothing) MaterialTheme.colorScheme.surfaceVariant else iconBgColor
     Row(
         modifier = Modifier
@@ -439,7 +448,7 @@ private fun AboutLinkRow(
 private fun GitHubVectorIcon(modifier: Modifier = Modifier) {
     val path = androidx.compose.runtime.remember { Path() }
     val dropColors = MaterialTheme.dropColors
-    val ink = if (dropColors.isMonochrome || dropColors.isNothing) MaterialTheme.colorScheme.onSurface else Color(0xFF1F1A1B)
+    val ink = if (dropColors.isMonochrome || dropColors.isNothing || dropColors.isNotype) MaterialTheme.colorScheme.onSurface else Color(0xFF1F1A1B)
     Canvas(modifier = modifier) {
         val w = size.width
         val h = size.height
@@ -468,7 +477,7 @@ private fun GitHubVectorIcon(modifier: Modifier = Modifier) {
 @Composable
 private fun InstagramVectorIcon(modifier: Modifier = Modifier) {
     val dropColors = MaterialTheme.dropColors
-    val ink = if (dropColors.isMonochrome || dropColors.isNothing) MaterialTheme.colorScheme.onSurface else Color(0xFF1F1A1B)
+    val ink = if (dropColors.isMonochrome || dropColors.isNothing || dropColors.isNotype) MaterialTheme.colorScheme.onSurface else Color(0xFF1F1A1B)
     Canvas(modifier = modifier) {
         val stroke = Stroke(width = size.minDimension * 0.11f, cap = StrokeCap.Round)
         val pad = size.minDimension * 0.08f
@@ -496,7 +505,7 @@ private fun InstagramVectorIcon(modifier: Modifier = Modifier) {
 @Composable
 private fun XVectorIcon(modifier: Modifier = Modifier) {
     val dropColors = MaterialTheme.dropColors
-    val ink = if (dropColors.isMonochrome || dropColors.isNothing) MaterialTheme.colorScheme.onSurface else Color(0xFF1F1A1B)
+    val ink = if (dropColors.isMonochrome || dropColors.isNothing || dropColors.isNotype) MaterialTheme.colorScheme.onSurface else Color(0xFF1F1A1B)
     Canvas(modifier = modifier) {
         val strokeWidth = size.minDimension * 0.13f
         val pad = size.minDimension * 0.12f

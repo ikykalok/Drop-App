@@ -152,6 +152,9 @@ fun FileType.chipColors(): Pair<Color, Color> {
     if (drop.isMonochrome) {
         return scheme.surfaceContainerHighest to scheme.onSurface
     }
+    if (drop.isNotype) {
+        return NotypeTokens.PaperPanel to NotypeTokens.LacquerGreen
+    }
     if (drop.isNothing) {
         return if (drop.isDark) {
             NothingDarkTokens.surface2 to NothingDarkTokens.textPrimary

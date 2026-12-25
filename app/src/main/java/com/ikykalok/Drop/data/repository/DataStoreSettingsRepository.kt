@@ -18,6 +18,8 @@ import com.ikykalok.Drop.domain.model.ToolPreset
 import com.ikykalok.Drop.domain.repository.SettingsRepository
 import dagger.hilt.android.qualifiers.ApplicationContext
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.map
 import javax.inject.Inject
 import javax.inject.Singleton
@@ -61,13 +63,20 @@ class DataStoreSettingsRepository @Inject constructor(
         fun toolPresetKey(toolId: String) = stringPreferencesKey("tool_preset_$toolId")
     }
 
-    override val themeMode: Flow<ThemeMode> = context.dataStore.data.map { preferences ->
-        val modeString = preferences[PreferencesKeys.THEME_MODE] ?: ThemeMode.NEO_PASTEL.name
-        try {
-            ThemeMode.valueOf(modeString)
-        } catch (_: Exception) {
-            ThemeMode.NEO_PASTEL
-        }
+    private val optimisticThemeMode = MutableStateFlow<ThemeMode?>(null)
+
+    override val themeMode: Flow<ThemeMode> = combine(
+        context.dataStore.data.map { preferences ->
+            val modeString = preferences[PreferencesKeys.THEME_MODE] ?: ThemeMode.NEO_PASTEL.name
+            try {
+                ThemeMode.valueOf(modeString)
+            } catch (_: Exception) {
+                ThemeMode.NEO_PASTEL
+            }
+        },
+        optimisticThemeMode
+    ) { persisted, optimistic ->
+        optimistic ?: persisted
     }
 
     /**
@@ -138,8 +147,15 @@ class DataStoreSettingsRepository @Inject constructor(
     }
 
     override suspend fun setThemeMode(mode: ThemeMode) {
-        context.dataStore.edit { preferences ->
-            preferences[PreferencesKeys.THEME_MODE] = mode.name
+        optimisticThemeMode.value = mode
+        try {
+            context.dataStore.edit { preferences ->
+                preferences[PreferencesKeys.THEME_MODE] = mode.name
+            }
+        } finally {
+            if (optimisticThemeMode.value == mode) {
+                optimisticThemeMode.value = null
+            }
         }
     }
 
