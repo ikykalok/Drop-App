@@ -54,6 +54,8 @@ class DataStoreSettingsRepository @Inject constructor(
         val CUSTOM_FONT_PATH = stringPreferencesKey("custom_font_path")
         val THEME_COLOR_ARGB = intPreferencesKey("theme_color_argb")
         val HIGH_REFRESH_RATE = booleanPreferencesKey("high_refresh_rate")
+        val INK_TRANSITION_ENABLED = booleanPreferencesKey("ink_transition_enabled")
+        val INK_TRANSITION_DURATION_SEC = floatPreferencesKey("ink_transition_duration_sec")
         val LAST_PDF_URI = stringPreferencesKey("last_pdf_uri")
         val LAST_PDF_PAGE = intPreferencesKey("last_pdf_page")
         val LAST_PDF_TIMESTAMP = longPreferencesKey("last_pdf_timestamp")
@@ -321,6 +323,27 @@ class DataStoreSettingsRepository @Inject constructor(
     override suspend fun setHighRefreshRate(enabled: Boolean) {
         context.dataStore.edit { preferences ->
             preferences[PreferencesKeys.HIGH_REFRESH_RATE] = enabled
+        }
+    }
+
+    override val inkTransitionEnabled: Flow<Boolean> = context.dataStore.data.map { preferences ->
+        preferences[PreferencesKeys.INK_TRANSITION_ENABLED] ?: true
+    }
+
+    override suspend fun setInkTransitionEnabled(enabled: Boolean) {
+        context.dataStore.edit { preferences ->
+            preferences[PreferencesKeys.INK_TRANSITION_ENABLED] = enabled
+        }
+    }
+
+    override val inkTransitionDurationSec: Flow<Float> = context.dataStore.data.map { preferences ->
+        (preferences[PreferencesKeys.INK_TRANSITION_DURATION_SEC] ?: 1.5f).coerceIn(0.1f, 5.0f)
+    }
+
+    override suspend fun setInkTransitionDurationSec(seconds: Float) {
+        val sanitized = seconds.coerceIn(0.1f, 5.0f)
+        context.dataStore.edit { preferences ->
+            preferences[PreferencesKeys.INK_TRANSITION_DURATION_SEC] = sanitized
         }
     }
 

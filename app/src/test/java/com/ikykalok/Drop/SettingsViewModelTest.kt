@@ -24,7 +24,11 @@ class SettingsViewModelTest {
         override val themeMode: Flow<ThemeMode> = themeFlow
         override val appThemeStyle: Flow<AppThemeStyle> = appThemeStyleFlow
         override val outputFolderName: Flow<String> = folderFlow
+        private val inkTransitionEnabledFlow = MutableStateFlow(true)
+        private val inkTransitionDurationFlow = MutableStateFlow(1.5f)
         override val hapticsEnabled: Flow<Boolean> = hapticsFlow
+        override val inkTransitionEnabled: Flow<Boolean> = inkTransitionEnabledFlow
+        override val inkTransitionDurationSec: Flow<Float> = inkTransitionDurationFlow
         override val hasSeenWelcome: Flow<Boolean> = MutableStateFlow(true)
         override val lastUpdateCheck: Flow<Long> = MutableStateFlow(0L)
         override val readingMode: Flow<ReadingMode> = MutableStateFlow(ReadingMode.DEFAULT)
@@ -81,6 +85,12 @@ class SettingsViewModelTest {
         override suspend fun setCustomFontPath(path: String) {}
         override suspend fun setThemeColorArgb(argb: Int) {}
         override suspend fun setHighRefreshRate(enabled: Boolean) {}
+        override suspend fun setInkTransitionEnabled(enabled: Boolean) {
+            inkTransitionEnabledFlow.value = enabled
+        }
+        override suspend fun setInkTransitionDurationSec(seconds: Float) {
+            inkTransitionDurationFlow.value = seconds.coerceIn(0.1f, 5.0f)
+        }
         override suspend fun saveLastOpenedPdf(
             uri: String,
             page: Int,

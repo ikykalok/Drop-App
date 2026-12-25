@@ -1,10 +1,13 @@
-# Drop v1.0.8
+# Drop v1.0.9
 
 ## What's New
-- **New `NoType Ink` Theme**: Inspired by the Notype editorial stationery system—Ivory Mist paper canvas (`#EFEADF`), warm stationery cards (`#FAF8F0`), Fjord Green (`#034F46`) & charcoal ink (`#2A2825`) palette, paired with `Special Elite` headings and `Figtree` UI typography (with `Dynamic` & `Hue` locked to preserve curated fidelity).
-- **Organic Ink-Spread Theme Transition**: Switching between ANY theme in **Settings -> Appearance -> Theme & Colours** now triggers a 60/120fps liquid ink-wipe animation originating directly from your tap point, organically spreading across the screen to reveal the new theme live.
+- **Upgraded Organic Ink-Splatter Wipe**: Set the default theme reveal duration to a smooth `1.5s` with sculpted liquid-ink lobes and floating satellite droplets across all themes.
+- **New `Ink Transition` Controls** *(Settings -> Appearance -> Theme & Colours)*:
+  - **`Ink Wipe` Toggle**: Tactile squash-and-stretch switch to toggle the organic ink reveal ON or OFF.
+  - **`Ink Speed` Slider**: Live speed control from `0.1s` to `5.0s` (`1.5s` default).
+- **Symmetrical 5x2 `Theme Mode` Grid**: Paired `Neo Pastel` and `NoType Ink` cleanly side-by-side in Row 1 with uniform sizing across all 10 themes.
 
 ## Release Metadata
 - **App Name**: Drop
-- **Version**: v1.0.8
+- **Version**: v1.0.9
 - **Package ID**: `com.ikykalok.Drop`

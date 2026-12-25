@@ -1,5 +1,6 @@
 package com.ikykalok.Drop.ui.theme
 
+import android.graphics.Path as AndroidPath
 import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.CubicBezierEasing
 import androidx.compose.animation.core.tween
@@ -27,6 +28,7 @@ import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.graphics.Path
 import androidx.compose.ui.graphics.StrokeCap
 import androidx.compose.ui.graphics.StrokeJoin
+import androidx.compose.ui.graphics.asAndroidPath
 import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipPath
 import androidx.compose.ui.graphics.layer.drawLayer
@@ -49,14 +51,17 @@ interface ThemeTransitionController {
     fun triggerThemeTransition(
         originInRoot: Offset,
         rimColor: Color,
+        durationMs: Int = 1500,
         onApplyTheme: () -> Unit
     )
 }
 
 val LocalThemeTransitionController = staticCompositionLocalOf<ThemeTransitionController?> { null }
 
-private val InkSpreadEasing = CubicBezierEasing(0.22f, 1f, 0.36f, 1f)
-private const val INK_POINTS = 64
+// Balanced liquid-momentum curve: smooth bloom from the tap, visible mid-screen sweep, silky finish
+private val InkSpreadEasing = CubicBezierEasing(0.38f, 0.05f, 0.25f, 1.0f)
+private const val INK_POINTS = 80
+private const val DROPLET_COUNT = 9
 
 @Immutable
 private class InkWaveTables(seed: Int) {
@@ -65,6 +70,14 @@ private class InkWaveTables(seed: Int) {
     val primaryLobes = FloatArray(INK_POINTS)
     val secondaryDrift = FloatArray(INK_POINTS)
 
+    // Precomputed satellite droplet parameters (zero allocation in Canvas draw loop)
+    val dropCos = FloatArray(DROPLET_COUNT)
+    val dropSin = FloatArray(DROPLET_COUNT)
+    val dropBaseLobeFactor = FloatArray(DROPLET_COUNT)
+    val dropAppearT = FloatArray(DROPLET_COUNT)
+    val dropLeadOffset = FloatArray(DROPLET_COUNT)
+    val dropMaxRadiusDp = FloatArray(DROPLET_COUNT)
+
     init {
         val rng = Random(seed * 2654435761L + 1013904223L)
         val p1 = rng.nextFloat() * (2f * PI.toFloat())
@@ -72,11 +85,13 @@ private class InkWaveTables(seed: Int) {
         val p3 = rng.nextFloat() * (2f * PI.toFloat())
         val p4 = rng.nextFloat() * (2f * PI.toFloat())
         val p5 = rng.nextFloat() * (2f * PI.toFloat())
-        val a1 = 0.06f + rng.nextFloat() * 0.05f
-        val a2 = 0.06f + rng.nextFloat() * 0.05f
-        val a3 = 0.04f + rng.nextFloat() * 0.04f
-        val a4 = 0.025f + rng.nextFloat() * 0.025f
-        val a5 = 0.018f + rng.nextFloat() * 0.018f
+
+        // Rich multi-harmonic amplitudes for bold organic lobes and recessed coves
+        val a1 = 0.09f + rng.nextFloat() * 0.05f
+        val a2 = 0.09f + rng.nextFloat() * 0.05f
+        val a3 = 0.06f + rng.nextFloat() * 0.04f
+        val a4 = 0.035f + rng.nextFloat() * 0.03f
+        val a5 = 0.025f + rng.nextFloat() * 0.02f
 
         val step = (2.0 * PI) / INK_POINTS
         for (i in 0 until INK_POINTS) {
@@ -90,16 +105,35 @@ private class InkWaveTables(seed: Int) {
                 a4 * sin(7f * theta + p4) +
                 a5 * cos(9f * theta + p5)
             secondaryDrift[i] =
-                0.04f * cos(4f * theta + p2) +
-                0.025f * sin(6f * theta + p4)
+                0.045f * cos(4f * theta + p2) +
+                0.030f * sin(6f * theta + p4)
+        }
+
+        // Distribute satellite droplets cleanly around the circumference ahead of advancing lobes
+        val sectorStep = (2f * PI.toFloat()) / DROPLET_COUNT
+        for (k in 0 until DROPLET_COUNT) {
+            val angle = k * sectorStep + (rng.nextFloat() - 0.5f) * sectorStep * 0.65f
+            dropCos[k] = cos(angle)
+            dropSin[k] = sin(angle)
+            dropBaseLobeFactor[k] = (
+                1f +
+                    a1 * sin(2f * angle + p1) +
+                    a2 * sin(3f * angle + p2) +
+                    a3 * sin(5f * angle + p3) +
+                    a4 * sin(7f * angle + p4) +
+                    a5 * cos(9f * angle + p5)
+                ).coerceIn(0.68f, 1.38f)
+            dropAppearT[k] = 0.08f + rng.nextFloat() * 0.30f
+            dropLeadOffset[k] = 0.11f + rng.nextFloat() * 0.16f
+            dropMaxRadiusDp[k] = 5f + rng.nextFloat() * 10f
         }
     }
 }
 
 /**
- * Full-screen hardware-accelerated snapshot host for the organic ink-spread theme wipe.
- * Captures the current rendered screen into a GPU GraphicsLayer bitmap, switches the live theme
- * underneath, and peels back the previous frame using an animated multi-lobe ink-blot mask.
+ * Full-screen hardware-accelerated snapshot host for the organic ink-splatter theme wipe.
+ * Owns its animation CoroutineScope outside [DropTheme] so theme recompositions never cancel
+ * or reset the active transition.
  */
 @Composable
 fun ThemeTransitionHost(
@@ -121,9 +155,11 @@ fun ThemeTransitionHost(
             override fun triggerThemeTransition(
                 originInRoot: Offset,
                 rimColor: Color,
+                durationMs: Int,
                 onApplyTheme: () -> Unit
             ) {
                 activeJob?.cancel()
+                val safeDurationMs = durationMs.coerceIn(100, 5000)
                 activeJob = scope.launch {
                     val captured = try {
                         captureLayer.toImageBitmap()
@@ -146,14 +182,14 @@ fun ThemeTransitionHost(
                     progress.snapTo(0f)
                     onApplyTheme()
 
-                    // Wait one frame so the new theme renders cleanly behind the 0%-progress mask
+                    // Wait one frame so the new theme is rendered underneath before wiping
                     withFrameNanos { }
 
                     try {
                         progress.animateTo(
                             targetValue = 1f,
                             animationSpec = tween(
-                                durationMillis = 620,
+                                durationMillis = safeDurationMs,
                                 easing = InkSpreadEasing
                             )
                         )
@@ -204,6 +240,7 @@ private fun OrganicInkSpreadOverlay(
 ) {
     val waveTables = remember(seed) { InkWaveTables(seed) }
     val inkPath = remember { Path() }
+    val androidInkPath = remember(inkPath) { inkPath.asAndroidPath() }
     val pointsX = remember { FloatArray(INK_POINTS) }
     val pointsY = remember { FloatArray(INK_POINTS) }
 
@@ -222,10 +259,10 @@ private fun OrganicInkSpreadOverlay(
         val dBottomRight = hypot(width - ox, height - oy)
         val maxCornerDist = max(max(dTopLeft, dTopRight), max(dBottomLeft, dBottomRight))
 
-        // 1.38x guarantees even trailing concave ink lobes clear all 4 screen corners smoothly
-        val baseRadius = maxCornerDist * 1.38f * t
-        val rampIn = (t / 0.14f).coerceIn(0f, 1f)
-        val taperOut = 1f - ((t - 0.78f) / 0.22f).coerceIn(0f, 1f)
+        // Calibrated sweep: covers all 4 corners cleanly right at t = 1.0 without rushing early
+        val baseRadius = maxCornerDist * 1.12f * t
+        val rampIn = (t / 0.08f).coerceIn(0f, 1f)
+        val taperOut = 1f - ((t - 0.86f) / 0.14f).coerceIn(0f, 1f)
         val wobbleStrength = rampIn * taperOut
         val driftPhase = sin(t * PI.toFloat())
 
@@ -235,13 +272,14 @@ private fun OrganicInkSpreadOverlay(
         val drift = waveTables.secondaryDrift
 
         for (i in 0 until INK_POINTS) {
-            val factor = 1f + wobbleStrength * (lobes[i] + driftPhase * drift[i])
+            val factor = (1f + wobbleStrength * (lobes[i] + driftPhase * drift[i]))
+                .coerceIn(0.62f, 1.42f)
             val r = (baseRadius * factor).coerceAtLeast(1f)
             pointsX[i] = ox + r * cosArr[i]
             pointsY[i] = oy + r * sinArr[i]
         }
 
-        // Closed smooth Catmull-Rom -> Cubic Bezier loop (zero object allocation)
+        // Closed smooth Catmull-Rom -> Cubic Bezier loop (zero allocation per frame)
         inkPath.reset()
         inkPath.moveTo(pointsX[0], pointsY[0])
         for (i in 0 until INK_POINTS) {
@@ -259,6 +297,37 @@ private fun OrganicInkSpreadOverlay(
         }
         inkPath.close()
 
+        // Detached round satellite ink droplets popping ahead of the ink wave & getting absorbed cleanly
+        if (t > 0.08f && t < 0.94f) {
+            val dCos = waveTables.dropCos
+            val dSin = waveTables.dropSin
+            val dLobe = waveTables.dropBaseLobeFactor
+            val dAppear = waveTables.dropAppearT
+            val dLead = waveTables.dropLeadOffset
+            val dRadDp = waveTables.dropMaxRadiusDp
+            val endFade = 1f - ((t - 0.84f) / 0.10f).coerceIn(0f, 1f)
+
+            for (k in 0 until DROPLET_COUNT) {
+                val appearT = dAppear[k]
+                if (t > appearT) {
+                    val popT = ((t - appearT) / 0.13f).coerceIn(0f, 1f)
+                    val popScale = 1f - (1f - popT) * (1f - popT)
+                    val dropRadiusPx = dRadDp[k].dp.toPx() * popScale * endFade
+                    if (dropRadiusPx > 0.6f) {
+                        val overtakeFactor = (1f - ((t - appearT) * 1.18f)).coerceAtLeast(0.04f)
+                        val dropMult = (dLobe[k] - 1f) * wobbleStrength + 1f + dLead[k] * overtakeFactor
+                        val dropDist = baseRadius * dropMult
+                        androidInkPath.addCircle(
+                            ox + dropDist * dCos[k],
+                            oy + dropDist * dSin[k],
+                            dropRadiusPx,
+                            AndroidPath.Direction.CW
+                        )
+                    }
+                }
+            }
+        }
+
         clipPath(path = inkPath, clipOp = ClipOp.Difference) {
             drawImage(
                 image = oldSnapshot,
@@ -267,15 +336,15 @@ private fun OrganicInkSpreadOverlay(
         }
 
         if (rimColor.alpha > 0f && t > 0.01f && t < 0.94f) {
-            val rimFade = 1f - ((t - 0.68f) / 0.26f).coerceIn(0f, 1f)
+            val rimFade = 1f - ((t - 0.72f) / 0.22f).coerceIn(0f, 1f)
             drawPath(
                 path = inkPath,
-                color = rimColor.copy(alpha = 0.24f * rimFade),
+                color = rimColor.copy(alpha = 0.22f * rimFade),
                 style = Stroke(width = 4.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
             )
             drawPath(
                 path = inkPath,
-                color = rimColor.copy(alpha = 0.50f * rimFade),
+                color = rimColor.copy(alpha = 0.48f * rimFade),
                 style = Stroke(width = 1.5.dp.toPx(), cap = StrokeCap.Round, join = StrokeJoin.Round)
             )
         }

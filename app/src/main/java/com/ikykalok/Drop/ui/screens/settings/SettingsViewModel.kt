@@ -19,6 +19,7 @@ import kotlinx.coroutines.launch
 import kotlinx.coroutines.withContext
 import java.io.File
 import javax.inject.Inject
+import kotlin.math.roundToInt
 
 data class SettingsUiState(
     val themeMode: ThemeMode = ThemeMode.NEO_PASTEL,
@@ -28,6 +29,8 @@ data class SettingsUiState(
     val selectedFont: String = com.ikykalok.Drop.domain.model.AppFont.SYSTEM.value,
     val customFontPath: String = "",
     val highRefreshRate: Boolean = true,
+    val inkTransitionEnabled: Boolean = true,
+    val inkTransitionDurationSec: Float = 1.5f,
     val hapticsEnabled: Boolean = true,
     val selectedAppIcon: String = "default",
     val defaultOutputDirectory: String = "Downloads/Drop",
@@ -96,6 +99,16 @@ class SettingsViewModel @Inject constructor(
                 _uiState.update { it.copy(highRefreshRate = enabled) }
             }
         }
+        viewModelScope.launch {
+            settingsRepository.inkTransitionEnabled.collect { enabled ->
+                _uiState.update { it.copy(inkTransitionEnabled = enabled) }
+            }
+        }
+        viewModelScope.launch {
+            settingsRepository.inkTransitionDurationSec.collect { sec ->
+                _uiState.update { it.copy(inkTransitionDurationSec = sec) }
+            }
+        }
     }
 
     fun setSelectedFont(fontValue: String) {
@@ -119,6 +132,21 @@ class SettingsViewModel @Inject constructor(
     fun setHighRefreshRate(enabled: Boolean) {
         viewModelScope.launch {
             settingsRepository.setHighRefreshRate(enabled)
+        }
+    }
+
+    fun setInkTransitionEnabled(enabled: Boolean) {
+        _uiState.update { it.copy(inkTransitionEnabled = enabled) }
+        viewModelScope.launch {
+            settingsRepository.setInkTransitionEnabled(enabled)
+        }
+    }
+
+    fun setInkTransitionDurationSec(seconds: Float) {
+        val rounded = ((seconds.coerceIn(0.1f, 5.0f)) * 10f).roundToInt() / 10f
+        _uiState.update { it.copy(inkTransitionDurationSec = rounded) }
+        viewModelScope.launch {
+            settingsRepository.setInkTransitionDurationSec(rounded)
         }
     }
 

@@ -2,6 +2,7 @@ package com.ikykalok.Drop.ui.screens.settings
 
 import android.graphics.Color as AndroidColor
 import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.Animatable
 import androidx.compose.animation.core.Spring
 import androidx.compose.animation.core.animateDpAsState
 import androidx.compose.animation.core.spring
@@ -9,10 +10,10 @@ import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.interaction.MutableInteractionSource
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.BoxScope
-import androidx.compose.foundation.layout.BoxWithConstraints
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
@@ -20,11 +21,13 @@ import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.offset
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.layout.widthIn
 import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.selection.toggleable
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
@@ -35,6 +38,7 @@ import androidx.compose.material.icons.rounded.DarkMode
 import androidx.compose.material.icons.rounded.InvertColors
 import androidx.compose.material.icons.rounded.LightMode
 import androidx.compose.material.icons.rounded.Palette
+import androidx.compose.material.icons.rounded.WaterDrop
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.ExperimentalMaterial3Api
@@ -45,6 +49,7 @@ import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Slider
 import androidx.compose.material3.SliderDefaults
+import androidx.compose.material3.Surface
 import androidx.compose.material3.Switch
 import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
@@ -58,18 +63,22 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.alpha
 import androidx.compose.ui.draw.clip
 import androidx.compose.ui.geometry.Offset
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.lerp
 import androidx.compose.ui.graphics.toArgb
 import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.ui.input.pointer.PointerEventPass
 import androidx.compose.ui.input.pointer.pointerInput
 import androidx.compose.ui.layout.onGloballyPositioned
 import androidx.compose.ui.layout.positionInRoot
+import androidx.compose.ui.semantics.Role
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.IntOffset
 import androidx.compose.ui.unit.IntSize
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
@@ -86,6 +95,11 @@ import com.ikykalok.Drop.ui.theme.NothingRed
 import com.ikykalok.Drop.ui.theme.NotypeTokens
 import com.ikykalok.Drop.ui.theme.SpecialEliteFontFamily
 import com.ikykalok.Drop.ui.theme.isNothingTheme
+import com.ikykalok.Drop.ui.utils.rememberHapticHelper
+import java.util.Locale
+import kotlin.math.PI
+import kotlin.math.roundToInt
+import kotlin.math.sin
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -113,10 +127,12 @@ fun ThemeColorsScreen(
             ThemeMode.LIGHT, ThemeMode.DARK, ThemeMode.AMOLED, ThemeMode.SYSTEM -> fallbackRimColor
         }
         val controller = transitionController
-        if (controller != null) {
+        if (uiState.inkTransitionEnabled && controller != null) {
+            val durationMs = (uiState.inkTransitionDurationSec.coerceIn(0.1f, 5.0f) * 1000f).roundToInt()
             controller.triggerThemeTransition(
                 originInRoot = tapOrigin,
                 rimColor = rimColor,
+                durationMs = durationMs,
                 onApplyTheme = { viewModel.setThemeMode(mode) }
             )
         } else {
@@ -180,110 +196,106 @@ fun ThemeColorsScreen(
                         modifier = Modifier.padding(bottom = 12.dp, start = 4.dp)
                     )
 
-                    BoxWithConstraints(modifier = Modifier.fillMaxWidth()) {
-                        val cardWidth = ((maxWidth - 12.dp) / 2f).coerceAtLeast(120.dp)
-                        Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.Center
-                            ) {
-                                NeoPastelModeCard(
-                                    modifier = Modifier.width(cardWidth),
-                                    isSelected = currentMode == ThemeMode.NEO_PASTEL,
-                                    onClick = { origin -> selectTheme(ThemeMode.NEO_PASTEL, origin) }
-                                )
-                            }
+                    Column(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                        // Row 1: Neo Pastel (left) | NoType Ink (right)
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            NeoPastelModeCard(
+                                modifier = Modifier.weight(1f),
+                                isSelected = currentMode == ThemeMode.NEO_PASTEL,
+                                onClick = { origin -> selectTheme(ThemeMode.NEO_PASTEL, origin) }
+                            )
+                            NotypeModeCard(
+                                modifier = Modifier.weight(1f),
+                                isSelected = currentMode == ThemeMode.NOTYPE,
+                                onClick = { origin -> selectTheme(ThemeMode.NOTYPE, origin) }
+                            )
+                        }
 
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(12.dp)
-                            ) {
-                                NothingModeCard(
-                                    modifier = Modifier.weight(1f),
-                                    title = "NOTHING",
-                                    darkPreview = true,
-                                    isSelected = currentMode == ThemeMode.NOTHING,
-                                    onClick = { origin -> selectTheme(ThemeMode.NOTHING, origin) }
-                                )
-                                NothingModeCard(
-                                    modifier = Modifier.weight(1f),
-                                    title = "NOTHING LIGHT",
-                                    darkPreview = false,
-                                    isSelected = currentMode == ThemeMode.NOTHING_LIGHT,
-                                    onClick = { origin -> selectTheme(ThemeMode.NOTHING_LIGHT, origin) }
-                                )
-                            }
+                        // Row 2: NOTHING | NOTHING LIGHT
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            NothingModeCard(
+                                modifier = Modifier.weight(1f),
+                                title = "NOTHING",
+                                darkPreview = true,
+                                isSelected = currentMode == ThemeMode.NOTHING,
+                                onClick = { origin -> selectTheme(ThemeMode.NOTHING, origin) }
+                            )
+                            NothingModeCard(
+                                modifier = Modifier.weight(1f),
+                                title = "NOTHING LIGHT",
+                                darkPreview = false,
+                                isSelected = currentMode == ThemeMode.NOTHING_LIGHT,
+                                onClick = { origin -> selectTheme(ThemeMode.NOTHING_LIGHT, origin) }
+                            )
+                        }
 
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(12.dp)
-                            ) {
-                                ThemeModeCard(
-                                    modifier = Modifier.weight(1f),
-                                    title = "Follow system",
-                                    icon = Icons.Rounded.BrightnessAuto,
-                                    isSelected = currentMode == ThemeMode.SYSTEM,
-                                    onClick = { origin -> selectTheme(ThemeMode.SYSTEM, origin) }
-                                )
-                                ThemeModeCard(
-                                    modifier = Modifier.weight(1f),
-                                    title = "Light",
-                                    icon = Icons.Rounded.LightMode,
-                                    isSelected = currentMode == ThemeMode.LIGHT,
-                                    onClick = { origin -> selectTheme(ThemeMode.LIGHT, origin) }
-                                )
-                            }
+                        // Row 3: Follow system | Light
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            ThemeModeCard(
+                                modifier = Modifier.weight(1f),
+                                title = "Follow system",
+                                icon = Icons.Rounded.BrightnessAuto,
+                                isSelected = currentMode == ThemeMode.SYSTEM,
+                                onClick = { origin -> selectTheme(ThemeMode.SYSTEM, origin) }
+                            )
+                            ThemeModeCard(
+                                modifier = Modifier.weight(1f),
+                                title = "Light",
+                                icon = Icons.Rounded.LightMode,
+                                isSelected = currentMode == ThemeMode.LIGHT,
+                                onClick = { origin -> selectTheme(ThemeMode.LIGHT, origin) }
+                            )
+                        }
 
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(12.dp)
-                            ) {
-                                ThemeModeCard(
-                                    modifier = Modifier.weight(1f),
-                                    title = "Dark",
-                                    icon = Icons.Rounded.DarkMode,
-                                    isSelected = currentMode == ThemeMode.DARK,
-                                    onClick = { origin -> selectTheme(ThemeMode.DARK, origin) }
-                                )
-                                ThemeModeCard(
-                                    modifier = Modifier.weight(1f),
-                                    title = "AMOLED",
-                                    icon = Icons.Rounded.Contrast,
-                                    isSelected = currentMode == ThemeMode.AMOLED,
-                                    onClick = { origin -> selectTheme(ThemeMode.AMOLED, origin) }
-                                )
-                            }
+                        // Row 4: Dark | AMOLED
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            ThemeModeCard(
+                                modifier = Modifier.weight(1f),
+                                title = "Dark",
+                                icon = Icons.Rounded.DarkMode,
+                                isSelected = currentMode == ThemeMode.DARK,
+                                onClick = { origin -> selectTheme(ThemeMode.DARK, origin) }
+                            )
+                            ThemeModeCard(
+                                modifier = Modifier.weight(1f),
+                                title = "AMOLED",
+                                icon = Icons.Rounded.Contrast,
+                                isSelected = currentMode == ThemeMode.AMOLED,
+                                onClick = { origin -> selectTheme(ThemeMode.AMOLED, origin) }
+                            )
+                        }
 
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.spacedBy(12.dp)
-                            ) {
-                                ThemeModeCard(
-                                    modifier = Modifier.weight(1f),
-                                    title = "Monochrome",
-                                    icon = Icons.Rounded.InvertColors,
-                                    isSelected = currentMode == ThemeMode.MONOCHROME,
-                                    onClick = { origin -> selectTheme(ThemeMode.MONOCHROME, origin) }
-                                )
-                                ThemeModeCard(
-                                    modifier = Modifier.weight(1f),
-                                    title = "Monochrome OLED",
-                                    icon = Icons.Rounded.InvertColors,
-                                    isSelected = currentMode == ThemeMode.MONOCHROME_OLED,
-                                    onClick = { origin -> selectTheme(ThemeMode.MONOCHROME_OLED, origin) }
-                                )
-                            }
-
-                            Row(
-                                modifier = Modifier.fillMaxWidth(),
-                                horizontalArrangement = Arrangement.Center
-                            ) {
-                                NotypeModeCard(
-                                    modifier = Modifier.width(cardWidth),
-                                    isSelected = currentMode == ThemeMode.NOTYPE,
-                                    onClick = { origin -> selectTheme(ThemeMode.NOTYPE, origin) }
-                                )
-                            }
+                        // Row 5: Monochrome | Monochrome OLED
+                        Row(
+                            modifier = Modifier.fillMaxWidth(),
+                            horizontalArrangement = Arrangement.spacedBy(12.dp)
+                        ) {
+                            ThemeModeCard(
+                                modifier = Modifier.weight(1f),
+                                title = "Monochrome",
+                                icon = Icons.Rounded.InvertColors,
+                                isSelected = currentMode == ThemeMode.MONOCHROME,
+                                onClick = { origin -> selectTheme(ThemeMode.MONOCHROME, origin) }
+                            )
+                            ThemeModeCard(
+                                modifier = Modifier.weight(1f),
+                                title = "Monochrome OLED",
+                                icon = Icons.Rounded.InvertColors,
+                                isSelected = currentMode == ThemeMode.MONOCHROME_OLED,
+                                onClick = { origin -> selectTheme(ThemeMode.MONOCHROME_OLED, origin) }
+                            )
                         }
                     }
                 }
@@ -403,8 +415,279 @@ fun ThemeColorsScreen(
                         }
                     }
                 }
+
+                item(key = "divider_ink") {
+                    HorizontalDivider(
+                        modifier = Modifier.padding(horizontal = 8.dp),
+                        color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)
+                    )
+                }
+
+                item(key = "ink_transition") {
+                    InkTransitionCard(
+                        inkEnabled = uiState.inkTransitionEnabled,
+                        durationSec = uiState.inkTransitionDurationSec,
+                        onToggleInk = viewModel::setInkTransitionEnabled,
+                        onDurationCommit = viewModel::setInkTransitionDurationSec
+                    )
+                }
             }
         }
+    }
+}
+
+@Composable
+private fun InkTransitionCard(
+    inkEnabled: Boolean,
+    durationSec: Float,
+    onToggleInk: (Boolean) -> Unit,
+    onDurationCommit: (Float) -> Unit
+) {
+    var sliderSec by remember(durationSec) { mutableFloatStateOf(durationSec.coerceIn(0.1f, 5.0f)) }
+
+    Column(modifier = Modifier.fillMaxWidth()) {
+        Text(
+            text = "Ink Transition",
+            style = MaterialTheme.typography.titleMedium,
+            color = MaterialTheme.colorScheme.primary,
+            fontWeight = FontWeight.Bold,
+            modifier = Modifier.padding(bottom = 12.dp, start = 4.dp)
+        )
+
+        Card(
+            modifier = Modifier.fillMaxWidth(),
+            shape = RoundedCornerShape(24.dp),
+            colors = CardDefaults.cardColors(
+                containerColor = MaterialTheme.colorScheme.surface
+            ),
+            elevation = CardDefaults.cardElevation(0.dp),
+            border = BorderStroke(1.5.dp, MaterialTheme.colorScheme.outline)
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(20.dp),
+                verticalArrangement = Arrangement.spacedBy(16.dp)
+            ) {
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clip(RoundedCornerShape(16.dp))
+                        .clickable { onToggleInk(!inkEnabled) }
+                        .padding(4.dp),
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(end = 12.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.spacedBy(14.dp)
+                    ) {
+                        Box(
+                            modifier = Modifier
+                                .size(40.dp)
+                                .clip(RoundedCornerShape(12.dp))
+                                .background(MaterialTheme.colorScheme.primaryContainer)
+                                .border(1.5.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(12.dp)),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                imageVector = Icons.Rounded.WaterDrop,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onPrimaryContainer,
+                                modifier = Modifier.size(22.dp)
+                            )
+                        }
+                        Column(verticalArrangement = Arrangement.spacedBy(2.dp)) {
+                            Text(
+                                text = "Ink Wipe",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                            Text(
+                                text = if (inkEnabled) {
+                                    "Spread new theme like liquid ink from your tap"
+                                } else {
+                                    "Instant theme switch without ink wipe"
+                                },
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
+                        }
+                    }
+
+                    SquashToggle(
+                        checked = inkEnabled,
+                        onCheckedChange = onToggleInk
+                    )
+                }
+
+                HorizontalDivider(
+                    color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.45f)
+                )
+
+                Column(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .alpha(if (inkEnabled) 1f else 0.45f),
+                    verticalArrangement = Arrangement.spacedBy(6.dp)
+                ) {
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Text(
+                            text = "Ink Speed",
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.SemiBold,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                        Surface(
+                            shape = CircleShape,
+                            color = MaterialTheme.colorScheme.primaryContainer,
+                            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outline.copy(alpha = 0.7f))
+                        ) {
+                            Text(
+                                text = String.format(Locale.US, "%.1fs", sliderSec),
+                                style = MaterialTheme.typography.labelMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer,
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp)
+                            )
+                        }
+                    }
+
+                    Slider(
+                        value = sliderSec,
+                        onValueChange = { raw ->
+                            val snapped = ((raw.coerceIn(0.1f, 5.0f)) * 10f).roundToInt() / 10f
+                            sliderSec = snapped
+                        },
+                        onValueChangeFinished = {
+                            onDurationCommit(sliderSec)
+                        },
+                        valueRange = 0.1f..5.0f,
+                        steps = 48,
+                        enabled = inkEnabled,
+                        modifier = Modifier.fillMaxWidth()
+                    )
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Text(
+                            text = "0.1s (Fast)",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                        Text(
+                            text = "1.5s (Default)",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.primary,
+                            fontWeight = FontWeight.SemiBold,
+                            modifier = Modifier
+                                .clip(RoundedCornerShape(8.dp))
+                                .clickable(enabled = inkEnabled) {
+                                    sliderSec = 1.5f
+                                    onDurationCommit(1.5f)
+                                }
+                                .padding(horizontal = 6.dp, vertical = 2.dp)
+                        )
+                        Text(
+                            text = "5.0s (Slow)",
+                            style = MaterialTheme.typography.labelSmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+/**
+ * Tactile squash-and-stretch toggle: stretches horizontally into a rounded capsule while sliding
+ * between ends, compressing height to preserve liquid volume before landing back into a circle.
+ */
+@Composable
+private fun SquashToggle(
+    checked: Boolean,
+    onCheckedChange: (Boolean) -> Unit,
+    modifier: Modifier = Modifier,
+    enabled: Boolean = true
+) {
+    val haptic = rememberHapticHelper()
+    val scheme = MaterialTheme.colorScheme
+    val interactionSource = remember { MutableInteractionSource() }
+
+    val animProgress = remember { Animatable(if (checked) 1f else 0f) }
+    LaunchedEffect(checked) {
+        animProgress.animateTo(
+            targetValue = if (checked) 1f else 0f,
+            animationSpec = spring(
+                dampingRatio = 0.62f,
+                stiffness = 420f
+            )
+        )
+    }
+
+    val p = animProgress.value
+    val pClamped = p.coerceIn(0f, 1f)
+    val midStretch = sin(pClamped * PI.toFloat()).coerceIn(0f, 1f)
+
+    val trackWidth = 56.dp
+    val trackHeight = 32.dp
+    val baseThumb = 22.dp
+    val trackPadding = 5.dp
+
+    val thumbWidth = baseThumb * (1f + 0.52f * midStretch)
+    val thumbHeight = baseThumb * (1f - 0.18f * midStretch)
+
+    val trackColor = lerp(scheme.surfaceVariant, scheme.primary, pClamped)
+    val borderColor = lerp(scheme.outline, scheme.primary, pClamped)
+    val thumbColor = lerp(scheme.outline, scheme.onPrimary, pClamped)
+
+    Box(
+        modifier = modifier
+            .size(width = trackWidth, height = trackHeight)
+            .clip(CircleShape)
+            .background(trackColor)
+            .border(1.5.dp, borderColor, CircleShape)
+            .toggleable(
+                value = checked,
+                enabled = enabled,
+                role = Role.Switch,
+                interactionSource = interactionSource,
+                indication = null,
+                onValueChange = { next ->
+                    haptic.click()
+                    onCheckedChange(next)
+                }
+            ),
+        contentAlignment = Alignment.CenterStart
+    ) {
+        Box(
+            modifier = Modifier
+                .offset {
+                    val padPx = trackPadding.toPx()
+                    val trackWidthPx = trackWidth.toPx()
+                    val wPx = thumbWidth.toPx()
+                    val minCenter = padPx + baseThumb.toPx() / 2f
+                    val maxCenter = trackWidthPx - padPx - baseThumb.toPx() / 2f
+                    val center = minCenter + (maxCenter - minCenter) * p
+                    val left = (center - wPx / 2f).coerceIn(padPx, trackWidthPx - padPx - wPx)
+                    IntOffset(left.roundToInt(), 0)
+                }
+                .size(width = thumbWidth, height = thumbHeight)
+                .clip(CircleShape)
+                .background(thumbColor)
+        )
     }
 }
 
@@ -649,7 +932,6 @@ private fun NotypeModeCard(
             horizontalAlignment = Alignment.CenterHorizontally,
             verticalArrangement = Arrangement.spacedBy(12.dp)
         ) {
-            // Iconic Notype miniature cream pill + 5-bar waveform (4 ink + 1 Fjord Green)
             Row(
                 verticalAlignment = Alignment.CenterVertically,
                 horizontalArrangement = Arrangement.spacedBy(3.dp),

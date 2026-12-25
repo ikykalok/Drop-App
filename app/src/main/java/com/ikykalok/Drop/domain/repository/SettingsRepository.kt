@@ -6,6 +6,7 @@ import com.ikykalok.Drop.domain.model.ThemeMode
 import com.ikykalok.Drop.domain.model.LastOpenedPdf
 import com.ikykalok.Drop.domain.model.ToolPreset
 import kotlinx.coroutines.flow.Flow
+import kotlinx.coroutines.flow.flowOf
 
 interface SettingsRepository {
     val themeMode: Flow<ThemeMode>
@@ -44,6 +45,12 @@ interface SettingsRepository {
     /** Force highest supported display refresh rate (90/120/144Hz). */
     val highRefreshRate: Flow<Boolean>
 
+    /** Enable organic ink-splatter transition when switching themes. Defaults to true. */
+    val inkTransitionEnabled: Flow<Boolean> get() = flowOf(true)
+
+    /** Duration of the ink-splatter theme transition in seconds (0.1f..5.0f). Defaults to 1.5f. */
+    val inkTransitionDurationSec: Flow<Float> get() = flowOf(1.5f)
+
     /** Last PDF opened in the viewer + page, for the Home continue-reading card. */
     val lastOpenedPdf: Flow<LastOpenedPdf?>
 
@@ -72,6 +79,8 @@ interface SettingsRepository {
     suspend fun setCustomFontPath(path: String)
     suspend fun setThemeColorArgb(argb: Int)
     suspend fun setHighRefreshRate(enabled: Boolean)
+    suspend fun setInkTransitionEnabled(enabled: Boolean) {}
+    suspend fun setInkTransitionDurationSec(seconds: Float) {}
     suspend fun saveLastOpenedPdf(
         uri: String,
         page: Int,
